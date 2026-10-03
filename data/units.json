@@ -1,0 +1,5870 @@
+{
+  "worker": {
+    "name": "Trabalhador",
+    "glyph": "T",
+    "tags": [
+      "worker",
+      "line_workers"
+    ],
+    "attack": "impact",
+    "armor": "light",
+    "hp": 55,
+    "damage": 3,
+    "range": 24,
+    "speed": 68,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 1,
+    "cost": {
+      "comida": 45
+    },
+    "era": 0,
+    "civilization": "shared",
+    "line": "workers",
+    "production_time": 9,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "model": "worker",
+    "building": "town"
+  },
+  "clubman": {
+    "name": "Guerreiro de clava",
+    "glyph": "G",
+    "tags": [
+      "infantry",
+      "melee",
+      "line_melee"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 102,
+    "damage": 14,
+    "range": 24,
+    "speed": 52,
+    "cadence": 1.15,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 45,
+      "ferro": 18
+    },
+    "era": 0,
+    "civilization": "shared",
+    "line": "melee",
+    "production_time": 14.0,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "stone_warrior",
+    "building": "barracks",
+    "model": "swordsman"
+  },
+  "stone_warrior": {
+    "name": "Guerreiro de pedra",
+    "glyph": "G",
+    "tags": [
+      "infantry",
+      "melee",
+      "line_melee"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 120,
+    "damage": 17,
+    "range": 24,
+    "speed": 52,
+    "cadence": 1.15,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 52,
+      "ferro": 21
+    },
+    "era": 1,
+    "civilization": "shared",
+    "line": "melee",
+    "production_time": 14.3,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "axeman",
+    "building": "barracks",
+    "model": "swordsman"
+  },
+  "axeman": {
+    "name": "Guerreiro de machado",
+    "glyph": "G",
+    "tags": [
+      "infantry",
+      "melee",
+      "line_melee"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 138,
+    "damage": 20,
+    "range": 24,
+    "speed": 52,
+    "cadence": 1.15,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 58,
+      "ferro": 23
+    },
+    "era": 2,
+    "civilization": "shared",
+    "line": "melee",
+    "production_time": 14.7,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "swordsman",
+    "building": "barracks",
+    "model": "swordsman"
+  },
+  "swordsman": {
+    "name": "Espadachim de bronze",
+    "glyph": "G",
+    "tags": [
+      "infantry",
+      "melee",
+      "line_melee"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 155,
+    "damage": 22,
+    "range": 24,
+    "speed": 52,
+    "cadence": 1.15,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 64,
+      "ferro": 26
+    },
+    "era": 3,
+    "civilization": "shared",
+    "line": "melee",
+    "production_time": 15.0,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "sword_guard",
+    "building": "barracks",
+    "model": "swordsman"
+  },
+  "sword_guard": {
+    "name": "Guarda de espada",
+    "glyph": "G",
+    "tags": [
+      "infantry",
+      "melee",
+      "line_melee"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 172,
+    "damage": 25,
+    "range": 24,
+    "speed": 52,
+    "cadence": 1.15,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 71,
+      "ferro": 28
+    },
+    "era": 4,
+    "civilization": "shared",
+    "line": "melee",
+    "production_time": 15.4,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "man_at_arms",
+    "building": "barracks",
+    "model": "swordsman"
+  },
+  "man_at_arms": {
+    "name": "Homem de armas",
+    "glyph": "G",
+    "tags": [
+      "infantry",
+      "melee",
+      "line_melee"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 190,
+    "damage": 27,
+    "range": 24,
+    "speed": 52,
+    "cadence": 1.15,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 78,
+      "ferro": 31
+    },
+    "era": 5,
+    "civilization": "shared",
+    "line": "melee",
+    "production_time": 15.8,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "",
+    "building": "barracks",
+    "model": "swordsman"
+  },
+  "spearman": {
+    "name": "Lanceiro",
+    "glyph": "L",
+    "tags": [
+      "infantry",
+      "spear",
+      "line_spears"
+    ],
+    "attack": "piercing",
+    "armor": "light",
+    "hp": 91,
+    "damage": 12,
+    "range": 29,
+    "speed": 62,
+    "cadence": 1.25,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "cavalry"
+    ],
+    "target_multipliers": {
+      "cavalry": 2.5
+    },
+    "population": 1,
+    "cost": {
+      "comida": 41,
+      "madeira": 26
+    },
+    "era": 1,
+    "civilization": "shared",
+    "line": "spears",
+    "production_time": 11.3,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "copper_spear",
+    "building": "barracks",
+    "model": "spearman"
+  },
+  "copper_spear": {
+    "name": "Lanceiro de cobre",
+    "glyph": "L",
+    "tags": [
+      "infantry",
+      "spear",
+      "line_spears"
+    ],
+    "attack": "piercing",
+    "armor": "light",
+    "hp": 105,
+    "damage": 14,
+    "range": 29,
+    "speed": 62,
+    "cadence": 1.25,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "cavalry"
+    ],
+    "target_multipliers": {
+      "cavalry": 2.5
+    },
+    "population": 1,
+    "cost": {
+      "comida": 46,
+      "madeira": 29
+    },
+    "era": 2,
+    "civilization": "shared",
+    "line": "spears",
+    "production_time": 11.6,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "bronze_spear",
+    "building": "barracks",
+    "model": "spearman"
+  },
+  "bronze_spear": {
+    "name": "Lanceiro de bronze",
+    "glyph": "L",
+    "tags": [
+      "infantry",
+      "spear",
+      "line_spears"
+    ],
+    "attack": "piercing",
+    "armor": "light",
+    "hp": 118,
+    "damage": 16,
+    "range": 29,
+    "speed": 62,
+    "cadence": 1.25,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "cavalry"
+    ],
+    "target_multipliers": {
+      "cavalry": 2.5
+    },
+    "population": 1,
+    "cost": {
+      "comida": 52,
+      "madeira": 32
+    },
+    "era": 3,
+    "civilization": "shared",
+    "line": "spears",
+    "production_time": 11.8,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "heavy_spear",
+    "building": "barracks",
+    "model": "spearman"
+  },
+  "heavy_spear": {
+    "name": "Guarda de lança",
+    "glyph": "L",
+    "tags": [
+      "infantry",
+      "spear",
+      "line_spears"
+    ],
+    "attack": "piercing",
+    "armor": "light",
+    "hp": 131,
+    "damage": 17,
+    "range": 29,
+    "speed": 62,
+    "cadence": 1.25,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "cavalry"
+    ],
+    "target_multipliers": {
+      "cavalry": 2.5
+    },
+    "population": 1,
+    "cost": {
+      "comida": 57,
+      "madeira": 36
+    },
+    "era": 4,
+    "civilization": "shared",
+    "line": "spears",
+    "production_time": 12.1,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "pikeman",
+    "building": "barracks",
+    "model": "spearman"
+  },
+  "pikeman": {
+    "name": "Piqueiro",
+    "glyph": "L",
+    "tags": [
+      "infantry",
+      "spear",
+      "line_spears"
+    ],
+    "attack": "piercing",
+    "armor": "light",
+    "hp": 144,
+    "damage": 19,
+    "range": 29,
+    "speed": 62,
+    "cadence": 1.25,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "cavalry"
+    ],
+    "target_multipliers": {
+      "cavalry": 2.5
+    },
+    "population": 1,
+    "cost": {
+      "comida": 62,
+      "madeira": 39
+    },
+    "era": 5,
+    "civilization": "shared",
+    "line": "spears",
+    "production_time": 12.4,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "halberdier",
+    "building": "barracks",
+    "model": "spearman"
+  },
+  "halberdier": {
+    "name": "Alabardeiro",
+    "glyph": "L",
+    "tags": [
+      "infantry",
+      "spear",
+      "line_spears"
+    ],
+    "attack": "piercing",
+    "armor": "light",
+    "hp": 158,
+    "damage": 21,
+    "range": 29,
+    "speed": 62,
+    "cadence": 1.25,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "cavalry"
+    ],
+    "target_multipliers": {
+      "cavalry": 2.5
+    },
+    "population": 1,
+    "cost": {
+      "comida": 67,
+      "madeira": 42
+    },
+    "era": 6,
+    "civilization": "shared",
+    "line": "spears",
+    "production_time": 12.6,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "",
+    "building": "barracks",
+    "model": "spearman"
+  },
+  "slinger": {
+    "name": "Fundibulário",
+    "glyph": "A",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_bows"
+    ],
+    "attack": "piercing",
+    "armor": "light",
+    "hp": 45,
+    "damage": 9,
+    "range": 124,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 22,
+      "madeira": 36
+    },
+    "era": 0,
+    "civilization": "shared",
+    "line": "bows",
+    "production_time": 12.0,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "archer",
+    "building": "archery",
+    "model": "archer"
+  },
+  "archer": {
+    "name": "Arqueiro",
+    "glyph": "A",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_bows"
+    ],
+    "attack": "piercing",
+    "armor": "light",
+    "hp": 53,
+    "damage": 11,
+    "range": 128,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 26,
+      "madeira": 41
+    },
+    "era": 1,
+    "civilization": "shared",
+    "line": "bows",
+    "production_time": 12.3,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "composite_archer",
+    "building": "archery",
+    "model": "archer"
+  },
+  "composite_archer": {
+    "name": "Arqueiro de arco composto",
+    "glyph": "A",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_bows"
+    ],
+    "attack": "piercing",
+    "armor": "light",
+    "hp": 61,
+    "damage": 13,
+    "range": 131,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 29,
+      "madeira": 46
+    },
+    "era": 2,
+    "civilization": "shared",
+    "line": "bows",
+    "production_time": 12.6,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "longbow",
+    "building": "archery",
+    "model": "archer"
+  },
+  "longbow": {
+    "name": "Arqueiro veterano",
+    "glyph": "A",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_bows"
+    ],
+    "attack": "piercing",
+    "armor": "light",
+    "hp": 68,
+    "damage": 14,
+    "range": 134,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 32,
+      "madeira": 52
+    },
+    "era": 3,
+    "civilization": "shared",
+    "line": "bows",
+    "production_time": 12.9,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "warbow",
+    "building": "archery",
+    "model": "archer"
+  },
+  "warbow": {
+    "name": "Arqueiro de guerra",
+    "glyph": "A",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_bows"
+    ],
+    "attack": "piercing",
+    "armor": "light",
+    "hp": 76,
+    "damage": 16,
+    "range": 138,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 36,
+      "madeira": 57
+    },
+    "era": 4,
+    "civilization": "shared",
+    "line": "bows",
+    "production_time": 13.2,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "crossbow",
+    "building": "archery",
+    "model": "archer"
+  },
+  "crossbow": {
+    "name": "Besteiro",
+    "glyph": "A",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_bows"
+    ],
+    "attack": "piercing",
+    "armor": "light",
+    "hp": 84,
+    "damage": 18,
+    "range": 141,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 39,
+      "madeira": 62
+    },
+    "era": 5,
+    "civilization": "shared",
+    "line": "bows",
+    "production_time": 13.5,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "arbalest",
+    "building": "archery",
+    "model": "archer"
+  },
+  "arbalest": {
+    "name": "Besteiro de arbalesta",
+    "glyph": "A",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_bows"
+    ],
+    "attack": "piercing",
+    "armor": "light",
+    "hp": 91,
+    "damage": 19,
+    "range": 144,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 42,
+      "madeira": 67
+    },
+    "era": 6,
+    "civilization": "shared",
+    "line": "bows",
+    "production_time": 13.8,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "",
+    "building": "archery",
+    "model": "archer"
+  },
+  "rider": {
+    "name": "Cavaleiro tribal",
+    "glyph": "C",
+    "tags": [
+      "cavalry",
+      "line_cavalry"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 170,
+    "damage": 21,
+    "range": 28,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 99,
+      "ouro": 41
+    },
+    "era": 2,
+    "civilization": "shared",
+    "line": "cavalry",
+    "production_time": 19.9,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "charioteer",
+    "building": "stable",
+    "model": "rider"
+  },
+  "charioteer": {
+    "name": "Cavaleiro de lança",
+    "glyph": "C",
+    "tags": [
+      "cavalry",
+      "line_cavalry"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 192,
+    "damage": 23,
+    "range": 28,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 110,
+      "ouro": 45
+    },
+    "era": 3,
+    "civilization": "shared",
+    "line": "cavalry",
+    "production_time": 20.4,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "heavy_rider",
+    "building": "stable",
+    "model": "rider"
+  },
+  "heavy_rider": {
+    "name": "Cavaleiro pesado",
+    "glyph": "C",
+    "tags": [
+      "cavalry",
+      "line_cavalry"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 214,
+    "damage": 26,
+    "range": 28,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 121,
+      "ouro": 50
+    },
+    "era": 4,
+    "civilization": "shared",
+    "line": "cavalry",
+    "production_time": 20.9,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "knight",
+    "building": "stable",
+    "model": "rider"
+  },
+  "knight": {
+    "name": "Cavaleiro de armadura",
+    "glyph": "C",
+    "tags": [
+      "cavalry",
+      "line_cavalry"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 236,
+    "damage": 29,
+    "range": 28,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 132,
+      "ouro": 54
+    },
+    "era": 5,
+    "civilization": "shared",
+    "line": "cavalry",
+    "production_time": 21.4,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "lancer",
+    "building": "stable",
+    "model": "rider"
+  },
+  "lancer": {
+    "name": "Lanceiro montado",
+    "glyph": "C",
+    "tags": [
+      "cavalry",
+      "line_cavalry"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 257,
+    "damage": 32,
+    "range": 28,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 143,
+      "ouro": 59
+    },
+    "era": 6,
+    "civilization": "shared",
+    "line": "cavalry",
+    "production_time": 21.8,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "cuirassier",
+    "building": "stable",
+    "model": "rider"
+  },
+  "cuirassier": {
+    "name": "Couraceiro",
+    "glyph": "C",
+    "tags": [
+      "cavalry",
+      "line_cavalry"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 279,
+    "damage": 34,
+    "range": 28,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 154,
+      "ouro": 63
+    },
+    "era": 7,
+    "civilization": "shared",
+    "line": "cavalry",
+    "production_time": 22.3,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "hussar",
+    "building": "stable",
+    "model": "rider"
+  },
+  "hussar": {
+    "name": "Hussardo",
+    "glyph": "C",
+    "tags": [
+      "cavalry",
+      "line_cavalry"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 301,
+    "damage": 37,
+    "range": 28,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 165,
+      "ouro": 68
+    },
+    "era": 8,
+    "civilization": "shared",
+    "line": "cavalry",
+    "production_time": 22.8,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "",
+    "building": "stable",
+    "model": "rider"
+  },
+  "horse_archer": {
+    "name": "Arqueiro montado",
+    "glyph": "C",
+    "tags": [
+      "cavalry",
+      "ranged_infantry",
+      "line_mounted_ranged"
+    ],
+    "attack": "piercing",
+    "armor": "heavy",
+    "hp": 192,
+    "damage": 16,
+    "range": 125,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 110,
+      "ouro": 45
+    },
+    "era": 3,
+    "civilization": "shared",
+    "line": "mounted_ranged",
+    "production_time": 20.4,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "mounted_bow",
+    "building": "stable",
+    "model": "rider",
+    "target_multipliers": {}
+  },
+  "mounted_bow": {
+    "name": "Arqueiro montado veterano",
+    "glyph": "C",
+    "tags": [
+      "cavalry",
+      "ranged_infantry",
+      "line_mounted_ranged"
+    ],
+    "attack": "piercing",
+    "armor": "heavy",
+    "hp": 214,
+    "damage": 16,
+    "range": 125,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 121,
+      "ouro": 50
+    },
+    "era": 4,
+    "civilization": "shared",
+    "line": "mounted_ranged",
+    "production_time": 20.9,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "mounted_crossbow",
+    "building": "stable",
+    "model": "rider",
+    "target_multipliers": {}
+  },
+  "mounted_crossbow": {
+    "name": "Besteiro montado",
+    "glyph": "C",
+    "tags": [
+      "cavalry",
+      "ranged_infantry",
+      "line_mounted_ranged"
+    ],
+    "attack": "piercing",
+    "armor": "heavy",
+    "hp": 236,
+    "damage": 16,
+    "range": 125,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 132,
+      "ouro": 54
+    },
+    "era": 5,
+    "civilization": "shared",
+    "line": "mounted_ranged",
+    "production_time": 21.4,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "dragoon",
+    "building": "stable",
+    "model": "rider",
+    "target_multipliers": {}
+  },
+  "dragoon": {
+    "name": "Dragão",
+    "glyph": "C",
+    "tags": [
+      "cavalry",
+      "ranged_infantry",
+      "line_mounted_ranged"
+    ],
+    "attack": "piercing",
+    "armor": "heavy",
+    "hp": 257,
+    "damage": 16,
+    "range": 125,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 143,
+      "ouro": 59
+    },
+    "era": 6,
+    "civilization": "shared",
+    "line": "mounted_ranged",
+    "production_time": 21.8,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "carabineer",
+    "building": "stable",
+    "model": "rider",
+    "target_multipliers": {}
+  },
+  "carabineer": {
+    "name": "Carabineiro",
+    "glyph": "C",
+    "tags": [
+      "cavalry",
+      "ranged_infantry",
+      "line_mounted_ranged"
+    ],
+    "attack": "piercing",
+    "armor": "heavy",
+    "hp": 279,
+    "damage": 16,
+    "range": 125,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 154,
+      "ouro": 63
+    },
+    "era": 7,
+    "civilization": "shared",
+    "line": "mounted_ranged",
+    "production_time": 22.3,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "mounted_rifle",
+    "building": "stable",
+    "model": "rider",
+    "target_multipliers": {}
+  },
+  "mounted_rifle": {
+    "name": "Fuzileiro montado",
+    "glyph": "C",
+    "tags": [
+      "cavalry",
+      "ranged_infantry",
+      "line_mounted_ranged"
+    ],
+    "attack": "piercing",
+    "armor": "heavy",
+    "hp": 301,
+    "damage": 16,
+    "range": 125,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 165,
+      "ouro": 68
+    },
+    "era": 8,
+    "civilization": "shared",
+    "line": "mounted_ranged",
+    "production_time": 22.8,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 9,
+    "upgrade_to": "",
+    "building": "stable",
+    "model": "rider",
+    "target_multipliers": {}
+  },
+  "ram": {
+    "name": "Aríete",
+    "glyph": "R",
+    "tags": [
+      "siege",
+      "line_rams"
+    ],
+    "attack": "siege",
+    "armor": "pierce_protected",
+    "hp": 231,
+    "damage": 31,
+    "range": 32,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 0,
+    "priorities": [
+      "building"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 128,
+      "ouro": 52
+    },
+    "era": 2,
+    "civilization": "shared",
+    "line": "rams",
+    "production_time": 26.2,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "heavy_ram",
+    "building": "workshop",
+    "model": "ram"
+  },
+  "heavy_ram": {
+    "name": "Aríete reforçado",
+    "glyph": "R",
+    "tags": [
+      "siege",
+      "line_rams"
+    ],
+    "attack": "siege",
+    "armor": "pierce_protected",
+    "hp": 290,
+    "damage": 39,
+    "range": 32,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 0,
+    "priorities": [
+      "building"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 156,
+      "ouro": 64
+    },
+    "era": 4,
+    "civilization": "shared",
+    "line": "rams",
+    "production_time": 27.5,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 7,
+    "upgrade_to": "",
+    "building": "workshop",
+    "model": "ram"
+  },
+  "catapult": {
+    "name": "Catapulta",
+    "glyph": "TR",
+    "tags": [
+      "siege",
+      "line_catapults"
+    ],
+    "attack": "siege",
+    "armor": "pierce_protected",
+    "hp": 192,
+    "damage": 57,
+    "range": 204,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 35,
+    "priorities": [
+      "building"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 199,
+      "ouro": 81
+    },
+    "era": 3,
+    "civilization": "shared",
+    "line": "catapults",
+    "production_time": 26.9,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 8,
+    "upgrade_to": "onager",
+    "building": "workshop",
+    "model": "trebuchet"
+  },
+  "onager": {
+    "name": "Onagro",
+    "glyph": "TR",
+    "tags": [
+      "siege",
+      "line_catapults"
+    ],
+    "attack": "siege",
+    "armor": "pierce_protected",
+    "hp": 214,
+    "damage": 64,
+    "range": 209,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 35,
+    "priorities": [
+      "building"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 219,
+      "ouro": 89
+    },
+    "era": 4,
+    "civilization": "shared",
+    "line": "catapults",
+    "production_time": 27.5,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 8,
+    "upgrade_to": "trebuchet",
+    "building": "workshop",
+    "model": "trebuchet"
+  },
+  "trebuchet": {
+    "name": "Trabuco",
+    "glyph": "TR",
+    "tags": [
+      "siege",
+      "line_catapults"
+    ],
+    "attack": "siege",
+    "armor": "pierce_protected",
+    "hp": 236,
+    "damage": 70,
+    "range": 214,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 35,
+    "priorities": [
+      "building"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 239,
+      "ouro": 98
+    },
+    "era": 5,
+    "civilization": "shared",
+    "line": "catapults",
+    "production_time": 28.1,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 8,
+    "upgrade_to": "",
+    "building": "workshop",
+    "model": "trebuchet"
+  },
+  "arquebus": {
+    "name": "Arcabuzeiro",
+    "glyph": "FZ",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_firearms"
+    ],
+    "attack": "ballistic",
+    "armor": "projectile_protected",
+    "hp": 199,
+    "damage": 42,
+    "range": 166,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 101,
+      "ferro": 59
+    },
+    "era": 6,
+    "civilization": "shared",
+    "line": "firearms",
+    "production_time": 13.8,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "musketeer",
+    "building": "barracks",
+    "model": "firearms"
+  },
+  "musketeer": {
+    "name": "Mosqueteiro",
+    "glyph": "FZ",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_firearms"
+    ],
+    "attack": "ballistic",
+    "armor": "projectile_protected",
+    "hp": 216,
+    "damage": 46,
+    "range": 170,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 109,
+      "ferro": 63
+    },
+    "era": 7,
+    "civilization": "shared",
+    "line": "firearms",
+    "production_time": 14.1,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "rifleman",
+    "building": "barracks",
+    "model": "firearms"
+  },
+  "rifleman": {
+    "name": "Fuzileiro",
+    "glyph": "FZ",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_firearms"
+    ],
+    "attack": "ballistic",
+    "armor": "projectile_protected",
+    "hp": 233,
+    "damage": 49,
+    "range": 174,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 116,
+      "ferro": 68
+    },
+    "era": 8,
+    "civilization": "shared",
+    "line": "firearms",
+    "production_time": 14.4,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "bolt_rifle",
+    "building": "barracks",
+    "model": "firearms"
+  },
+  "bolt_rifle": {
+    "name": "Infantaria de trincheira",
+    "glyph": "FZ",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_firearms"
+    ],
+    "attack": "ballistic",
+    "armor": "projectile_protected",
+    "hp": 250,
+    "damage": 53,
+    "range": 177,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 124,
+      "ferro": 72
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "firearms",
+    "production_time": 14.7,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "automatic_rifle",
+    "building": "barracks",
+    "model": "firearms"
+  },
+  "automatic_rifle": {
+    "name": "Infantaria automática",
+    "glyph": "FZ",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_firearms"
+    ],
+    "attack": "ballistic",
+    "armor": "projectile_protected",
+    "hp": 266,
+    "damage": 56,
+    "range": 181,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 132,
+      "ferro": 77
+    },
+    "era": 10,
+    "civilization": "shared",
+    "line": "firearms",
+    "production_time": 15.0,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "modern_infantry",
+    "building": "barracks",
+    "model": "firearms"
+  },
+  "modern_infantry": {
+    "name": "Infantaria contemporânea",
+    "glyph": "FZ",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_firearms"
+    ],
+    "attack": "ballistic",
+    "armor": "projectile_protected",
+    "hp": 283,
+    "damage": 60,
+    "range": 185,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 140,
+      "ferro": 82
+    },
+    "era": 11,
+    "civilization": "shared",
+    "line": "firearms",
+    "production_time": 15.3,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "energy_infantry",
+    "building": "barracks",
+    "model": "firearms"
+  },
+  "energy_infantry": {
+    "name": "Infantaria de energia",
+    "glyph": "FZ",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_firearms"
+    ],
+    "attack": "ballistic",
+    "armor": "projectile_protected",
+    "hp": 300,
+    "damage": 64,
+    "range": 189,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 148,
+      "ferro": 86
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "firearms",
+    "production_time": 15.6,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "nano_infantry",
+    "building": "barracks",
+    "model": "firearms"
+  },
+  "nano_infantry": {
+    "name": "Infantaria assistida",
+    "glyph": "FZ",
+    "tags": [
+      "infantry",
+      "ranged_infantry",
+      "line_firearms"
+    ],
+    "attack": "ballistic",
+    "armor": "projectile_protected",
+    "hp": 317,
+    "damage": 67,
+    "range": 193,
+    "speed": 61,
+    "cadence": 1.5,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 155,
+      "ferro": 91
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "firearms",
+    "production_time": 15.9,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "barracks",
+    "model": "firearms"
+  },
+  "bombard": {
+    "name": "Bombarda",
+    "glyph": "AC",
+    "tags": [
+      "artillery",
+      "siege",
+      "line_artillery"
+    ],
+    "attack": "high_explosive",
+    "armor": "vehicle",
+    "hp": 282,
+    "damage": 75,
+    "range": 230,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 40,
+    "priorities": [
+      "building"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 151,
+      "ferro": 151,
+      "ouro": 76
+    },
+    "era": 6,
+    "civilization": "shared",
+    "line": "artillery",
+    "production_time": 28.7,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "cannon",
+    "building": "workshop",
+    "model": "field_gun"
+  },
+  "cannon": {
+    "name": "Canhão de campanha",
+    "glyph": "AC",
+    "tags": [
+      "artillery",
+      "siege",
+      "line_artillery"
+    ],
+    "attack": "high_explosive",
+    "armor": "vehicle",
+    "hp": 306,
+    "damage": 82,
+    "range": 235,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 40,
+    "priorities": [
+      "building"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 163,
+      "ferro": 163,
+      "ouro": 81
+    },
+    "era": 7,
+    "civilization": "shared",
+    "line": "artillery",
+    "production_time": 29.4,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "field_gun",
+    "building": "workshop",
+    "model": "field_gun"
+  },
+  "field_gun": {
+    "name": "Artilharia industrial",
+    "glyph": "AC",
+    "tags": [
+      "artillery",
+      "siege",
+      "line_artillery"
+    ],
+    "attack": "high_explosive",
+    "armor": "vehicle",
+    "hp": 330,
+    "damage": 88,
+    "range": 241,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 40,
+    "priorities": [
+      "building"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 175,
+      "ferro": 175,
+      "ouro": 87
+    },
+    "era": 8,
+    "civilization": "shared",
+    "line": "artillery",
+    "production_time": 30.0,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "heavy_field_gun",
+    "building": "workshop",
+    "model": "field_gun"
+  },
+  "heavy_field_gun": {
+    "name": "Canhão pesado",
+    "glyph": "AC",
+    "tags": [
+      "artillery",
+      "siege",
+      "line_artillery"
+    ],
+    "attack": "high_explosive",
+    "armor": "vehicle",
+    "hp": 354,
+    "damage": 95,
+    "range": 246,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 40,
+    "priorities": [
+      "building"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 186,
+      "ferro": 186,
+      "ouro": 93
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "artillery",
+    "production_time": 30.6,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "howitzer",
+    "building": "workshop",
+    "model": "field_gun"
+  },
+  "howitzer": {
+    "name": "Obuseiro",
+    "glyph": "AC",
+    "tags": [
+      "artillery",
+      "siege",
+      "line_artillery"
+    ],
+    "attack": "high_explosive",
+    "armor": "vehicle",
+    "hp": 377,
+    "damage": 101,
+    "range": 252,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 40,
+    "priorities": [
+      "building"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 198,
+      "ferro": 198,
+      "ouro": 99
+    },
+    "era": 10,
+    "civilization": "shared",
+    "line": "artillery",
+    "production_time": 31.2,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "mobile_howitzer",
+    "building": "workshop",
+    "model": "field_gun"
+  },
+  "mobile_howitzer": {
+    "name": "Obuseiro autopropulsado",
+    "glyph": "AC",
+    "tags": [
+      "artillery",
+      "siege",
+      "line_artillery"
+    ],
+    "attack": "high_explosive",
+    "armor": "vehicle",
+    "hp": 401,
+    "damage": 108,
+    "range": 257,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 40,
+    "priorities": [
+      "building"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 210,
+      "ferro": 210,
+      "ouro": 105
+    },
+    "era": 11,
+    "civilization": "shared",
+    "line": "artillery",
+    "production_time": 31.9,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "smart_artillery",
+    "building": "workshop",
+    "model": "field_gun"
+  },
+  "smart_artillery": {
+    "name": "Artilharia guiada",
+    "glyph": "AC",
+    "tags": [
+      "artillery",
+      "siege",
+      "line_artillery"
+    ],
+    "attack": "high_explosive",
+    "armor": "vehicle",
+    "hp": 425,
+    "damage": 114,
+    "range": 262,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 40,
+    "priorities": [
+      "building"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 221,
+      "ferro": 221,
+      "ouro": 111
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "artillery",
+    "production_time": 32.5,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "energy_artillery",
+    "building": "workshop",
+    "model": "field_gun"
+  },
+  "energy_artillery": {
+    "name": "Artilharia eletromagnética",
+    "glyph": "AC",
+    "tags": [
+      "artillery",
+      "siege",
+      "line_artillery"
+    ],
+    "attack": "high_explosive",
+    "armor": "vehicle",
+    "hp": 449,
+    "damage": 120,
+    "range": 268,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 40,
+    "priorities": [
+      "building"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 233,
+      "ferro": 233,
+      "ouro": 117
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "artillery",
+    "production_time": 33.1,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "workshop",
+    "model": "field_gun"
+  },
+  "anti_tank": {
+    "name": "Fuzil antitanque",
+    "glyph": "AT",
+    "tags": [
+      "infantry",
+      "anti_tank",
+      "line_anti_tank"
+    ],
+    "attack": "anti_tank",
+    "armor": "projectile_protected",
+    "hp": 198,
+    "damage": 66,
+    "range": 166,
+    "speed": 61,
+    "cadence": 2.4,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "tank",
+      "light_vehicle"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 103,
+      "ferro": 145
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "anti_tank",
+    "production_time": 14.7,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "bazooka",
+    "building": "barracks",
+    "model": "anti_tank"
+  },
+  "bazooka": {
+    "name": "Equipe de foguetes",
+    "glyph": "AT",
+    "tags": [
+      "infantry",
+      "anti_tank",
+      "line_anti_tank"
+    ],
+    "attack": "anti_tank",
+    "armor": "projectile_protected",
+    "hp": 211,
+    "damage": 70,
+    "range": 170,
+    "speed": 61,
+    "cadence": 2.4,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "tank",
+      "light_vehicle"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 110,
+      "ferro": 154
+    },
+    "era": 10,
+    "civilization": "shared",
+    "line": "anti_tank",
+    "production_time": 15.0,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "missile_team",
+    "building": "barracks",
+    "model": "anti_tank"
+  },
+  "missile_team": {
+    "name": "Equipe de mísseis",
+    "glyph": "AT",
+    "tags": [
+      "infantry",
+      "anti_tank",
+      "line_anti_tank"
+    ],
+    "attack": "anti_tank",
+    "armor": "projectile_protected",
+    "hp": 224,
+    "damage": 75,
+    "range": 173,
+    "speed": 61,
+    "cadence": 2.4,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "tank",
+      "light_vehicle"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 116,
+      "ferro": 163
+    },
+    "era": 11,
+    "civilization": "shared",
+    "line": "anti_tank",
+    "production_time": 15.3,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "rail_team",
+    "building": "barracks",
+    "model": "anti_tank"
+  },
+  "rail_team": {
+    "name": "Equipe eletromagnética",
+    "glyph": "AT",
+    "tags": [
+      "infantry",
+      "anti_tank",
+      "line_anti_tank"
+    ],
+    "attack": "anti_tank",
+    "armor": "projectile_protected",
+    "hp": 238,
+    "damage": 80,
+    "range": 177,
+    "speed": 61,
+    "cadence": 2.4,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "tank",
+      "light_vehicle"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 123,
+      "ferro": 172
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "anti_tank",
+    "production_time": 15.6,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "nano_lancer",
+    "building": "barracks",
+    "model": "anti_tank"
+  },
+  "nano_lancer": {
+    "name": "Equipe de ruptura",
+    "glyph": "AT",
+    "tags": [
+      "infantry",
+      "anti_tank",
+      "line_anti_tank"
+    ],
+    "attack": "anti_tank",
+    "armor": "projectile_protected",
+    "hp": 251,
+    "damage": 84,
+    "range": 181,
+    "speed": 61,
+    "cadence": 2.4,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "tank",
+      "light_vehicle"
+    ],
+    "population": 1,
+    "cost": {
+      "comida": 130,
+      "ferro": 181
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "anti_tank",
+    "production_time": 15.9,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "barracks",
+    "model": "anti_tank"
+  },
+  "anti_air": {
+    "name": "Artilharia antiaérea",
+    "glyph": "AA",
+    "tags": [
+      "anti_air",
+      "line_anti_air"
+    ],
+    "attack": "anti_air",
+    "armor": "vehicle",
+    "hp": 312,
+    "damage": 55,
+    "range": 206,
+    "speed": 34,
+    "cadence": 0.9,
+    "accuracy": 1,
+    "aoe": 0,
+    "priorities": [
+      "aircraft"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 197,
+      "ouro": 93
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "anti_air",
+    "production_time": 30.6,
+    "domain": "land",
+    "targets": [
+      "air"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "flak",
+    "building": "factory",
+    "model": "anti_air"
+  },
+  "flak": {
+    "name": "Bateria antiaérea",
+    "glyph": "AA",
+    "tags": [
+      "anti_air",
+      "line_anti_air"
+    ],
+    "attack": "anti_air",
+    "armor": "vehicle",
+    "hp": 333,
+    "damage": 59,
+    "range": 211,
+    "speed": 34,
+    "cadence": 0.9,
+    "accuracy": 1,
+    "aoe": 0,
+    "priorities": [
+      "aircraft"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 209,
+      "ouro": 99
+    },
+    "era": 10,
+    "civilization": "shared",
+    "line": "anti_air",
+    "production_time": 31.2,
+    "domain": "land",
+    "targets": [
+      "air"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "missile_aa",
+    "building": "factory",
+    "model": "anti_air"
+  },
+  "missile_aa": {
+    "name": "Defesa de mísseis",
+    "glyph": "AA",
+    "tags": [
+      "anti_air",
+      "line_anti_air"
+    ],
+    "attack": "anti_air",
+    "armor": "vehicle",
+    "hp": 354,
+    "damage": 62,
+    "range": 215,
+    "speed": 34,
+    "cadence": 0.9,
+    "accuracy": 1,
+    "aoe": 0,
+    "priorities": [
+      "aircraft"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 221,
+      "ouro": 105
+    },
+    "era": 11,
+    "civilization": "shared",
+    "line": "anti_air",
+    "production_time": 31.9,
+    "domain": "land",
+    "targets": [
+      "air"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "laser_aa",
+    "building": "factory",
+    "model": "anti_air"
+  },
+  "laser_aa": {
+    "name": "Defesa a laser",
+    "glyph": "AA",
+    "tags": [
+      "anti_air",
+      "line_anti_air"
+    ],
+    "attack": "anti_air",
+    "armor": "vehicle",
+    "hp": 375,
+    "damage": 66,
+    "range": 220,
+    "speed": 34,
+    "cadence": 0.9,
+    "accuracy": 1,
+    "aoe": 0,
+    "priorities": [
+      "aircraft"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 234,
+      "ouro": 111
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "anti_air",
+    "production_time": 32.5,
+    "domain": "land",
+    "targets": [
+      "air"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "pulse_aa",
+    "building": "factory",
+    "model": "anti_air"
+  },
+  "pulse_aa": {
+    "name": "Defesa de pulsos",
+    "glyph": "AA",
+    "tags": [
+      "anti_air",
+      "line_anti_air"
+    ],
+    "attack": "anti_air",
+    "armor": "vehicle",
+    "hp": 396,
+    "damage": 70,
+    "range": 224,
+    "speed": 34,
+    "cadence": 0.9,
+    "accuracy": 1,
+    "aoe": 0,
+    "priorities": [
+      "aircraft"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 246,
+      "ouro": 117
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "anti_air",
+    "production_time": 33.1,
+    "domain": "land",
+    "targets": [
+      "air"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "factory",
+    "model": "anti_air"
+  },
+  "tank": {
+    "name": "Tanque inicial",
+    "glyph": "TQ",
+    "tags": [
+      "tank",
+      "line_armor"
+    ],
+    "attack": "armor_piercing",
+    "armor": "vehicle",
+    "hp": 790,
+    "damage": 92,
+    "range": 143,
+    "speed": 48,
+    "cadence": 2,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 3,
+    "cost": {
+      "ferro": 352,
+      "ouro": 186
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "armor",
+    "production_time": 39.2,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "medium_tank",
+    "building": "factory",
+    "model": "tank"
+  },
+  "medium_tank": {
+    "name": "Tanque de batalha",
+    "glyph": "TQ",
+    "tags": [
+      "tank",
+      "line_armor"
+    ],
+    "attack": "armor_piercing",
+    "armor": "vehicle",
+    "hp": 844,
+    "damage": 99,
+    "range": 146,
+    "speed": 48,
+    "cadence": 2,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 3,
+    "cost": {
+      "ferro": 374,
+      "ouro": 198
+    },
+    "era": 10,
+    "civilization": "shared",
+    "line": "armor",
+    "production_time": 40.0,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "main_tank",
+    "building": "factory",
+    "model": "tank"
+  },
+  "main_tank": {
+    "name": "Tanque contemporâneo",
+    "glyph": "TQ",
+    "tags": [
+      "tank",
+      "line_armor"
+    ],
+    "attack": "armor_piercing",
+    "armor": "vehicle",
+    "hp": 897,
+    "damage": 105,
+    "range": 149,
+    "speed": 48,
+    "cadence": 2,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 3,
+    "cost": {
+      "ferro": 396,
+      "ouro": 210
+    },
+    "era": 11,
+    "civilization": "shared",
+    "line": "armor",
+    "production_time": 40.8,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "coil_tank",
+    "building": "factory",
+    "model": "tank"
+  },
+  "coil_tank": {
+    "name": "Tanque eletromagnético",
+    "glyph": "TQ",
+    "tags": [
+      "tank",
+      "line_armor"
+    ],
+    "attack": "armor_piercing",
+    "armor": "vehicle",
+    "hp": 950,
+    "damage": 111,
+    "range": 153,
+    "speed": 48,
+    "cadence": 2,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 3,
+    "cost": {
+      "ferro": 418,
+      "ouro": 221
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "armor",
+    "production_time": 41.6,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "grav_tank",
+    "building": "factory",
+    "model": "tank"
+  },
+  "grav_tank": {
+    "name": "Blindado de suspensão",
+    "glyph": "TQ",
+    "tags": [
+      "tank",
+      "line_armor"
+    ],
+    "attack": "armor_piercing",
+    "armor": "vehicle",
+    "hp": 1003,
+    "damage": 118,
+    "range": 156,
+    "speed": 48,
+    "cadence": 2,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 3,
+    "cost": {
+      "ferro": 440,
+      "ouro": 233
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "armor",
+    "production_time": 42.4,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "factory",
+    "model": "tank"
+  },
+  "scout_car": {
+    "name": "Carro de reconhecimento",
+    "glyph": "CR",
+    "tags": [
+      "light_vehicle",
+      "line_recon"
+    ],
+    "attack": "ballistic",
+    "armor": "vehicle",
+    "hp": 416,
+    "damage": 48,
+    "range": 114,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 155,
+      "ouro": 93
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "recon",
+    "production_time": 23.3,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "armored_car",
+    "building": "factory",
+    "model": "scout_car"
+  },
+  "armored_car": {
+    "name": "Carro blindado",
+    "glyph": "CR",
+    "tags": [
+      "light_vehicle",
+      "line_recon"
+    ],
+    "attack": "ballistic",
+    "armor": "vehicle",
+    "hp": 444,
+    "damage": 52,
+    "range": 117,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 165,
+      "ouro": 99
+    },
+    "era": 10,
+    "civilization": "shared",
+    "line": "recon",
+    "production_time": 23.8,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "recon_car",
+    "building": "factory",
+    "model": "scout_car"
+  },
+  "recon_car": {
+    "name": "Veículo de reconhecimento",
+    "glyph": "CR",
+    "tags": [
+      "light_vehicle",
+      "line_recon"
+    ],
+    "attack": "ballistic",
+    "armor": "vehicle",
+    "hp": 472,
+    "damage": 55,
+    "range": 120,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 175,
+      "ouro": 105
+    },
+    "era": 11,
+    "civilization": "shared",
+    "line": "recon",
+    "production_time": 24.2,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "drone_rover",
+    "building": "factory",
+    "model": "scout_car"
+  },
+  "drone_rover": {
+    "name": "Veículo autônomo",
+    "glyph": "CR",
+    "tags": [
+      "light_vehicle",
+      "line_recon"
+    ],
+    "attack": "ballistic",
+    "armor": "vehicle",
+    "hp": 500,
+    "damage": 58,
+    "range": 122,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 184,
+      "ouro": 111
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "recon",
+    "production_time": 24.7,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "recon_hover",
+    "building": "factory",
+    "model": "scout_car"
+  },
+  "recon_hover": {
+    "name": "Explorador de suspensão",
+    "glyph": "CR",
+    "tags": [
+      "light_vehicle",
+      "line_recon"
+    ],
+    "attack": "ballistic",
+    "armor": "vehicle",
+    "hp": 528,
+    "damage": 62,
+    "range": 125,
+    "speed": 100,
+    "cadence": 1.3,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 194,
+      "ouro": 117
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "recon",
+    "production_time": 25.2,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "factory",
+    "model": "scout_car"
+  },
+  "assault_mech": {
+    "name": "Autômato de assalto",
+    "glyph": "TB",
+    "tags": [
+      "machine",
+      "tank",
+      "line_mechs"
+    ],
+    "attack": "armor_piercing",
+    "armor": "vehicle",
+    "hp": 1300,
+    "damage": 159,
+    "range": 153,
+    "speed": 55,
+    "cadence": 2,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 3,
+    "cost": {
+      "ferro": 541,
+      "ouro": 295
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "mechs",
+    "production_time": 41.6,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "nano_mech",
+    "building": "cyber_factory",
+    "model": "mech"
+  },
+  "nano_mech": {
+    "name": "Autômato adaptativo",
+    "glyph": "TB",
+    "tags": [
+      "machine",
+      "tank",
+      "line_mechs"
+    ],
+    "attack": "armor_piercing",
+    "armor": "vehicle",
+    "hp": 1373,
+    "damage": 168,
+    "range": 156,
+    "speed": 55,
+    "cadence": 2,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry",
+      "siege"
+    ],
+    "population": 3,
+    "cost": {
+      "ferro": 570,
+      "ouro": 311
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "mechs",
+    "production_time": 42.4,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "cyber_factory",
+    "model": "mech"
+  },
+  "siege_mech": {
+    "name": "Autômato de artilharia",
+    "glyph": "OB",
+    "tags": [
+      "machine",
+      "artillery",
+      "siege",
+      "line_siege_mechs"
+    ],
+    "attack": "high_explosive",
+    "armor": "vehicle",
+    "hp": 538,
+    "damage": 164,
+    "range": 293,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 52,
+    "priorities": [
+      "building"
+    ],
+    "population": 3,
+    "cost": {
+      "ferro": 344,
+      "ouro": 172
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "siege_mechs",
+    "production_time": 32.5,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "nano_siege",
+    "building": "cyber_factory",
+    "model": "mech"
+  },
+  "nano_siege": {
+    "name": "Autômato de longo alcance",
+    "glyph": "OB",
+    "tags": [
+      "machine",
+      "artillery",
+      "siege",
+      "line_siege_mechs"
+    ],
+    "attack": "high_explosive",
+    "armor": "vehicle",
+    "hp": 568,
+    "damage": 174,
+    "range": 299,
+    "speed": 34,
+    "cadence": 2.2,
+    "accuracy": 1,
+    "aoe": 52,
+    "priorities": [
+      "building"
+    ],
+    "population": 3,
+    "cost": {
+      "ferro": 363,
+      "ouro": 181
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "siege_mechs",
+    "production_time": 33.1,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "cyber_factory",
+    "model": "mech"
+  },
+  "support_mech": {
+    "name": "Autômato de manutenção",
+    "glyph": "IM",
+    "tags": [
+      "machine",
+      "support",
+      "line_support_mechs"
+    ],
+    "attack": "ballistic",
+    "armor": "ballistic_protected",
+    "hp": 388,
+    "damage": 0,
+    "range": 189,
+    "speed": 61,
+    "cadence": 1,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 184,
+      "ferro": 111
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "support_mechs",
+    "production_time": 15.6,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "nano_support",
+    "building": "cyber_lab",
+    "model": "mech",
+    "abilities": [
+      "heal",
+      "shield"
+    ],
+    "power_max": 100,
+    "power_regen": 2.0
+  },
+  "nano_support": {
+    "name": "Autômato restaurador",
+    "glyph": "IM",
+    "tags": [
+      "machine",
+      "support",
+      "line_support_mechs"
+    ],
+    "attack": "ballistic",
+    "armor": "ballistic_protected",
+    "hp": 409,
+    "damage": 0,
+    "range": 193,
+    "speed": 61,
+    "cadence": 1,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 194,
+      "ferro": 117
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "support_mechs",
+    "production_time": 15.9,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "cyber_lab",
+    "model": "mech",
+    "abilities": [
+      "heal",
+      "shield"
+    ],
+    "power_max": 100,
+    "power_regen": 2.0
+  },
+  "galley": {
+    "name": "Galé",
+    "glyph": "GA",
+    "tags": [
+      "ship",
+      "line_ships"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 221,
+    "damage": 22,
+    "range": 132,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 3,
+    "cost": {
+      "madeira": 144,
+      "ouro": 57
+    },
+    "era": 1,
+    "civilization": "shared",
+    "line": "ships",
+    "production_time": 22.5,
+    "domain": "sea",
+    "targets": [
+      "sea",
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "war_galley",
+    "building": "dock",
+    "model": "galley",
+    "sonar": 200
+  },
+  "war_galley": {
+    "name": "Galé de guerra",
+    "glyph": "GA",
+    "tags": [
+      "ship",
+      "line_ships"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 253,
+    "damage": 25,
+    "range": 136,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 3,
+    "cost": {
+      "madeira": 162,
+      "ouro": 64
+    },
+    "era": 2,
+    "civilization": "shared",
+    "line": "ships",
+    "production_time": 23.1,
+    "domain": "sea",
+    "targets": [
+      "sea",
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "trireme",
+    "building": "dock",
+    "model": "galley",
+    "sonar": 200
+  },
+  "trireme": {
+    "name": "Navio de remos",
+    "glyph": "GA",
+    "tags": [
+      "ship",
+      "line_ships"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 285,
+    "damage": 29,
+    "range": 139,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 3,
+    "cost": {
+      "madeira": 181,
+      "ouro": 71
+    },
+    "era": 3,
+    "civilization": "shared",
+    "line": "ships",
+    "production_time": 23.6,
+    "domain": "sea",
+    "targets": [
+      "sea",
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "dromon",
+    "building": "dock",
+    "model": "galley",
+    "sonar": 200
+  },
+  "dromon": {
+    "name": "Galé reforçada",
+    "glyph": "GA",
+    "tags": [
+      "ship",
+      "line_ships"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 317,
+    "damage": 32,
+    "range": 143,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 3,
+    "cost": {
+      "madeira": 199,
+      "ouro": 78
+    },
+    "era": 4,
+    "civilization": "shared",
+    "line": "ships",
+    "production_time": 24.2,
+    "domain": "sea",
+    "targets": [
+      "sea",
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "warship",
+    "building": "dock",
+    "model": "galley",
+    "sonar": 200
+  },
+  "warship": {
+    "name": "Navio medieval",
+    "glyph": "GA",
+    "tags": [
+      "ship",
+      "line_ships"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 350,
+    "damage": 35,
+    "range": 146,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 3,
+    "cost": {
+      "madeira": 217,
+      "ouro": 85
+    },
+    "era": 5,
+    "civilization": "shared",
+    "line": "ships",
+    "production_time": 24.8,
+    "domain": "sea",
+    "targets": [
+      "sea",
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "caravel",
+    "building": "dock",
+    "model": "galley",
+    "sonar": 200
+  },
+  "caravel": {
+    "name": "Caravela de guerra",
+    "glyph": "GA",
+    "tags": [
+      "ship",
+      "line_ships"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 382,
+    "damage": 38,
+    "range": 150,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 3,
+    "cost": {
+      "madeira": 235,
+      "ouro": 92
+    },
+    "era": 6,
+    "civilization": "shared",
+    "line": "ships",
+    "production_time": 25.3,
+    "domain": "sea",
+    "targets": [
+      "sea",
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "galleon",
+    "building": "dock",
+    "model": "galley",
+    "sonar": 200
+  },
+  "galleon": {
+    "name": "Galeão",
+    "glyph": "GA",
+    "tags": [
+      "ship",
+      "line_ships"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 414,
+    "damage": 42,
+    "range": 153,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 3,
+    "cost": {
+      "madeira": 253,
+      "ouro": 100
+    },
+    "era": 7,
+    "civilization": "shared",
+    "line": "ships",
+    "production_time": 25.9,
+    "domain": "sea",
+    "targets": [
+      "sea",
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "frigate",
+    "building": "dock",
+    "model": "galley",
+    "sonar": 200
+  },
+  "frigate": {
+    "name": "Fragata a vela",
+    "glyph": "GA",
+    "tags": [
+      "ship",
+      "line_ships"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 446,
+    "damage": 45,
+    "range": 157,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 3,
+    "cost": {
+      "madeira": 272,
+      "ouro": 107
+    },
+    "era": 8,
+    "civilization": "shared",
+    "line": "ships",
+    "production_time": 26.4,
+    "domain": "sea",
+    "targets": [
+      "sea",
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "destroyer",
+    "building": "dock",
+    "model": "galley",
+    "sonar": 200
+  },
+  "destroyer": {
+    "name": "Contratorpedeiro",
+    "glyph": "GA",
+    "tags": [
+      "ship",
+      "line_ships"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 478,
+    "damage": 48,
+    "range": 160,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 3,
+    "cost": {
+      "madeira": 290,
+      "ouro": 114
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "ships",
+    "production_time": 27.0,
+    "domain": "sea",
+    "targets": [
+      "sea",
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "modern_destroyer",
+    "building": "dock",
+    "model": "galley",
+    "sonar": 200
+  },
+  "modern_destroyer": {
+    "name": "Contratorpedeiro oceânico",
+    "glyph": "GA",
+    "tags": [
+      "ship",
+      "line_ships"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 511,
+    "damage": 52,
+    "range": 164,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 3,
+    "cost": {
+      "madeira": 308,
+      "ouro": 121
+    },
+    "era": 10,
+    "civilization": "shared",
+    "line": "ships",
+    "production_time": 27.5,
+    "domain": "sea",
+    "targets": [
+      "sea",
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "missile_destroyer",
+    "building": "dock",
+    "model": "galley",
+    "sonar": 200
+  },
+  "missile_destroyer": {
+    "name": "Escolta de mísseis",
+    "glyph": "GA",
+    "tags": [
+      "ship",
+      "line_ships"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 543,
+    "damage": 55,
+    "range": 167,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 3,
+    "cost": {
+      "madeira": 326,
+      "ouro": 128
+    },
+    "era": 11,
+    "civilization": "shared",
+    "line": "ships",
+    "production_time": 28.0,
+    "domain": "sea",
+    "targets": [
+      "sea",
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "stealth_destroyer",
+    "building": "dock",
+    "model": "galley",
+    "sonar": 200
+  },
+  "stealth_destroyer": {
+    "name": "Escolta furtiva",
+    "glyph": "GA",
+    "tags": [
+      "ship",
+      "line_ships"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 575,
+    "damage": 58,
+    "range": 171,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 3,
+    "cost": {
+      "madeira": 344,
+      "ouro": 135
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "ships",
+    "production_time": 28.6,
+    "domain": "sea",
+    "targets": [
+      "sea",
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "energy_frigate",
+    "building": "dock",
+    "model": "galley",
+    "sonar": 200
+  },
+  "energy_frigate": {
+    "name": "Fragata de energia",
+    "glyph": "GA",
+    "tags": [
+      "ship",
+      "line_ships"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 607,
+    "damage": 62,
+    "range": 174,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 3,
+    "cost": {
+      "madeira": 363,
+      "ouro": 142
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "ships",
+    "production_time": 29.1,
+    "domain": "sea",
+    "targets": [
+      "sea",
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "dock",
+    "model": "galley",
+    "sonar": 200
+  },
+  "ironclad": {
+    "name": "Encouraçado inicial",
+    "glyph": "CZ",
+    "tags": [
+      "ship",
+      "large_ship",
+      "anti_air",
+      "line_heavy_ships"
+    ],
+    "attack": "anti_air",
+    "armor": "naval",
+    "hp": 951,
+    "damage": 66,
+    "range": 252,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "aircraft"
+    ],
+    "population": 4,
+    "cost": {
+      "ferro": 369,
+      "ouro": 213
+    },
+    "era": 8,
+    "civilization": "shared",
+    "line": "heavy_ships",
+    "production_time": 26.4,
+    "domain": "sea",
+    "targets": [
+      "air",
+      "sea"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "battleship",
+    "sonar": 0,
+    "target_multipliers": {},
+    "building": "dock",
+    "model": "cruiser"
+  },
+  "battleship": {
+    "name": "Navio de linha",
+    "glyph": "CZ",
+    "tags": [
+      "ship",
+      "large_ship",
+      "anti_air",
+      "line_heavy_ships"
+    ],
+    "attack": "anti_air",
+    "armor": "naval",
+    "hp": 1019,
+    "damage": 70,
+    "range": 258,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "aircraft"
+    ],
+    "population": 4,
+    "cost": {
+      "ferro": 393,
+      "ouro": 228
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "heavy_ships",
+    "production_time": 27.0,
+    "domain": "sea",
+    "targets": [
+      "air",
+      "sea"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "cruiser",
+    "sonar": 0,
+    "target_multipliers": {},
+    "building": "dock",
+    "model": "cruiser"
+  },
+  "cruiser": {
+    "name": "Cruzador",
+    "glyph": "CZ",
+    "tags": [
+      "ship",
+      "large_ship",
+      "anti_air",
+      "line_heavy_ships"
+    ],
+    "attack": "anti_air",
+    "armor": "naval",
+    "hp": 1088,
+    "damage": 75,
+    "range": 263,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "aircraft"
+    ],
+    "population": 4,
+    "cost": {
+      "ferro": 418,
+      "ouro": 242
+    },
+    "era": 10,
+    "civilization": "shared",
+    "line": "heavy_ships",
+    "production_time": 27.5,
+    "domain": "sea",
+    "targets": [
+      "air",
+      "sea"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "missile_cruiser",
+    "sonar": 0,
+    "target_multipliers": {},
+    "building": "dock",
+    "model": "cruiser"
+  },
+  "missile_cruiser": {
+    "name": "Cruzador de mísseis",
+    "glyph": "CZ",
+    "tags": [
+      "ship",
+      "large_ship",
+      "anti_air",
+      "line_heavy_ships"
+    ],
+    "attack": "anti_air",
+    "armor": "naval",
+    "hp": 1156,
+    "damage": 80,
+    "range": 269,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "aircraft"
+    ],
+    "population": 4,
+    "cost": {
+      "ferro": 443,
+      "ouro": 256
+    },
+    "era": 11,
+    "civilization": "shared",
+    "line": "heavy_ships",
+    "production_time": 28.0,
+    "domain": "sea",
+    "targets": [
+      "air",
+      "sea"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "stealth_cruiser",
+    "sonar": 0,
+    "target_multipliers": {},
+    "building": "dock",
+    "model": "cruiser"
+  },
+  "stealth_cruiser": {
+    "name": "Cruzador furtivo",
+    "glyph": "CZ",
+    "tags": [
+      "ship",
+      "large_ship",
+      "anti_air",
+      "line_heavy_ships"
+    ],
+    "attack": "anti_air",
+    "armor": "naval",
+    "hp": 1225,
+    "damage": 85,
+    "range": 275,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "aircraft"
+    ],
+    "population": 4,
+    "cost": {
+      "ferro": 467,
+      "ouro": 271
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "heavy_ships",
+    "production_time": 28.6,
+    "domain": "sea",
+    "targets": [
+      "air",
+      "sea"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "arsenal_ship",
+    "sonar": 0,
+    "target_multipliers": {},
+    "building": "dock",
+    "model": "cruiser"
+  },
+  "arsenal_ship": {
+    "name": "Navio arsenal",
+    "glyph": "CZ",
+    "tags": [
+      "ship",
+      "large_ship",
+      "anti_air",
+      "line_heavy_ships"
+    ],
+    "attack": "anti_air",
+    "armor": "naval",
+    "hp": 1294,
+    "damage": 90,
+    "range": 280,
+    "speed": 65,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "aircraft"
+    ],
+    "population": 4,
+    "cost": {
+      "ferro": 492,
+      "ouro": 285
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "heavy_ships",
+    "production_time": 29.1,
+    "domain": "sea",
+    "targets": [
+      "air",
+      "sea"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "sonar": 0,
+    "target_multipliers": {},
+    "building": "dock",
+    "model": "cruiser"
+  },
+  "submarine": {
+    "name": "Submarino inicial",
+    "glyph": "SU",
+    "tags": [
+      "ship",
+      "submarine",
+      "line_submarines"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 364,
+    "damage": 128,
+    "range": 183,
+    "speed": 58,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "large_ship"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 248,
+      "ouro": 176
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "submarines",
+    "production_time": 27.0,
+    "domain": "sea",
+    "targets": [
+      "sea"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "hunter_sub",
+    "sonar": 130,
+    "target_multipliers": {
+      "large_ship": 1.7
+    },
+    "submerged": true,
+    "building": "naval_yard",
+    "model": "submarine"
+  },
+  "hunter_sub": {
+    "name": "Submarino caçador",
+    "glyph": "SU",
+    "tags": [
+      "ship",
+      "submarine",
+      "line_submarines"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 389,
+    "damage": 136,
+    "range": 187,
+    "speed": 58,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "large_ship"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 264,
+      "ouro": 187
+    },
+    "era": 10,
+    "civilization": "shared",
+    "line": "submarines",
+    "production_time": 27.5,
+    "domain": "sea",
+    "targets": [
+      "sea"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "nuclear_sub",
+    "sonar": 130,
+    "target_multipliers": {
+      "large_ship": 1.7
+    },
+    "submerged": true,
+    "building": "naval_yard",
+    "model": "submarine"
+  },
+  "nuclear_sub": {
+    "name": "Submarino de longo alcance",
+    "glyph": "SU",
+    "tags": [
+      "ship",
+      "submarine",
+      "line_submarines"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 413,
+    "damage": 145,
+    "range": 191,
+    "speed": 58,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "large_ship"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 280,
+      "ouro": 198
+    },
+    "era": 11,
+    "civilization": "shared",
+    "line": "submarines",
+    "production_time": 28.0,
+    "domain": "sea",
+    "targets": [
+      "sea"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "stealth_sub",
+    "sonar": 130,
+    "target_multipliers": {
+      "large_ship": 1.7
+    },
+    "submerged": true,
+    "building": "naval_yard",
+    "model": "submarine"
+  },
+  "stealth_sub": {
+    "name": "Submarino furtivo",
+    "glyph": "SU",
+    "tags": [
+      "ship",
+      "submarine",
+      "line_submarines"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 438,
+    "damage": 154,
+    "range": 195,
+    "speed": 58,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "large_ship"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 295,
+      "ouro": 209
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "submarines",
+    "production_time": 28.6,
+    "domain": "sea",
+    "targets": [
+      "sea"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "nano_sub",
+    "sonar": 130,
+    "target_multipliers": {
+      "large_ship": 1.7
+    },
+    "submerged": true,
+    "building": "naval_yard",
+    "model": "submarine"
+  },
+  "nano_sub": {
+    "name": "Submarino adaptativo",
+    "glyph": "SU",
+    "tags": [
+      "ship",
+      "submarine",
+      "line_submarines"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 462,
+    "damage": 162,
+    "range": 199,
+    "speed": 58,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "large_ship"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 311,
+      "ouro": 220
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "submarines",
+    "production_time": 29.1,
+    "domain": "sea",
+    "targets": [
+      "sea"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "sonar": 130,
+    "target_multipliers": {
+      "large_ship": 1.7
+    },
+    "submerged": true,
+    "building": "naval_yard",
+    "model": "submarine"
+  },
+  "transport": {
+    "name": "Transporte de tropas",
+    "glyph": "TN",
+    "tags": [
+      "ship",
+      "transport",
+      "line_transports"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 110,
+    "damage": 0,
+    "range": 132,
+    "speed": 60,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 103,
+      "ouro": 26
+    },
+    "era": 1,
+    "civilization": "shared",
+    "line": "transports",
+    "production_time": 22.5,
+    "domain": "sea",
+    "targets": [],
+    "retire_era": 14,
+    "upgrade_to": "modern_transport",
+    "transport_capacity": 8,
+    "building": "dock",
+    "model": "transport"
+  },
+  "modern_transport": {
+    "name": "Transporte motorizado",
+    "glyph": "TN",
+    "tags": [
+      "ship",
+      "transport",
+      "line_transports"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 239,
+    "damage": 0,
+    "range": 160,
+    "speed": 60,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 207,
+      "ouro": 52
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "transports",
+    "production_time": 27.0,
+    "domain": "sea",
+    "targets": [],
+    "retire_era": 14,
+    "upgrade_to": "hover_transport",
+    "transport_capacity": 8,
+    "building": "dock",
+    "model": "transport"
+  },
+  "hover_transport": {
+    "name": "Transporte rápido",
+    "glyph": "TN",
+    "tags": [
+      "ship",
+      "transport",
+      "line_transports"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 288,
+    "damage": 0,
+    "range": 171,
+    "speed": 60,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "infantry"
+    ],
+    "population": 2,
+    "cost": {
+      "madeira": 246,
+      "ouro": 62
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "transports",
+    "production_time": 28.6,
+    "domain": "sea",
+    "targets": [],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "transport_capacity": 8,
+    "building": "dock",
+    "model": "transport"
+  },
+  "fishing_boat": {
+    "name": "Barco de pesca",
+    "glyph": "PE",
+    "tags": [
+      "ship",
+      "fishing",
+      "line_fishing"
+    ],
+    "attack": "impact",
+    "armor": "naval",
+    "hp": 77,
+    "damage": 0,
+    "range": 24,
+    "speed": 65,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 1,
+    "cost": {
+      "madeira": 67
+    },
+    "era": 1,
+    "civilization": "shared",
+    "line": "fishing",
+    "production_time": 12.3,
+    "domain": "sea",
+    "targets": [],
+    "retire_era": 14,
+    "upgrade_to": "fishing_trawler",
+    "building": "dock",
+    "model": "fishing_boat"
+  },
+  "fishing_trawler": {
+    "name": "Pesqueiro industrial",
+    "glyph": "PE",
+    "tags": [
+      "ship",
+      "fishing",
+      "line_fishing"
+    ],
+    "attack": "impact",
+    "armor": "naval",
+    "hp": 155,
+    "damage": 0,
+    "range": 24,
+    "speed": 65,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 1,
+    "cost": {
+      "madeira": 126
+    },
+    "era": 8,
+    "civilization": "shared",
+    "line": "fishing",
+    "production_time": 14.4,
+    "domain": "sea",
+    "targets": [],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "dock",
+    "model": "fishing_boat"
+  },
+  "carrier": {
+    "name": "Porta-aviões",
+    "glyph": "PA",
+    "tags": [
+      "ship",
+      "large_ship",
+      "air_base",
+      "line_carriers"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 1288,
+    "damage": 0,
+    "range": 211,
+    "speed": 42,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "submarine"
+    ],
+    "population": 4,
+    "cost": {
+      "ferro": 572,
+      "ouro": 374
+    },
+    "era": 10,
+    "civilization": "shared",
+    "line": "carriers",
+    "production_time": 27.5,
+    "domain": "sea",
+    "targets": [],
+    "retire_era": 14,
+    "upgrade_to": "fleet_carrier",
+    "sonar": 0,
+    "target_multipliers": {
+      "submarine": 2.1
+    },
+    "air_base": true,
+    "building": "naval_yard",
+    "model": "carrier"
+  },
+  "fleet_carrier": {
+    "name": "Porta-aviões de esquadra",
+    "glyph": "PA",
+    "tags": [
+      "ship",
+      "large_ship",
+      "air_base",
+      "line_carriers"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 1369,
+    "damage": 0,
+    "range": 215,
+    "speed": 42,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "submarine"
+    ],
+    "population": 4,
+    "cost": {
+      "ferro": 606,
+      "ouro": 396
+    },
+    "era": 11,
+    "civilization": "shared",
+    "line": "carriers",
+    "production_time": 28.0,
+    "domain": "sea",
+    "targets": [],
+    "retire_era": 14,
+    "upgrade_to": "drone_carrier",
+    "sonar": 0,
+    "target_multipliers": {
+      "submarine": 2.1
+    },
+    "air_base": true,
+    "building": "naval_yard",
+    "model": "carrier"
+  },
+  "drone_carrier": {
+    "name": "Porta-drones",
+    "glyph": "PA",
+    "tags": [
+      "ship",
+      "large_ship",
+      "air_base",
+      "line_carriers"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 1450,
+    "damage": 0,
+    "range": 220,
+    "speed": 42,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "submarine"
+    ],
+    "population": 4,
+    "cost": {
+      "ferro": 640,
+      "ouro": 418
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "carriers",
+    "production_time": 28.6,
+    "domain": "sea",
+    "targets": [],
+    "retire_era": 14,
+    "upgrade_to": "advanced_carrier",
+    "sonar": 0,
+    "target_multipliers": {
+      "submarine": 2.1
+    },
+    "air_base": true,
+    "building": "naval_yard",
+    "model": "carrier"
+  },
+  "advanced_carrier": {
+    "name": "Porta-aviões avançado",
+    "glyph": "PA",
+    "tags": [
+      "ship",
+      "large_ship",
+      "air_base",
+      "line_carriers"
+    ],
+    "attack": "anti_ship",
+    "armor": "naval",
+    "hp": 1531,
+    "damage": 0,
+    "range": 224,
+    "speed": 42,
+    "cadence": 1.5,
+    "accuracy": 0.8,
+    "aoe": 0,
+    "priorities": [
+      "submarine"
+    ],
+    "population": 4,
+    "cost": {
+      "ferro": 673,
+      "ouro": 440
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "carriers",
+    "production_time": 29.1,
+    "domain": "sea",
+    "targets": [],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "sonar": 0,
+    "target_multipliers": {
+      "submarine": 2.1
+    },
+    "air_base": true,
+    "building": "naval_yard",
+    "model": "carrier"
+  },
+  "fighter": {
+    "name": "Caça inicial",
+    "glyph": "CA",
+    "tags": [
+      "aircraft",
+      "fighter",
+      "line_fighters"
+    ],
+    "attack": "anti_air",
+    "armor": "air",
+    "hp": 270,
+    "damage": 57,
+    "range": 166,
+    "speed": 150,
+    "cadence": 0.8,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "bomber"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 248,
+      "ouro": 197
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "fighters",
+    "production_time": 29.4,
+    "domain": "air",
+    "targets": [
+      "air"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "prop_fighter",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "fighter"
+  },
+  "prop_fighter": {
+    "name": "Caça de hélice",
+    "glyph": "CA",
+    "tags": [
+      "aircraft",
+      "fighter",
+      "line_fighters"
+    ],
+    "attack": "anti_air",
+    "armor": "air",
+    "hp": 289,
+    "damage": 61,
+    "range": 170,
+    "speed": 150,
+    "cadence": 0.8,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "bomber"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 264,
+      "ouro": 209
+    },
+    "era": 10,
+    "civilization": "shared",
+    "line": "fighters",
+    "production_time": 30.0,
+    "domain": "air",
+    "targets": [
+      "air"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "jet",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "fighter"
+  },
+  "jet": {
+    "name": "Caça a jato",
+    "glyph": "CA",
+    "tags": [
+      "aircraft",
+      "fighter",
+      "line_fighters"
+    ],
+    "attack": "anti_air",
+    "armor": "air",
+    "hp": 307,
+    "damage": 65,
+    "range": 173,
+    "speed": 150,
+    "cadence": 0.8,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "bomber"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 280,
+      "ouro": 221
+    },
+    "era": 11,
+    "civilization": "shared",
+    "line": "fighters",
+    "production_time": 30.6,
+    "domain": "air",
+    "targets": [
+      "air"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "stealth_fighter",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "fighter"
+  },
+  "stealth_fighter": {
+    "name": "Caça furtivo",
+    "glyph": "CA",
+    "tags": [
+      "aircraft",
+      "fighter",
+      "line_fighters"
+    ],
+    "attack": "anti_air",
+    "armor": "air",
+    "hp": 325,
+    "damage": 69,
+    "range": 177,
+    "speed": 150,
+    "cadence": 0.8,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "bomber"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 295,
+      "ouro": 234
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "fighters",
+    "production_time": 31.2,
+    "domain": "air",
+    "targets": [
+      "air"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "advanced_fighter",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "fighter"
+  },
+  "advanced_fighter": {
+    "name": "Caça de nova geração",
+    "glyph": "CA",
+    "tags": [
+      "aircraft",
+      "fighter",
+      "line_fighters"
+    ],
+    "attack": "anti_air",
+    "armor": "air",
+    "hp": 343,
+    "damage": 73,
+    "range": 181,
+    "speed": 150,
+    "cadence": 0.8,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "bomber"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 311,
+      "ouro": 246
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "fighters",
+    "production_time": 31.8,
+    "domain": "air",
+    "targets": [
+      "air"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "fighter"
+  },
+  "bomber": {
+    "name": "Bombardeiro inicial",
+    "glyph": "BO",
+    "tags": [
+      "aircraft",
+      "bomber",
+      "line_bombers"
+    ],
+    "attack": "high_explosive",
+    "armor": "air",
+    "hp": 395,
+    "damage": 143,
+    "range": 126,
+    "speed": 110,
+    "cadence": 3.5,
+    "accuracy": 0.88,
+    "aoe": 55,
+    "priorities": [
+      "building"
+    ],
+    "population": 3,
+    "cost": {
+      "ferro": 352,
+      "ouro": 269
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "bombers",
+    "production_time": 29.4,
+    "domain": "air",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "heavy_bomber",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "bomber"
+  },
+  "heavy_bomber": {
+    "name": "Bombardeiro pesado",
+    "glyph": "BO",
+    "tags": [
+      "aircraft",
+      "bomber",
+      "line_bombers"
+    ],
+    "attack": "high_explosive",
+    "armor": "air",
+    "hp": 422,
+    "damage": 153,
+    "range": 129,
+    "speed": 110,
+    "cadence": 3.5,
+    "accuracy": 0.88,
+    "aoe": 55,
+    "priorities": [
+      "building"
+    ],
+    "population": 3,
+    "cost": {
+      "ferro": 374,
+      "ouro": 286
+    },
+    "era": 10,
+    "civilization": "shared",
+    "line": "bombers",
+    "production_time": 30.0,
+    "domain": "air",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "modern_bomber",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "bomber"
+  },
+  "modern_bomber": {
+    "name": "Bombardeiro a jato",
+    "glyph": "BO",
+    "tags": [
+      "aircraft",
+      "bomber",
+      "line_bombers"
+    ],
+    "attack": "high_explosive",
+    "armor": "air",
+    "hp": 448,
+    "damage": 162,
+    "range": 131,
+    "speed": 110,
+    "cadence": 3.5,
+    "accuracy": 0.88,
+    "aoe": 55,
+    "priorities": [
+      "building"
+    ],
+    "population": 3,
+    "cost": {
+      "ferro": 396,
+      "ouro": 303
+    },
+    "era": 11,
+    "civilization": "shared",
+    "line": "bombers",
+    "production_time": 30.6,
+    "domain": "air",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "stealth_bomber",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "bomber"
+  },
+  "stealth_bomber": {
+    "name": "Bombardeiro furtivo",
+    "glyph": "BO",
+    "tags": [
+      "aircraft",
+      "bomber",
+      "line_bombers"
+    ],
+    "attack": "high_explosive",
+    "armor": "air",
+    "hp": 475,
+    "damage": 172,
+    "range": 134,
+    "speed": 110,
+    "cadence": 3.5,
+    "accuracy": 0.88,
+    "aoe": 55,
+    "priorities": [
+      "building"
+    ],
+    "population": 3,
+    "cost": {
+      "ferro": 418,
+      "ouro": 320
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "bombers",
+    "production_time": 31.2,
+    "domain": "air",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "plasma_bomber",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "bomber"
+  },
+  "plasma_bomber": {
+    "name": "Bombardeiro avançado",
+    "glyph": "BO",
+    "tags": [
+      "aircraft",
+      "bomber",
+      "line_bombers"
+    ],
+    "attack": "high_explosive",
+    "armor": "air",
+    "hp": 502,
+    "damage": 182,
+    "range": 137,
+    "speed": 110,
+    "cadence": 3.5,
+    "accuracy": 0.88,
+    "aoe": 55,
+    "priorities": [
+      "building"
+    ],
+    "population": 3,
+    "cost": {
+      "ferro": 440,
+      "ouro": 337
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "bombers",
+    "production_time": 31.8,
+    "domain": "air",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "bomber"
+  },
+  "gunship": {
+    "name": "Helicóptero de ataque",
+    "glyph": "CA",
+    "tags": [
+      "aircraft",
+      "helicopter",
+      "line_helicopters"
+    ],
+    "attack": "high_explosive",
+    "armor": "air",
+    "hp": 307,
+    "damage": 65,
+    "range": 150,
+    "speed": 150,
+    "cadence": 0.8,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "bomber"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 280,
+      "ouro": 221
+    },
+    "era": 11,
+    "civilization": "shared",
+    "line": "helicopters",
+    "production_time": 30.6,
+    "domain": "air",
+    "targets": [
+      "land",
+      "sea",
+      "air"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "attack_drone",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "helicopter"
+  },
+  "attack_drone": {
+    "name": "Drone de ataque",
+    "glyph": "CA",
+    "tags": [
+      "aircraft",
+      "helicopter",
+      "line_helicopters"
+    ],
+    "attack": "high_explosive",
+    "armor": "air",
+    "hp": 325,
+    "damage": 69,
+    "range": 150,
+    "speed": 150,
+    "cadence": 0.8,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "bomber"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 295,
+      "ouro": 234
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "helicopters",
+    "production_time": 31.2,
+    "domain": "air",
+    "targets": [
+      "land",
+      "sea",
+      "air"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "nano_drone",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "helicopter"
+  },
+  "nano_drone": {
+    "name": "Drone adaptativo",
+    "glyph": "CA",
+    "tags": [
+      "aircraft",
+      "helicopter",
+      "line_helicopters"
+    ],
+    "attack": "high_explosive",
+    "armor": "air",
+    "hp": 343,
+    "damage": 73,
+    "range": 150,
+    "speed": 150,
+    "cadence": 0.8,
+    "accuracy": 0.88,
+    "aoe": 0,
+    "priorities": [
+      "bomber"
+    ],
+    "population": 2,
+    "cost": {
+      "ferro": 311,
+      "ouro": 246
+    },
+    "era": 13,
+    "civilization": "shared",
+    "line": "helicopters",
+    "production_time": 31.8,
+    "domain": "air",
+    "targets": [
+      "land",
+      "sea",
+      "air"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "helicopter"
+  },
+  "strategic_bomber": {
+    "name": "Bombardeiro estratégico",
+    "glyph": "BO",
+    "tags": [
+      "aircraft",
+      "bomber",
+      "line_strategic_air"
+    ],
+    "attack": "high_explosive",
+    "armor": "air",
+    "hp": 422,
+    "damage": 190,
+    "range": 129,
+    "speed": 110,
+    "cadence": 12,
+    "accuracy": 0.88,
+    "aoe": 105,
+    "priorities": [
+      "building"
+    ],
+    "population": 4,
+    "cost": {
+      "comida": 320,
+      "ouro": 360,
+      "ferro": 280
+    },
+    "era": 10,
+    "civilization": "shared",
+    "line": "strategic_air",
+    "production_time": 30.0,
+    "domain": "air",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "strategic_jet",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "bomber"
+  },
+  "strategic_jet": {
+    "name": "Bombardeiro estratégico a jato",
+    "glyph": "BO",
+    "tags": [
+      "aircraft",
+      "bomber",
+      "line_strategic_air"
+    ],
+    "attack": "high_explosive",
+    "armor": "air",
+    "hp": 448,
+    "damage": 190,
+    "range": 131,
+    "speed": 110,
+    "cadence": 12,
+    "accuracy": 0.88,
+    "aoe": 105,
+    "priorities": [
+      "building"
+    ],
+    "population": 4,
+    "cost": {
+      "comida": 320,
+      "ouro": 360,
+      "ferro": 280
+    },
+    "era": 11,
+    "civilization": "shared",
+    "line": "strategic_air",
+    "production_time": 30.6,
+    "domain": "air",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "strategic_drone",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "bomber"
+  },
+  "strategic_drone": {
+    "name": "Plataforma estratégica",
+    "glyph": "BO",
+    "tags": [
+      "aircraft",
+      "bomber",
+      "line_strategic_air"
+    ],
+    "attack": "high_explosive",
+    "armor": "air",
+    "hp": 475,
+    "damage": 190,
+    "range": 134,
+    "speed": 110,
+    "cadence": 12,
+    "accuracy": 0.88,
+    "aoe": 105,
+    "priorities": [
+      "building"
+    ],
+    "population": 4,
+    "cost": {
+      "comida": 320,
+      "ouro": 360,
+      "ferro": 280
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "strategic_air",
+    "production_time": 31.2,
+    "domain": "air",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "mission_seconds": 45,
+    "service_seconds": 12,
+    "building": "airport",
+    "model": "bomber"
+  },
+  "healer": {
+    "name": "Curador",
+    "glyph": "T",
+    "tags": [
+      "support",
+      "infantry",
+      "line_healers"
+    ],
+    "attack": "impact",
+    "armor": "light",
+    "hp": 61,
+    "damage": 0,
+    "range": 24,
+    "speed": 68,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 1,
+    "cost": {
+      "comida": 52
+    },
+    "era": 2,
+    "civilization": "shared",
+    "line": "healers",
+    "production_time": 9.5,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "physician",
+    "building": "hospital",
+    "model": "healer",
+    "abilities": [
+      "heal"
+    ],
+    "power_max": 100,
+    "power_regen": 3.0
+  },
+  "physician": {
+    "name": "Médico",
+    "glyph": "T",
+    "tags": [
+      "support",
+      "infantry",
+      "line_healers"
+    ],
+    "attack": "impact",
+    "armor": "light",
+    "hp": 84,
+    "damage": 0,
+    "range": 24,
+    "speed": 68,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 1,
+    "cost": {
+      "comida": 70
+    },
+    "era": 5,
+    "civilization": "shared",
+    "line": "healers",
+    "production_time": 10.1,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "medic",
+    "building": "hospital",
+    "model": "healer",
+    "abilities": [
+      "heal"
+    ],
+    "power_max": 100,
+    "power_regen": 3.0
+  },
+  "medic": {
+    "name": "Médico de campanha",
+    "glyph": "T",
+    "tags": [
+      "support",
+      "infantry",
+      "line_healers"
+    ],
+    "attack": "impact",
+    "armor": "light",
+    "hp": 114,
+    "damage": 0,
+    "range": 24,
+    "speed": 68,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 1,
+    "cost": {
+      "comida": 93
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "healers",
+    "production_time": 11.0,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "advanced_medic",
+    "building": "hospital",
+    "model": "healer",
+    "abilities": [
+      "heal"
+    ],
+    "power_max": 100,
+    "power_regen": 3.0
+  },
+  "advanced_medic": {
+    "name": "Médico avançado",
+    "glyph": "T",
+    "tags": [
+      "support",
+      "infantry",
+      "line_healers"
+    ],
+    "attack": "impact",
+    "armor": "light",
+    "hp": 138,
+    "damage": 0,
+    "range": 24,
+    "speed": 68,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 1,
+    "cost": {
+      "comida": 111
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "healers",
+    "production_time": 11.7,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "hospital",
+    "model": "healer",
+    "abilities": [
+      "heal"
+    ],
+    "power_max": 100,
+    "power_regen": 3.0
+  },
+  "priest": {
+    "name": "Sacerdote",
+    "glyph": "T",
+    "tags": [
+      "support",
+      "infantry",
+      "line_priests"
+    ],
+    "attack": "impact",
+    "armor": "light",
+    "hp": 45,
+    "damage": 0,
+    "range": 24,
+    "speed": 68,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 1,
+    "cost": {
+      "comida": 70,
+      "ouro": 85
+    },
+    "era": 0,
+    "civilization": "shared",
+    "line": "priests",
+    "production_time": 9.0,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "scholar_priest",
+    "building": "temple",
+    "model": "priest",
+    "abilities": [
+      "convert"
+    ],
+    "power_max": 100,
+    "power_regen": 2.0
+  },
+  "scholar_priest": {
+    "name": "Missionário",
+    "glyph": "T",
+    "tags": [
+      "support",
+      "infantry",
+      "line_priests"
+    ],
+    "attack": "impact",
+    "armor": "light",
+    "hp": 84,
+    "damage": 0,
+    "range": 24,
+    "speed": 68,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 1,
+    "cost": {
+      "comida": 70,
+      "ouro": 85
+    },
+    "era": 5,
+    "civilization": "shared",
+    "line": "priests",
+    "production_time": 10.1,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "diplomat",
+    "building": "temple",
+    "model": "priest",
+    "abilities": [
+      "convert"
+    ],
+    "power_max": 100,
+    "power_regen": 2.0
+  },
+  "diplomat": {
+    "name": "Mediador",
+    "glyph": "T",
+    "tags": [
+      "support",
+      "infantry",
+      "line_priests"
+    ],
+    "attack": "impact",
+    "armor": "light",
+    "hp": 114,
+    "damage": 0,
+    "range": 24,
+    "speed": 68,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 1,
+    "cost": {
+      "comida": 70,
+      "ouro": 85
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "priests",
+    "production_time": 11.0,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "temple",
+    "model": "priest",
+    "abilities": [
+      "convert"
+    ],
+    "power_max": 100,
+    "power_regen": 2.0
+  },
+  "prophet": {
+    "name": "Oráculo",
+    "glyph": "T",
+    "tags": [
+      "support",
+      "infantry",
+      "line_prophets"
+    ],
+    "attack": "impact",
+    "armor": "light",
+    "hp": 53,
+    "damage": 0,
+    "range": 24,
+    "speed": 68,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 1,
+    "cost": {
+      "comida": 90,
+      "ouro": 130
+    },
+    "era": 1,
+    "civilization": "shared",
+    "line": "prophets",
+    "production_time": 9.2,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "sage",
+    "building": "temple",
+    "model": "priest",
+    "abilities": [
+      "calamity"
+    ],
+    "power_max": 150,
+    "power_regen": 1.5
+  },
+  "sage": {
+    "name": "Sábio",
+    "glyph": "T",
+    "tags": [
+      "support",
+      "infantry",
+      "line_prophets"
+    ],
+    "attack": "impact",
+    "armor": "light",
+    "hp": 91,
+    "damage": 0,
+    "range": 24,
+    "speed": 68,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 1,
+    "cost": {
+      "comida": 90,
+      "ouro": 130
+    },
+    "era": 6,
+    "civilization": "shared",
+    "line": "prophets",
+    "production_time": 10.3,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "storm_operator",
+    "building": "temple",
+    "model": "priest",
+    "abilities": [
+      "calamity"
+    ],
+    "power_max": 150,
+    "power_regen": 1.5
+  },
+  "storm_operator": {
+    "name": "Operador climático",
+    "glyph": "T",
+    "tags": [
+      "support",
+      "infantry",
+      "line_prophets"
+    ],
+    "attack": "impact",
+    "armor": "light",
+    "hp": 138,
+    "damage": 0,
+    "range": 24,
+    "speed": 68,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 1,
+    "cost": {
+      "comida": 90,
+      "ouro": 130
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "prophets",
+    "production_time": 11.7,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "temple",
+    "model": "priest",
+    "abilities": [
+      "calamity"
+    ],
+    "power_max": 150,
+    "power_regen": 1.5
+  },
+  "commander": {
+    "name": "Comandante",
+    "glyph": "G",
+    "tags": [
+      "leader",
+      "infantry",
+      "line_commanders"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 138,
+    "damage": 20,
+    "range": 24,
+    "speed": 52,
+    "cadence": 1.15,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 200,
+      "ouro": 200
+    },
+    "era": 2,
+    "civilization": "shared",
+    "line": "commanders",
+    "production_time": 14.7,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "field_commander",
+    "building": "town",
+    "model": "leader",
+    "unique": true,
+    "aura": {
+      "radius": 150,
+      "effects": [
+        {
+          "stat": "received_damage",
+          "multiplier": 0.88
+        }
+      ]
+    }
+  },
+  "field_commander": {
+    "name": "Comandante de campanha",
+    "glyph": "G",
+    "tags": [
+      "leader",
+      "infantry",
+      "line_commanders"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 260,
+    "damage": 37,
+    "range": 24,
+    "speed": 52,
+    "cadence": 1.15,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 200,
+      "ouro": 200
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "commanders",
+    "production_time": 17.2,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "future_commander",
+    "building": "town",
+    "model": "leader",
+    "unique": true,
+    "aura": {
+      "radius": 150,
+      "effects": [
+        {
+          "stat": "received_damage",
+          "multiplier": 0.88
+        }
+      ]
+    }
+  },
+  "future_commander": {
+    "name": "Comandante integrado",
+    "glyph": "G",
+    "tags": [
+      "leader",
+      "infantry",
+      "line_commanders"
+    ],
+    "attack": "impact",
+    "armor": "heavy",
+    "hp": 312,
+    "damage": 45,
+    "range": 24,
+    "speed": 52,
+    "cadence": 1.15,
+    "accuracy": 0.95,
+    "aoe": 0,
+    "priorities": [
+      "ranged_infantry"
+    ],
+    "population": 2,
+    "cost": {
+      "comida": 200,
+      "ouro": 200
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "commanders",
+    "production_time": 18.2,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "town",
+    "model": "leader",
+    "unique": true,
+    "aura": {
+      "radius": 150,
+      "effects": [
+        {
+          "stat": "received_damage",
+          "multiplier": 0.88
+        }
+      ]
+    }
+  },
+  "strategist": {
+    "name": "Estrategista",
+    "glyph": "T",
+    "tags": [
+      "leader",
+      "support",
+      "line_strategists"
+    ],
+    "attack": "impact",
+    "armor": "light",
+    "hp": 61,
+    "damage": 0,
+    "range": 24,
+    "speed": 68,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 2,
+    "cost": {
+      "comida": 170,
+      "ouro": 220
+    },
+    "era": 2,
+    "civilization": "shared",
+    "line": "strategists",
+    "production_time": 9.5,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "field_strategist",
+    "building": "town",
+    "model": "leader",
+    "unique": true,
+    "abilities": [
+      "heal"
+    ],
+    "power_max": 120,
+    "power_regen": 3.0,
+    "aura": {
+      "radius": 150,
+      "effects": [
+        {
+          "stat": "speed",
+          "multiplier": 1.08
+        }
+      ]
+    }
+  },
+  "field_strategist": {
+    "name": "Estrategista de campanha",
+    "glyph": "T",
+    "tags": [
+      "leader",
+      "support",
+      "line_strategists"
+    ],
+    "attack": "impact",
+    "armor": "light",
+    "hp": 114,
+    "damage": 0,
+    "range": 24,
+    "speed": 68,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 2,
+    "cost": {
+      "comida": 170,
+      "ouro": 220
+    },
+    "era": 9,
+    "civilization": "shared",
+    "line": "strategists",
+    "production_time": 11.0,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "future_strategist",
+    "building": "town",
+    "model": "leader",
+    "unique": true,
+    "abilities": [
+      "heal"
+    ],
+    "power_max": 120,
+    "power_regen": 3.0,
+    "aura": {
+      "radius": 150,
+      "effects": [
+        {
+          "stat": "speed",
+          "multiplier": 1.08
+        }
+      ]
+    }
+  },
+  "future_strategist": {
+    "name": "Estrategista integrado",
+    "glyph": "T",
+    "tags": [
+      "leader",
+      "support",
+      "line_strategists"
+    ],
+    "attack": "impact",
+    "armor": "light",
+    "hp": 138,
+    "damage": 0,
+    "range": 24,
+    "speed": 68,
+    "cadence": 1.3,
+    "accuracy": 0.85,
+    "aoe": 0,
+    "priorities": [],
+    "population": 2,
+    "cost": {
+      "comida": 170,
+      "ouro": 220
+    },
+    "era": 12,
+    "civilization": "shared",
+    "line": "strategists",
+    "production_time": 11.7,
+    "domain": "land",
+    "targets": [
+      "land",
+      "building"
+    ],
+    "retire_era": 14,
+    "upgrade_to": "",
+    "building": "town",
+    "model": "leader",
+    "unique": true,
+    "abilities": [
+      "heal"
+    ],
+    "power_max": 120,
+    "power_regen": 3.0,
+    "aura": {
+      "radius": 150,
+      "effects": [
+        {
+          "stat": "speed",
+          "multiplier": 1.08
+        }
+      ]
+    }
+  }
+}

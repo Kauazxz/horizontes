@@ -1,0 +1,5 @@
+{
+  "standard": {"name": "Padrão", "target_minutes": [55, 80], "gather": 1.0, "initial_resources": 1.0, "advance_cost": 1.0, "research_cost": 1.0, "research_time": 1.0, "building_hp": 1.0, "fortification_hp": 1.0, "moral_cap": 1.0},
+  "tournament": {"name": "Torneio", "target_minutes": [30, 45], "gather": 1.35, "initial_resources": 1.0, "advance_cost": 0.75, "research_cost": 1.0, "research_time": 0.75, "building_hp": 0.8, "fortification_hp": 1.0, "moral_cap": 0.6},
+  "epic": {"name": "Épico", "target_minutes": [90, 120], "gather": 1.0, "initial_resources": 0.7, "advance_cost": 1.35, "research_cost": 1.25, "research_time": 1.0, "building_hp": 1.0, "fortification_hp": 1.4, "moral_cap": 1.0}
+}

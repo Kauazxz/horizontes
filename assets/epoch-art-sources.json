@@ -1,0 +1,296 @@
+[
+  {
+    "file": "models/epochs/town_early.glb",
+    "source": "https://poly.pizza/m/EEojbRn1eX",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/town_stone.glb",
+    "source": "https://poly.pizza/m/CoERW5nFdE",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/town_medieval.glb",
+    "source": "https://poly.pizza/m/cuQuFJEIfH",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/town_imperial.glb",
+    "source": "https://poly.pizza/m/76GTkSh4KM",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/temple_early.glb",
+    "source": "https://poly.pizza/m/HVg79yHQTm",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/temple_stone.glb",
+    "source": "https://poly.pizza/m/JsZnPztvRl",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/temple_medieval.glb",
+    "source": "https://poly.pizza/m/CE2Mn7lh6A",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/barracks_early.glb",
+    "source": "https://poly.pizza/m/a1C1L8gJTX",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/barracks_stone.glb",
+    "source": "https://poly.pizza/m/lnyADheSvA",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/barracks_medieval.glb",
+    "source": "https://poly.pizza/m/dvlksXgxWc",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/barracks_imperial.glb",
+    "source": "https://poly.pizza/m/UXCOwRBSxx",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/archery_early.glb",
+    "source": "https://poly.pizza/m/FD3GBkVOyX",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/archery_medieval.glb",
+    "source": "https://poly.pizza/m/XYe1bbeUv9",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/farm_dirt.glb",
+    "source": "https://poly.pizza/m/8BQFbUMOeC",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/crops.glb",
+    "source": "https://poly.pizza/m/Ro6K0Yg7mx",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/storage_early.glb",
+    "source": "https://poly.pizza/m/BsTn4bKSGb",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/storage_stone.glb",
+    "source": "https://poly.pizza/m/d2ZQWcuhwR",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/fortress_early.glb",
+    "source": "https://poly.pizza/m/cwWP6GkoJc",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/fortress_medieval.glb",
+    "source": "https://poly.pizza/m/3r6gq3ow6O",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/gate_early.glb",
+    "source": "https://poly.pizza/m/SiSjNL8GtO",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/gate_medieval.glb",
+    "source": "https://poly.pizza/m/tKTchdiQzV",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/tower_stone.glb",
+    "source": "https://poly.pizza/m/dJLAD6p90F",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/house_stone.glb",
+    "source": "https://poly.pizza/m/oJJIRwv6Bo",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/house_medieval.glb",
+    "source": "https://poly.pizza/m/YlADpCJU8U",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/monument.glb",
+    "source": "https://poly.pizza/m/QBTCfwOTsY",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/dock_medieval.glb",
+    "source": "https://poly.pizza/m/F7twMHWPXY",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/mech_assault.glb",
+    "source": "https://poly.pizza/m/D5wW2jDO42",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/mech_siege.glb",
+    "source": "https://poly.pizza/m/tLs9mFVCSU",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/robot_support.glb",
+    "source": "https://poly.pizza/m/QCm7qe9uNJ",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/helicopter.glb",
+    "source": "https://poly.pizza/m/eb7b31pjGtQ",
+    "author": "jeremy",
+    "license": "CC-BY 3.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/biplane.glb",
+    "source": "https://poly.pizza/m/6OgsLgd7vKM",
+    "author": "vrlab development",
+    "license": "CC-BY 3.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/cannon.glb",
+    "source": "https://poly.pizza/m/qIAvoaawib",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/catapult.glb",
+    "source": "https://poly.pizza/m/9ahVI0EijEi",
+    "author": "Poly by Google",
+    "license": "CC-BY 3.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/submarine.glb",
+    "source": "https://poly.pizza/m/7-3Vgg6rR4j",
+    "author": "Poly by Google",
+    "license": "CC-BY 3.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/future_long.glb",
+    "source": "https://poly.pizza/m/X8671Q8mNc",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/future_round.glb",
+    "source": "https://poly.pizza/m/VQF43DYGQO",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/future_house.glb",
+    "source": "https://poly.pizza/m/w8v6HfZzpE",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/future_pod.glb",
+    "source": "https://poly.pizza/m/npP0RG1MR3",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/future_large.glb",
+    "source": "https://poly.pizza/m/UyH95ZAeJ2",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/future_dome.glb",
+    "source": "https://poly.pizza/m/T7Ge6maWq4",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/radar.glb",
+    "source": "https://poly.pizza/m/V7XQDxF8JC",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  },
+  {
+    "file": "models/epochs/solar.glb",
+    "source": "https://poly.pizza/m/ah89Y79JdT",
+    "author": "Quaternius",
+    "license": "CC0 1.0",
+    "changes": "Normalized scale and original compositions."
+  }
+]

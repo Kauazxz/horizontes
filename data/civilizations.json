@@ -1,0 +1,434 @@
+{
+  "british": {
+    "name": "Britânica",
+    "visual_lineage": [
+      "Povos tribais e celtas",
+      "Reinos anglo-saxões e Inglaterra medieval",
+      "Industrialização britânica",
+      "Reino Unido contemporâneo"
+    ],
+    "bonuses": [
+      {
+        "stat": "gather",
+        "resource": "madeira",
+        "multiplier": 1.1
+      },
+      {
+        "stat": "accuracy",
+        "tag": "ranged_infantry",
+        "multiplier": 1.1
+      },
+      {
+        "stat": "hp",
+        "tag": "ship",
+        "multiplier": 1.1
+      },
+      {
+        "stat": "cost",
+        "tag": "cavalry",
+        "multiplier": 1.08
+      },
+      {
+        "stat": "cost",
+        "tag": "light_vehicle",
+        "multiplier": 1.08
+      }
+    ],
+    "description": "Madeira, infantaria de tiro e marinha resistente; cavalaria e veículos leves mais caros."
+  },
+  "japanese": {
+    "name": "Japonesa",
+    "visual_lineage": [
+      "Culturas Jōmon e Yayoi",
+      "Japão feudal",
+      "Modernização japonesa",
+      "Japão contemporâneo"
+    ],
+    "bonuses": [
+      {
+        "stat": "gather",
+        "resource": "fish",
+        "multiplier": 1.15
+      },
+      {
+        "stat": "production_speed",
+        "tag": "infantry",
+        "multiplier": 1.1
+      },
+      {
+        "stat": "speed",
+        "tag": "infantry",
+        "multiplier": 1.05
+      },
+      {
+        "stat": "speed",
+        "tag": "ship",
+        "multiplier": 1.1
+      },
+      {
+        "stat": "cost",
+        "tag": "artillery",
+        "multiplier": 1.08,
+        "group": "siege_artillery_cost"
+      },
+      {
+        "stat": "cost",
+        "tag": "siege",
+        "multiplier": 1.08,
+        "group": "siege_artillery_cost"
+      }
+    ],
+    "description": "Infantaria rápida, produção disciplinada e pesca; cerco mais caro."
+  },
+  "greek": {
+    "name": "Helênica",
+    "description": "Pesquisa eficiente e infantaria de haste resistente.",
+    "bonuses": [
+      {
+        "stat": "research_speed",
+        "multiplier": 1.12
+      },
+      {
+        "stat": "hp",
+        "multiplier": 1.1,
+        "tag": "spear"
+      }
+    ],
+    "palette": "mediterranean",
+    "visual_lineage": []
+  },
+  "roman": {
+    "name": "Itálica",
+    "description": "Construção ágil e infantaria de choque resistente.",
+    "bonuses": [
+      {
+        "stat": "build_speed",
+        "multiplier": 1.12
+      },
+      {
+        "stat": "hp",
+        "multiplier": 1.1,
+        "tag": "melee"
+      }
+    ],
+    "palette": "mediterranean",
+    "visual_lineage": []
+  },
+  "egyptian": {
+    "name": "Nilótica",
+    "description": "Agricultura produtiva e construções resistentes.",
+    "bonuses": [
+      {
+        "stat": "gather",
+        "multiplier": 1.12,
+        "resource": "farm"
+      },
+      {
+        "stat": "hp",
+        "multiplier": 1.1,
+        "tag": "building"
+      }
+    ],
+    "palette": "desert",
+    "visual_lineage": []
+  },
+  "persian": {
+    "name": "Persa",
+    "description": "Cavalaria veloz e boa extração de ouro.",
+    "bonuses": [
+      {
+        "stat": "speed",
+        "multiplier": 1.1,
+        "tag": "cavalry"
+      },
+      {
+        "stat": "gather",
+        "multiplier": 1.1,
+        "resource": "ouro"
+      }
+    ],
+    "palette": "desert",
+    "visual_lineage": []
+  },
+  "chinese": {
+    "name": "Chinesa",
+    "description": "Trabalhadores econômicos e produção militar eficiente.",
+    "bonuses": [
+      {
+        "stat": "cost",
+        "multiplier": 0.93,
+        "tag": "worker"
+      },
+      {
+        "stat": "production_speed",
+        "multiplier": 1.08,
+        "tag": "infantry"
+      }
+    ],
+    "palette": "east_asian",
+    "visual_lineage": []
+  },
+  "indian": {
+    "name": "Indiana",
+    "description": "Comida abundante e medicina eficiente.",
+    "bonuses": [
+      {
+        "stat": "gather",
+        "multiplier": 1.1,
+        "resource": "comida"
+      },
+      {
+        "stat": "healing",
+        "multiplier": 1.15
+      }
+    ],
+    "palette": "desert",
+    "visual_lineage": []
+  },
+  "frankish": {
+    "name": "Franca",
+    "description": "Cavalaria resistente e desenvolvimento agrícola.",
+    "bonuses": [
+      {
+        "stat": "hp",
+        "multiplier": 1.12,
+        "tag": "cavalry"
+      },
+      {
+        "stat": "gather",
+        "multiplier": 1.1,
+        "resource": "farm"
+      }
+    ],
+    "palette": "european",
+    "visual_lineage": []
+  },
+  "german": {
+    "name": "Germânica",
+    "description": "Engenharia de blindados e indústria militar.",
+    "bonuses": [
+      {
+        "stat": "hp",
+        "multiplier": 1.1,
+        "tag": "tank"
+      },
+      {
+        "stat": "production_speed",
+        "multiplier": 1.1,
+        "tag": "artillery"
+      }
+    ],
+    "palette": "european",
+    "visual_lineage": []
+  },
+  "ottoman": {
+    "name": "Otomana",
+    "description": "Artilharia poderosa e coleta de pedra.",
+    "bonuses": [
+      {
+        "stat": "damage",
+        "multiplier": 1.1,
+        "tag": "artillery"
+      },
+      {
+        "stat": "gather",
+        "multiplier": 1.12,
+        "resource": "pedra"
+      }
+    ],
+    "palette": "desert",
+    "visual_lineage": []
+  },
+  "mesoamerican": {
+    "name": "Mesoamericana",
+    "description": "Infantaria veloz e coleta de alimentos.",
+    "bonuses": [
+      {
+        "stat": "speed",
+        "multiplier": 1.08,
+        "tag": "infantry"
+      },
+      {
+        "stat": "gather",
+        "multiplier": 1.12,
+        "resource": "comida"
+      }
+    ],
+    "palette": "american",
+    "visual_lineage": []
+  },
+  "byzantine": {
+    "name": "Bizantina",
+    "description": "Fortificações resistentes e especialistas eficientes.",
+    "bonuses": [
+      {
+        "stat": "hp",
+        "multiplier": 1.12,
+        "tag": "fortification"
+      },
+      {
+        "stat": "production_speed",
+        "multiplier": 1.1,
+        "tag": "support"
+      }
+    ],
+    "palette": "mediterranean",
+    "visual_lineage": []
+  },
+  "spanish": {
+    "name": "Ibérica",
+    "description": "Cavalaria de tiro e navios de longo alcance.",
+    "bonuses": [
+      {
+        "stat": "damage",
+        "multiplier": 1.1,
+        "tag": "line_mounted_ranged"
+      },
+      {
+        "stat": "range",
+        "multiplier": 1.08,
+        "tag": "ship"
+      }
+    ],
+    "palette": "european",
+    "visual_lineage": []
+  },
+  "portuguese": {
+    "name": "Lusitana",
+    "description": "Construção naval econômica e pesquisa ágil.",
+    "bonuses": [
+      {
+        "stat": "cost",
+        "multiplier": 0.92,
+        "tag": "ship"
+      },
+      {
+        "stat": "research_speed",
+        "multiplier": 1.08
+      }
+    ],
+    "palette": "european",
+    "visual_lineage": []
+  },
+  "dutch": {
+    "name": "Neerlandesa",
+    "description": "Colheitas eficientes e artilharia de boa mobilidade.",
+    "bonuses": [
+      {
+        "stat": "gather",
+        "multiplier": 1.12,
+        "resource": "farm"
+      },
+      {
+        "stat": "speed",
+        "multiplier": 1.1,
+        "tag": "artillery"
+      }
+    ],
+    "palette": "european",
+    "visual_lineage": []
+  },
+  "russian": {
+    "name": "Eslava",
+    "description": "Extração de ferro e infantaria resistente.",
+    "bonuses": [
+      {
+        "stat": "gather",
+        "multiplier": 1.12,
+        "resource": "ferro"
+      },
+      {
+        "stat": "hp",
+        "multiplier": 1.1,
+        "tag": "infantry"
+      }
+    ],
+    "palette": "european",
+    "visual_lineage": []
+  },
+  "american": {
+    "name": "Americana",
+    "description": "Aviação com maior autonomia e produção mecanizada.",
+    "bonuses": [
+      {
+        "stat": "mission",
+        "multiplier": 1.15,
+        "tag": "aircraft"
+      },
+      {
+        "stat": "production_speed",
+        "multiplier": 1.1,
+        "tag": "machine"
+      }
+    ],
+    "palette": "american",
+    "visual_lineage": []
+  },
+  "korean": {
+    "name": "Coreana",
+    "description": "Defesa de tiro e pesquisa eficiente.",
+    "bonuses": [
+      {
+        "stat": "range",
+        "multiplier": 1.08,
+        "tag": "ranged_infantry"
+      },
+      {
+        "stat": "research_speed",
+        "multiplier": 1.1
+      }
+    ],
+    "palette": "east_asian",
+    "visual_lineage": []
+  },
+  "scandinavian": {
+    "name": "Nórdica",
+    "description": "Navios ágeis e infantaria de choque forte.",
+    "bonuses": [
+      {
+        "stat": "speed",
+        "multiplier": 1.1,
+        "tag": "ship"
+      },
+      {
+        "stat": "damage",
+        "multiplier": 1.1,
+        "tag": "melee"
+      }
+    ],
+    "palette": "european",
+    "visual_lineage": []
+  },
+  "mongolian": {
+    "name": "Mongol",
+    "description": "Cavalaria rápida de produzir e arqueiros montados resistentes.",
+    "bonuses": [
+      {
+        "stat": "production_speed",
+        "multiplier": 1.12,
+        "tag": "cavalry"
+      },
+      {
+        "stat": "hp",
+        "multiplier": 1.1,
+        "tag": "line_mounted_ranged"
+      }
+    ],
+    "palette": "east_asian",
+    "visual_lineage": []
+  },
+  "neutral": {
+    "name": "Sem bônus",
+    "description": "Base comum: a diferença vem das decisões durante a partida.",
+    "bonuses": [],
+    "palette": "european",
+    "visual_lineage": []
+  },
+  "custom": {
+    "name": "Personalizada",
+    "description": "Escolha duas tradições antes da partida.",
+    "bonuses": [],
+    "palette": "european",
+    "visual_lineage": []
+  }
+}

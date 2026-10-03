@@ -1,0 +1,708 @@
+{
+  "town": {
+    "name": "Centro urbano",
+    "glyph": "CU",
+    "hp": 1700,
+    "radius": 33,
+    "armor": "structural",
+    "tags": [
+      "building",
+      "city"
+    ],
+    "cost": {
+      "madeira": 240,
+      "pedra": 180
+    },
+    "build_time": 40,
+    "era": 0,
+    "relevant": true,
+    "production": [
+      "worker",
+      "commander",
+      "field_commander",
+      "future_commander",
+      "strategist",
+      "field_strategist",
+      "future_strategist"
+    ],
+    "domain": "land",
+    "advance_relevant": false,
+    "retire_era": 14,
+    "description": "Cria trabalhadores, pesquisa economia e avança de era. Casas próximas fortalecem a moral."
+  },
+  "barracks": {
+    "name": "Quartel",
+    "glyph": "QT",
+    "hp": 800,
+    "radius": 26,
+    "armor": "structural",
+    "tags": [
+      "building"
+    ],
+    "cost": {
+      "madeira": 120,
+      "pedra": 30
+    },
+    "build_time": 18,
+    "era": 0,
+    "relevant": true,
+    "production": [
+      "clubman",
+      "stone_warrior",
+      "axeman",
+      "swordsman",
+      "sword_guard",
+      "man_at_arms",
+      "spearman",
+      "copper_spear",
+      "bronze_spear",
+      "heavy_spear",
+      "pikeman",
+      "halberdier",
+      "arquebus",
+      "musketeer",
+      "rifleman",
+      "bolt_rifle",
+      "automatic_rifle",
+      "modern_infantry",
+      "energy_infantry",
+      "nano_infantry",
+      "anti_tank",
+      "bazooka",
+      "missile_team",
+      "rail_team",
+      "nano_lancer"
+    ],
+    "domain": "land",
+    "advance_relevant": true,
+    "retire_era": 14,
+    "description": "Infantaria de choque, lanças e armas de fogo. As linhas antigas têm períodos de uso diferentes."
+  },
+  "stable": {
+    "name": "Estábulo",
+    "glyph": "ES",
+    "hp": 700,
+    "radius": 26,
+    "armor": "structural",
+    "tags": [
+      "building"
+    ],
+    "cost": {
+      "madeira": 130,
+      "pedra": 25
+    },
+    "build_time": 20,
+    "era": 2,
+    "relevant": true,
+    "production": [
+      "rider",
+      "charioteer",
+      "heavy_rider",
+      "knight",
+      "lancer",
+      "cuirassier",
+      "hussar",
+      "horse_archer",
+      "mounted_bow",
+      "mounted_crossbow",
+      "dragoon",
+      "carabineer",
+      "mounted_rifle"
+    ],
+    "domain": "land",
+    "advance_relevant": true,
+    "retire_era": 9,
+    "description": ""
+  },
+  "workshop": {
+    "name": "Oficina",
+    "glyph": "OF",
+    "hp": 650,
+    "radius": 26,
+    "armor": "structural",
+    "tags": [
+      "building"
+    ],
+    "cost": {
+      "madeira": 150,
+      "pedra": 40
+    },
+    "build_time": 22,
+    "era": 2,
+    "relevant": true,
+    "production": [
+      "ram",
+      "heavy_ram",
+      "catapult",
+      "onager",
+      "trebuchet",
+      "bombard",
+      "cannon",
+      "field_gun",
+      "heavy_field_gun",
+      "howitzer",
+      "mobile_howitzer",
+      "smart_artillery",
+      "energy_artillery"
+    ],
+    "domain": "land",
+    "advance_relevant": true,
+    "retire_era": 14,
+    "description": ""
+  },
+  "house": {
+    "name": "Casa",
+    "glyph": "CA",
+    "hp": 300,
+    "radius": 18,
+    "armor": "structural",
+    "tags": [
+      "building"
+    ],
+    "cost": {
+      "madeira": 45
+    },
+    "build_time": 10,
+    "era": 0,
+    "relevant": false,
+    "production": [],
+    "population_bonus": 0,
+    "domain": "land",
+    "advance_relevant": false,
+    "retire_era": 14,
+    "description": "Fortalece a moral perto de uma cidade. Não aumenta o limite de população."
+  },
+  "factory": {
+    "name": "Fábrica",
+    "glyph": "FA",
+    "hp": 950,
+    "radius": 26,
+    "armor": "structural",
+    "tags": [
+      "building"
+    ],
+    "cost": {
+      "madeira": 150,
+      "ferro": 100
+    },
+    "build_time": 22,
+    "era": 9,
+    "relevant": true,
+    "production": [
+      "anti_air",
+      "flak",
+      "missile_aa",
+      "laser_aa",
+      "pulse_aa",
+      "tank",
+      "medium_tank",
+      "main_tank",
+      "coil_tank",
+      "grav_tank",
+      "scout_car",
+      "armored_car",
+      "recon_car",
+      "drone_rover",
+      "recon_hover"
+    ],
+    "domain": "land",
+    "advance_relevant": true,
+    "retire_era": 14,
+    "description": ""
+  },
+  "airport": {
+    "name": "Aeroporto",
+    "glyph": "AP",
+    "hp": 850,
+    "radius": 32,
+    "armor": "structural",
+    "tags": [
+      "building"
+    ],
+    "cost": {
+      "madeira": 130,
+      "pedra": 100,
+      "ferro": 100
+    },
+    "build_time": 22,
+    "era": 9,
+    "relevant": true,
+    "production": [
+      "fighter",
+      "prop_fighter",
+      "jet",
+      "stealth_fighter",
+      "advanced_fighter",
+      "bomber",
+      "heavy_bomber",
+      "modern_bomber",
+      "stealth_bomber",
+      "plasma_bomber",
+      "gunship",
+      "attack_drone",
+      "nano_drone",
+      "strategic_bomber",
+      "strategic_jet",
+      "strategic_drone"
+    ],
+    "domain": "land",
+    "advance_relevant": true,
+    "air_base": true,
+    "retire_era": 14,
+    "description": ""
+  },
+  "dock": {
+    "name": "Porto",
+    "glyph": "PO",
+    "hp": 900,
+    "radius": 26,
+    "armor": "structural",
+    "tags": [
+      "building"
+    ],
+    "cost": {
+      "madeira": 150,
+      "pedra": 45
+    },
+    "build_time": 22,
+    "era": 1,
+    "relevant": true,
+    "production": [
+      "galley",
+      "war_galley",
+      "trireme",
+      "dromon",
+      "warship",
+      "caravel",
+      "galleon",
+      "frigate",
+      "destroyer",
+      "modern_destroyer",
+      "missile_destroyer",
+      "stealth_destroyer",
+      "energy_frigate",
+      "ironclad",
+      "battleship",
+      "cruiser",
+      "missile_cruiser",
+      "stealth_cruiser",
+      "arsenal_ship",
+      "transport",
+      "modern_transport",
+      "hover_transport",
+      "fishing_boat",
+      "fishing_trawler"
+    ],
+    "domain": "land",
+    "advance_relevant": true,
+    "shore": true,
+    "retire_era": 14,
+    "description": "Produz barcos e navios de superfície. Repara embarcações próximas."
+  },
+  "academy": {
+    "name": "Academia",
+    "glyph": "AD",
+    "hp": 650,
+    "radius": 26,
+    "armor": "structural",
+    "tags": [
+      "building"
+    ],
+    "cost": {
+      "madeira": 100,
+      "ouro": 80
+    },
+    "build_time": 22,
+    "era": 2,
+    "relevant": true,
+    "production": [],
+    "domain": "land",
+    "advance_relevant": true,
+    "retire_era": 14,
+    "description": "Pesquisa visão, defesa, construção e tecnologias estratégicas."
+  },
+  "tower": {
+    "name": "Torre",
+    "glyph": "TO",
+    "hp": 700,
+    "radius": 18,
+    "armor": "structural",
+    "tags": [
+      "building",
+      "fortification"
+    ],
+    "cost": {
+      "madeira": 70,
+      "pedra": 95
+    },
+    "build_time": 10,
+    "era": 0,
+    "relevant": false,
+    "production": [],
+    "population_bonus": 0,
+    "domain": "land",
+    "advance_relevant": false,
+    "attack": "piercing",
+    "damage": 14,
+    "range": 155,
+    "cadence": 1.4,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "targets": [
+      "land",
+      "sea"
+    ],
+    "priorities": [],
+    "retire_era": 14,
+    "description": ""
+  },
+  "wall": {
+    "name": "Muralha",
+    "glyph": "MU",
+    "hp": 1100,
+    "radius": 16,
+    "armor": "structural",
+    "tags": [
+      "building",
+      "fortification"
+    ],
+    "cost": {
+      "pedra": 65
+    },
+    "build_time": 10,
+    "era": 0,
+    "relevant": false,
+    "production": [],
+    "population_bonus": 0,
+    "domain": "land",
+    "advance_relevant": false,
+    "retire_era": 14,
+    "description": ""
+  },
+  "archery": {
+    "name": "Campo de tiro",
+    "glyph": "QT",
+    "hp": 800,
+    "radius": 26,
+    "armor": "structural",
+    "tags": [
+      "building"
+    ],
+    "cost": {
+      "madeira": 100,
+      "pedra": 25
+    },
+    "build_time": 18,
+    "era": 0,
+    "relevant": true,
+    "production": [
+      "slinger",
+      "archer",
+      "composite_archer",
+      "longbow",
+      "warbow",
+      "crossbow",
+      "arbalest"
+    ],
+    "domain": "land",
+    "advance_relevant": true,
+    "retire_era": 7,
+    "description": ""
+  },
+  "settlement": {
+    "name": "Assentamento",
+    "glyph": "CU",
+    "hp": 650,
+    "radius": 33,
+    "armor": "structural",
+    "tags": [
+      "building",
+      "dropoff"
+    ],
+    "cost": {
+      "madeira": 120
+    },
+    "build_time": 24,
+    "era": 0,
+    "relevant": true,
+    "production": [],
+    "domain": "land",
+    "advance_relevant": false,
+    "retire_era": 14,
+    "description": "Depósito de recursos. Estabeleça trabalhadores permanentes para transformar em cidade."
+  },
+  "granary": {
+    "name": "Celeiro",
+    "glyph": "CA",
+    "hp": 500,
+    "radius": 18,
+    "armor": "structural",
+    "tags": [
+      "building",
+      "dropoff"
+    ],
+    "cost": {
+      "madeira": 100
+    },
+    "build_time": 10,
+    "era": 2,
+    "relevant": false,
+    "production": [],
+    "population_bonus": 0,
+    "domain": "land",
+    "advance_relevant": false,
+    "retire_era": 14,
+    "description": "Recebe colheitas e melhora a agricultura dos campos próximos."
+  },
+  "farm": {
+    "name": "Fazenda",
+    "glyph": "CA",
+    "hp": 220,
+    "radius": 27,
+    "armor": "structural",
+    "tags": [
+      "building",
+      "farm"
+    ],
+    "cost": {
+      "madeira": 65
+    },
+    "build_time": 10,
+    "era": 2,
+    "relevant": false,
+    "production": [],
+    "population_bonus": 0,
+    "domain": "land",
+    "advance_relevant": false,
+    "retire_era": 14,
+    "description": "Fonte renovável de comida. Selecione um trabalhador e clique com o botão direito para cultivar."
+  },
+  "temple": {
+    "name": "Templo",
+    "glyph": "AD",
+    "hp": 650,
+    "radius": 26,
+    "armor": "structural",
+    "tags": [
+      "building"
+    ],
+    "cost": {
+      "madeira": 110,
+      "pedra": 60
+    },
+    "build_time": 22,
+    "era": 0,
+    "relevant": true,
+    "production": [
+      "priest",
+      "scholar_priest",
+      "diplomat",
+      "prophet",
+      "sage",
+      "storm_operator"
+    ],
+    "domain": "land",
+    "advance_relevant": true,
+    "retire_era": 14,
+    "description": "Produz especialistas e protege a região contra calamidades."
+  },
+  "hospital": {
+    "name": "Hospital",
+    "glyph": "AD",
+    "hp": 550,
+    "radius": 26,
+    "armor": "structural",
+    "tags": [
+      "building"
+    ],
+    "cost": {
+      "madeira": 100,
+      "ouro": 70
+    },
+    "build_time": 22,
+    "era": 2,
+    "relevant": true,
+    "production": [
+      "healer",
+      "physician",
+      "medic",
+      "advanced_medic"
+    ],
+    "domain": "land",
+    "advance_relevant": true,
+    "retire_era": 14,
+    "description": "Cura unidades terrestres próximas. Produz médicos."
+  },
+  "fortress": {
+    "name": "Fortaleza",
+    "glyph": "TO",
+    "hp": 1800,
+    "radius": 44,
+    "armor": "structural",
+    "tags": [
+      "building",
+      "fortification"
+    ],
+    "cost": {
+      "madeira": 180,
+      "pedra": 260
+    },
+    "build_time": 45,
+    "era": 1,
+    "relevant": false,
+    "production": [],
+    "population_bonus": 0,
+    "domain": "land",
+    "advance_relevant": false,
+    "attack": "piercing",
+    "damage": 20,
+    "range": 170,
+    "cadence": 1.4,
+    "accuracy": 0.9,
+    "aoe": 0,
+    "targets": [
+      "land",
+      "sea"
+    ],
+    "priorities": [],
+    "retire_era": 14,
+    "description": "Protege uma guarnição. Unidades abrigadas continuam contando na população.",
+    "transport_capacity": 24
+  },
+  "gate": {
+    "name": "Portão",
+    "glyph": "MU",
+    "hp": 900,
+    "radius": 18,
+    "armor": "structural",
+    "tags": [
+      "building",
+      "fortification"
+    ],
+    "cost": {
+      "madeira": 35,
+      "pedra": 80
+    },
+    "build_time": 10,
+    "era": 1,
+    "relevant": false,
+    "production": [],
+    "population_bonus": 0,
+    "domain": "land",
+    "advance_relevant": false,
+    "retire_era": 14,
+    "description": "Abra ou feche para controlar a passagem. O portão aberto pode ser atravessado por qualquer unidade."
+  },
+  "naval_yard": {
+    "name": "Estaleiro",
+    "glyph": "PO",
+    "hp": 1200,
+    "radius": 26,
+    "armor": "structural",
+    "tags": [
+      "building"
+    ],
+    "cost": {
+      "madeira": 220,
+      "pedra": 150,
+      "ferro": 100
+    },
+    "build_time": 22,
+    "era": 9,
+    "relevant": true,
+    "production": [
+      "submarine",
+      "hunter_sub",
+      "nuclear_sub",
+      "stealth_sub",
+      "nano_sub",
+      "carrier",
+      "fleet_carrier",
+      "drone_carrier",
+      "advanced_carrier"
+    ],
+    "domain": "land",
+    "advance_relevant": true,
+    "shore": true,
+    "retire_era": 14,
+    "description": "Produz submarinos e porta-aviões. Repara embarcações próximas."
+  },
+  "cyber_factory": {
+    "name": "Fábrica robótica",
+    "glyph": "FA",
+    "hp": 1200,
+    "radius": 26,
+    "armor": "structural",
+    "tags": [
+      "building"
+    ],
+    "cost": {
+      "madeira": 250,
+      "ouro": 170,
+      "ferro": 240
+    },
+    "build_time": 22,
+    "era": 12,
+    "relevant": true,
+    "production": [
+      "assault_mech",
+      "nano_mech",
+      "siege_mech",
+      "nano_siege"
+    ],
+    "domain": "land",
+    "advance_relevant": true,
+    "retire_era": 14,
+    "description": "Produz máquinas autônomas de combate e de artilharia."
+  },
+  "cyber_lab": {
+    "name": "Laboratório avançado",
+    "glyph": "AD",
+    "hp": 950,
+    "radius": 26,
+    "armor": "structural",
+    "tags": [
+      "building"
+    ],
+    "cost": {
+      "madeira": 200,
+      "ouro": 220,
+      "ferro": 180
+    },
+    "build_time": 22,
+    "era": 12,
+    "relevant": true,
+    "production": [
+      "support_mech",
+      "nano_support"
+    ],
+    "domain": "land",
+    "advance_relevant": true,
+    "retire_era": 14,
+    "description": "Produz robôs de apoio e pesquisa tecnologias avançadas."
+  },
+  "wonder": {
+    "name": "Monumento",
+    "glyph": "AD",
+    "hp": 2400,
+    "radius": 48,
+    "armor": "structural",
+    "tags": [
+      "building",
+      "wonder"
+    ],
+    "cost": {
+      "madeira": 1600,
+      "pedra": 1800,
+      "ouro": 1500
+    },
+    "build_time": 160,
+    "era": 3,
+    "relevant": true,
+    "production": [],
+    "domain": "land",
+    "advance_relevant": false,
+    "retire_era": 14,
+    "description": "Amplia a economia e a visão. Se a vitória por monumento estiver ativada, mantenha-o por 6 minutos."
+  }
+}

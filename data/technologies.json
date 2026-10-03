@@ -1,0 +1,899 @@
+{
+  "gather_1": {
+    "name": "Ferramentas de trabalho 1",
+    "era": 1,
+    "building": "town",
+    "cost": {
+      "madeira": 85,
+      "ouro": 47
+    },
+    "time": 18,
+    "effects": [
+      {
+        "stat": "gather",
+        "multiplier": 1.12
+      }
+    ],
+    "requires": []
+  },
+  "carrying_1": {
+    "name": "Transporte de cargas 1",
+    "era": 1,
+    "building": "town",
+    "cost": {
+      "madeira": 87,
+      "ouro": 47
+    },
+    "time": 19,
+    "effects": [
+      {
+        "stat": "carry",
+        "multiplier": 1.18
+      }
+    ],
+    "requires": []
+  },
+  "gather_2": {
+    "name": "Ferramentas de trabalho 2",
+    "era": 3,
+    "building": "town",
+    "cost": {
+      "madeira": 115,
+      "ouro": 69
+    },
+    "time": 22,
+    "effects": [
+      {
+        "stat": "gather",
+        "multiplier": 1.12
+      }
+    ],
+    "requires": [
+      "gather_1"
+    ]
+  },
+  "carrying_2": {
+    "name": "Transporte de cargas 2",
+    "era": 3,
+    "building": "town",
+    "cost": {
+      "madeira": 109,
+      "ouro": 64
+    },
+    "time": 22,
+    "effects": [
+      {
+        "stat": "carry",
+        "multiplier": 1.18
+      }
+    ],
+    "requires": [
+      "carrying_1"
+    ]
+  },
+  "gather_3": {
+    "name": "Ferramentas de trabalho 3",
+    "era": 5,
+    "building": "town",
+    "cost": {
+      "madeira": 145,
+      "ouro": 91
+    },
+    "time": 26,
+    "effects": [
+      {
+        "stat": "gather",
+        "multiplier": 1.12
+      }
+    ],
+    "requires": [
+      "gather_2"
+    ]
+  },
+  "carrying_3": {
+    "name": "Transporte de cargas 3",
+    "era": 5,
+    "building": "town",
+    "cost": {
+      "madeira": 131,
+      "ouro": 81
+    },
+    "time": 25,
+    "effects": [
+      {
+        "stat": "carry",
+        "multiplier": 1.18
+      }
+    ],
+    "requires": [
+      "carrying_2"
+    ]
+  },
+  "gather_4": {
+    "name": "Ferramentas de trabalho 4",
+    "era": 7,
+    "building": "town",
+    "cost": {
+      "madeira": 175,
+      "ouro": 113
+    },
+    "time": 30,
+    "effects": [
+      {
+        "stat": "gather",
+        "multiplier": 1.12
+      }
+    ],
+    "requires": [
+      "gather_3"
+    ]
+  },
+  "carrying_4": {
+    "name": "Transporte de cargas 4",
+    "era": 7,
+    "building": "town",
+    "cost": {
+      "madeira": 153,
+      "ouro": 98
+    },
+    "time": 28,
+    "effects": [
+      {
+        "stat": "carry",
+        "multiplier": 1.18
+      }
+    ],
+    "requires": [
+      "carrying_3"
+    ]
+  },
+  "gather_5": {
+    "name": "Ferramentas de trabalho 5",
+    "era": 9,
+    "building": "town",
+    "cost": {
+      "madeira": 205,
+      "ouro": 135
+    },
+    "time": 34,
+    "effects": [
+      {
+        "stat": "gather",
+        "multiplier": 1.12
+      }
+    ],
+    "requires": [
+      "gather_4"
+    ]
+  },
+  "carrying_5": {
+    "name": "Transporte de cargas 5",
+    "era": 9,
+    "building": "town",
+    "cost": {
+      "madeira": 175,
+      "ouro": 115
+    },
+    "time": 31,
+    "effects": [
+      {
+        "stat": "carry",
+        "multiplier": 1.18
+      }
+    ],
+    "requires": [
+      "carrying_4"
+    ]
+  },
+  "gather_6": {
+    "name": "Ferramentas de trabalho 6",
+    "era": 11,
+    "building": "town",
+    "cost": {
+      "madeira": 235,
+      "ouro": 157
+    },
+    "time": 38,
+    "effects": [
+      {
+        "stat": "gather",
+        "multiplier": 1.12
+      }
+    ],
+    "requires": [
+      "gather_5"
+    ]
+  },
+  "carrying_6": {
+    "name": "Transporte de cargas 6",
+    "era": 11,
+    "building": "town",
+    "cost": {
+      "madeira": 197,
+      "ouro": 132
+    },
+    "time": 34,
+    "effects": [
+      {
+        "stat": "carry",
+        "multiplier": 1.18
+      }
+    ],
+    "requires": [
+      "carrying_5"
+    ]
+  },
+  "gather_7": {
+    "name": "Ferramentas de trabalho 7",
+    "era": 13,
+    "building": "town",
+    "cost": {
+      "madeira": 265,
+      "ouro": 179
+    },
+    "time": 42,
+    "effects": [
+      {
+        "stat": "gather",
+        "multiplier": 1.12
+      }
+    ],
+    "requires": [
+      "gather_6"
+    ]
+  },
+  "carrying_7": {
+    "name": "Transporte de cargas 7",
+    "era": 13,
+    "building": "town",
+    "cost": {
+      "madeira": 219,
+      "ouro": 149
+    },
+    "time": 37,
+    "effects": [
+      {
+        "stat": "carry",
+        "multiplier": 1.18
+      }
+    ],
+    "requires": [
+      "carrying_6"
+    ]
+  },
+  "farming_1": {
+    "name": "Técnicas agrícolas 1",
+    "era": 2,
+    "building": "granary",
+    "cost": {
+      "madeira": 95,
+      "ouro": 50
+    },
+    "time": 22,
+    "effects": [
+      {
+        "stat": "gather",
+        "resource": "farm",
+        "multiplier": 1.2
+      }
+    ],
+    "requires": []
+  },
+  "architecture_1": {
+    "name": "Engenharia de construção 1",
+    "era": 2,
+    "building": "academy",
+    "cost": {
+      "pedra": 105,
+      "ouro": 65
+    },
+    "time": 24,
+    "effects": [
+      {
+        "stat": "hp",
+        "tag": "building",
+        "multiplier": 1.12
+      },
+      {
+        "stat": "build_speed",
+        "multiplier": 1.1
+      }
+    ],
+    "requires": []
+  },
+  "vision_1": {
+    "name": "Observação e comunicações 1",
+    "era": 2,
+    "building": "academy",
+    "cost": {
+      "madeira": 85,
+      "ouro": 70
+    },
+    "time": 22,
+    "effects": [
+      {
+        "stat": "vision",
+        "multiplier": 1.08
+      }
+    ],
+    "requires": []
+  },
+  "healing_1": {
+    "name": "Medicina e manutenção 1",
+    "era": 2,
+    "building": "hospital",
+    "cost": {
+      "comida": 110,
+      "ouro": 72
+    },
+    "time": 25,
+    "effects": [
+      {
+        "stat": "healing",
+        "multiplier": 1.18
+      }
+    ],
+    "requires": []
+  },
+  "farming_2": {
+    "name": "Técnicas agrícolas 2",
+    "era": 4,
+    "building": "granary",
+    "cost": {
+      "madeira": 130,
+      "ouro": 70
+    },
+    "time": 26,
+    "effects": [
+      {
+        "stat": "gather",
+        "resource": "farm",
+        "multiplier": 1.2
+      }
+    ],
+    "requires": [
+      "farming_1"
+    ]
+  },
+  "architecture_2": {
+    "name": "Engenharia de construção 2",
+    "era": 4,
+    "building": "academy",
+    "cost": {
+      "pedra": 140,
+      "ouro": 90
+    },
+    "time": 28,
+    "effects": [
+      {
+        "stat": "hp",
+        "tag": "building",
+        "multiplier": 1.12
+      },
+      {
+        "stat": "build_speed",
+        "multiplier": 1.1
+      }
+    ],
+    "requires": [
+      "architecture_1"
+    ]
+  },
+  "vision_2": {
+    "name": "Observação e comunicações 2",
+    "era": 4,
+    "building": "academy",
+    "cost": {
+      "madeira": 110,
+      "ouro": 90
+    },
+    "time": 26,
+    "effects": [
+      {
+        "stat": "vision",
+        "multiplier": 1.08
+      }
+    ],
+    "requires": [
+      "vision_1"
+    ]
+  },
+  "healing_2": {
+    "name": "Medicina e manutenção 2",
+    "era": 4,
+    "building": "hospital",
+    "cost": {
+      "comida": 140,
+      "ouro": 94
+    },
+    "time": 28,
+    "effects": [
+      {
+        "stat": "healing",
+        "multiplier": 1.18
+      }
+    ],
+    "requires": [
+      "healing_1"
+    ]
+  },
+  "farming_3": {
+    "name": "Técnicas agrícolas 3",
+    "era": 6,
+    "building": "granary",
+    "cost": {
+      "madeira": 165,
+      "ouro": 90
+    },
+    "time": 30,
+    "effects": [
+      {
+        "stat": "gather",
+        "resource": "farm",
+        "multiplier": 1.2
+      }
+    ],
+    "requires": [
+      "farming_2"
+    ]
+  },
+  "architecture_3": {
+    "name": "Engenharia de construção 3",
+    "era": 6,
+    "building": "academy",
+    "cost": {
+      "pedra": 175,
+      "ouro": 115
+    },
+    "time": 32,
+    "effects": [
+      {
+        "stat": "hp",
+        "tag": "building",
+        "multiplier": 1.12
+      },
+      {
+        "stat": "build_speed",
+        "multiplier": 1.1
+      }
+    ],
+    "requires": [
+      "architecture_2"
+    ]
+  },
+  "vision_3": {
+    "name": "Observação e comunicações 3",
+    "era": 6,
+    "building": "academy",
+    "cost": {
+      "madeira": 135,
+      "ouro": 110
+    },
+    "time": 30,
+    "effects": [
+      {
+        "stat": "vision",
+        "multiplier": 1.08
+      }
+    ],
+    "requires": [
+      "vision_2"
+    ]
+  },
+  "healing_3": {
+    "name": "Medicina e manutenção 3",
+    "era": 6,
+    "building": "hospital",
+    "cost": {
+      "comida": 170,
+      "ouro": 116
+    },
+    "time": 31,
+    "effects": [
+      {
+        "stat": "healing",
+        "multiplier": 1.18
+      }
+    ],
+    "requires": [
+      "healing_2"
+    ]
+  },
+  "farming_4": {
+    "name": "Técnicas agrícolas 4",
+    "era": 8,
+    "building": "granary",
+    "cost": {
+      "madeira": 200,
+      "ouro": 110
+    },
+    "time": 34,
+    "effects": [
+      {
+        "stat": "gather",
+        "resource": "farm",
+        "multiplier": 1.2
+      }
+    ],
+    "requires": [
+      "farming_3"
+    ]
+  },
+  "architecture_4": {
+    "name": "Engenharia de construção 4",
+    "era": 8,
+    "building": "academy",
+    "cost": {
+      "pedra": 210,
+      "ouro": 140
+    },
+    "time": 36,
+    "effects": [
+      {
+        "stat": "hp",
+        "tag": "building",
+        "multiplier": 1.12
+      },
+      {
+        "stat": "build_speed",
+        "multiplier": 1.1
+      }
+    ],
+    "requires": [
+      "architecture_3"
+    ]
+  },
+  "vision_4": {
+    "name": "Observação e comunicações 4",
+    "era": 8,
+    "building": "academy",
+    "cost": {
+      "madeira": 160,
+      "ouro": 130
+    },
+    "time": 34,
+    "effects": [
+      {
+        "stat": "vision",
+        "multiplier": 1.08
+      }
+    ],
+    "requires": [
+      "vision_3"
+    ]
+  },
+  "healing_4": {
+    "name": "Medicina e manutenção 4",
+    "era": 8,
+    "building": "hospital",
+    "cost": {
+      "comida": 200,
+      "ouro": 138
+    },
+    "time": 34,
+    "effects": [
+      {
+        "stat": "healing",
+        "multiplier": 1.18
+      }
+    ],
+    "requires": [
+      "healing_3"
+    ]
+  },
+  "farming_5": {
+    "name": "Técnicas agrícolas 5",
+    "era": 10,
+    "building": "granary",
+    "cost": {
+      "madeira": 235,
+      "ouro": 130
+    },
+    "time": 38,
+    "effects": [
+      {
+        "stat": "gather",
+        "resource": "farm",
+        "multiplier": 1.2
+      }
+    ],
+    "requires": [
+      "farming_4"
+    ]
+  },
+  "architecture_5": {
+    "name": "Engenharia de construção 5",
+    "era": 10,
+    "building": "academy",
+    "cost": {
+      "pedra": 245,
+      "ouro": 165
+    },
+    "time": 40,
+    "effects": [
+      {
+        "stat": "hp",
+        "tag": "building",
+        "multiplier": 1.12
+      },
+      {
+        "stat": "build_speed",
+        "multiplier": 1.1
+      }
+    ],
+    "requires": [
+      "architecture_4"
+    ]
+  },
+  "vision_5": {
+    "name": "Observação e comunicações 5",
+    "era": 10,
+    "building": "academy",
+    "cost": {
+      "madeira": 185,
+      "ouro": 150
+    },
+    "time": 38,
+    "effects": [
+      {
+        "stat": "vision",
+        "multiplier": 1.08
+      }
+    ],
+    "requires": [
+      "vision_4"
+    ]
+  },
+  "healing_5": {
+    "name": "Medicina e manutenção 5",
+    "era": 10,
+    "building": "hospital",
+    "cost": {
+      "comida": 230,
+      "ouro": 160
+    },
+    "time": 37,
+    "effects": [
+      {
+        "stat": "healing",
+        "multiplier": 1.18
+      }
+    ],
+    "requires": [
+      "healing_4"
+    ]
+  },
+  "farming_6": {
+    "name": "Técnicas agrícolas 6",
+    "era": 12,
+    "building": "granary",
+    "cost": {
+      "madeira": 270,
+      "ouro": 150
+    },
+    "time": 42,
+    "effects": [
+      {
+        "stat": "gather",
+        "resource": "farm",
+        "multiplier": 1.2
+      }
+    ],
+    "requires": [
+      "farming_5"
+    ]
+  },
+  "architecture_6": {
+    "name": "Engenharia de construção 6",
+    "era": 12,
+    "building": "academy",
+    "cost": {
+      "pedra": 280,
+      "ouro": 190
+    },
+    "time": 44,
+    "effects": [
+      {
+        "stat": "hp",
+        "tag": "building",
+        "multiplier": 1.12
+      },
+      {
+        "stat": "build_speed",
+        "multiplier": 1.1
+      }
+    ],
+    "requires": [
+      "architecture_5"
+    ]
+  },
+  "vision_6": {
+    "name": "Observação e comunicações 6",
+    "era": 12,
+    "building": "academy",
+    "cost": {
+      "madeira": 210,
+      "ouro": 170
+    },
+    "time": 42,
+    "effects": [
+      {
+        "stat": "vision",
+        "multiplier": 1.08
+      }
+    ],
+    "requires": [
+      "vision_5"
+    ]
+  },
+  "healing_6": {
+    "name": "Medicina e manutenção 6",
+    "era": 12,
+    "building": "hospital",
+    "cost": {
+      "comida": 260,
+      "ouro": 182
+    },
+    "time": 40,
+    "effects": [
+      {
+        "stat": "healing",
+        "multiplier": 1.18
+      }
+    ],
+    "requires": [
+      "healing_5"
+    ]
+  },
+  "faith_defense": {
+    "name": "Coesão social",
+    "era": 2,
+    "building": "temple",
+    "cost": {
+      "comida": 120,
+      "ouro": 100
+    },
+    "time": 28,
+    "effects": [
+      {
+        "stat": "conversion_resistance",
+        "multiplier": 1.5
+      }
+    ],
+    "requires": []
+  },
+  "conversion_buildings": {
+    "name": "Influência territorial",
+    "era": 5,
+    "building": "temple",
+    "cost": {
+      "ouro": 230,
+      "pedra": 150
+    },
+    "time": 40,
+    "effects": [],
+    "requires": []
+  },
+  "fortifications": {
+    "name": "Defesa de posição",
+    "era": 4,
+    "building": "academy",
+    "cost": {
+      "pedra": 180,
+      "ouro": 100
+    },
+    "time": 30,
+    "effects": [
+      {
+        "stat": "received_damage",
+        "tag": "fortification",
+        "multiplier": 0.88
+      }
+    ],
+    "requires": []
+  },
+  "sonar": {
+    "name": "Detecção submarina",
+    "era": 9,
+    "building": "naval_yard",
+    "cost": {
+      "ferro": 170,
+      "ouro": 150
+    },
+    "time": 35,
+    "effects": [
+      {
+        "stat": "sonar",
+        "multiplier": 1.3
+      }
+    ],
+    "requires": []
+  },
+  "flight_endurance": {
+    "name": "Autonomia de voo",
+    "era": 9,
+    "building": "airport",
+    "cost": {
+      "ferro": 130,
+      "ouro": 160
+    },
+    "time": 32,
+    "effects": [
+      {
+        "stat": "mission",
+        "tag": "aircraft",
+        "multiplier": 1.25
+      }
+    ],
+    "requires": []
+  },
+  "advanced_flight": {
+    "name": "Sistemas de navegação aérea",
+    "era": 11,
+    "building": "airport",
+    "cost": {
+      "ferro": 240,
+      "ouro": 250
+    },
+    "time": 45,
+    "effects": [
+      {
+        "stat": "mission",
+        "tag": "aircraft",
+        "multiplier": 1.2
+      }
+    ],
+    "requires": [
+      "flight_endurance"
+    ]
+  },
+  "robot_recovery": {
+    "name": "Manutenção robótica avançada",
+    "era": 12,
+    "building": "cyber_lab",
+    "cost": {
+      "ferro": 260,
+      "ouro": 280
+    },
+    "time": 48,
+    "effects": [
+      {
+        "stat": "healing",
+        "tag": "machine",
+        "multiplier": 1.4
+      }
+    ],
+    "requires": []
+  },
+  "energy_shields": {
+    "name": "Escudos de contenção",
+    "era": 12,
+    "building": "cyber_lab",
+    "cost": {
+      "ferro": 280,
+      "ouro": 310
+    },
+    "time": 50,
+    "effects": [],
+    "requires": []
+  },
+  "nano_defense": {
+    "name": "Defesa adaptativa",
+    "era": 13,
+    "building": "cyber_lab",
+    "cost": {
+      "ferro": 350,
+      "ouro": 360
+    },
+    "time": 55,
+    "effects": [
+      {
+        "stat": "received_damage",
+        "multiplier": 0.92
+      }
+    ],
+    "requires": [
+      "energy_shields"
+    ]
+  }
+}

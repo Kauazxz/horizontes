@@ -1,0 +1,240 @@
+{
+  "resources": [
+    "comida",
+    "madeira",
+    "pedra",
+    "ouro",
+    "ferro"
+  ],
+  "population_limits": [
+    100,
+    150,
+    200
+  ],
+  "balance_population": 200,
+  "eras": [
+    "Pré-História",
+    "Idade da Pedra",
+    "Idade do Cobre",
+    "Idade do Bronze",
+    "Antiguidade Tardia",
+    "Idade Média",
+    "Renascimento",
+    "Era Imperial",
+    "Era Industrial",
+    "Era das Grandes Guerras I",
+    "Era das Grandes Guerras II",
+    "Era Contemporânea",
+    "Era Digital",
+    "Era Nanotecnológica"
+  ],
+  "starting_resources": {
+    "comida": 0,
+    "madeira": 0,
+    "pedra": 0,
+    "ouro": 0,
+    "ferro": 0
+  },
+  "economy": {
+    "gather_per_second": 4,
+    "carry_capacity": 12,
+    "deposit_range": 53,
+    "gather_range": 40,
+    "node_capacity": 5000,
+    "fish_per_second": 4,
+    "fish_carry_capacity": 24
+  },
+  "world": {
+    "width": 4800,
+    "height": 3600,
+    "cell": 24
+  },
+  "combat": {
+    "acquire_range": 160,
+    "minimum_damage": 1
+  },
+  "ai": {
+    "decision_interval": 4,
+    "first_attack_seconds": 650,
+    "attack_interval": 95,
+    "squad_size": 6,
+    "workers_target": 28,
+    "construction_interval": 30,
+    "advance_after": 230,
+    "research_after": 100,
+    "expansion_after": 720,
+    "naval_after": 95
+  },
+  "moral": {
+    "radius": 160,
+    "base": 0.04,
+    "per_house": 0.025,
+    "maximum": 0.16,
+    "heal_per_second": 0.6,
+    "out_of_combat_seconds": 8
+  },
+  "advance": {
+    "excluded_buildings": [
+      "house",
+      "wall",
+      "tower",
+      "farm"
+    ],
+    "required_relevant_buildings": 2,
+    "distinct_types": true,
+    "city_counts": false
+  },
+  "future_population": {
+    "worker": 1,
+    "infantry": 1,
+    "cavalry": 2,
+    "siege": 2,
+    "light_vehicle": 2,
+    "tank": 3,
+    "aircraft": [
+      2,
+      3
+    ],
+    "large_ship_max": 4
+  },
+  "aircraft_policy": {
+    "global_fuel_resource": false,
+    "automatic_return_to_base": true,
+    "bases": [
+      "airport",
+      "carrier"
+    ]
+  },
+  "navigation": {
+    "water_y": 288,
+    "ship_spawn_y": 240,
+    "separation_radius": 17,
+    "separation_speed": 55,
+    "formation_spacing": 25,
+    "defense_leash": 130,
+    "vision_radius": 470,
+    "spatial_cell": 80
+  },
+  "modernization": {
+    "cost_fraction": 0.6,
+    "seconds": 10
+  },
+  "formation_names": {
+    "line": "Linha",
+    "column": "Coluna",
+    "box": "Caixa",
+    "wedge": "Cunha",
+    "spread": "Dispersa"
+  },
+  "stance_names": {
+    "aggressive": "Agressivo",
+    "defensive": "Defensivo",
+    "hold": "Manter posição",
+    "passive": "Não atacar"
+  },
+  "opening": {
+    "bases": [
+      [
+        720,
+        1800
+      ],
+      [
+        4080,
+        1200
+      ]
+    ],
+    "workers": 1,
+    "auto_gather_player": false,
+    "resource_offsets": [
+      [
+        145,
+        105
+      ],
+      [
+        -170,
+        -175
+      ],
+      [
+        235,
+        -155
+      ],
+      [
+        320,
+        160
+      ],
+      [
+        -275,
+        160
+      ]
+    ]
+  },
+  "improvements": {
+    "hp": {
+      "name": "Resistência",
+      "step": 2,
+      "multiplier": 1.12
+    },
+    "damage": {
+      "name": "Ataque",
+      "step": 2,
+      "multiplier": 1.1
+    },
+    "range": {
+      "name": "Alcance",
+      "step": 2,
+      "multiplier": 1.08
+    },
+    "speed": {
+      "name": "Velocidade",
+      "step": 2,
+      "multiplier": 1.08
+    },
+    "received_damage": {
+      "name": "Proteção",
+      "step": 1,
+      "multiplier": 0.94
+    },
+    "mission": {
+      "name": "Autonomia",
+      "step": 2,
+      "multiplier": 1.15
+    }
+  },
+  "city": {
+    "settlement_workers": 4,
+    "capital_workers": 7,
+    "staff_bonus": 0.025,
+    "capital_morale_bonus": 0.05
+  },
+  "repair": {
+    "per_second": 16,
+    "resource_fraction": 0.28,
+    "hospital_radius": 155,
+    "dock_radius": 150,
+    "healing_per_second": 3.0
+  },
+  "special": {
+    "heal_range": 130,
+    "heal_per_second": 6,
+    "convert_range": 125,
+    "convert_seconds": 18,
+    "calamity_range": 300,
+    "calamity_radius": 130,
+    "calamity_power": 100,
+    "calamity_seconds": 8,
+    "calamity_damage_per_second": 12,
+    "shield_power": 60,
+    "shield_seconds": 12,
+    "shield_radius": 150
+  },
+  "farm": {
+    "gather_per_second": 4.2,
+    "storage_radius": 220,
+    "granary_bonus": 1.12
+  },
+  "wonder": {
+    "hold_seconds": 360,
+    "gather_multiplier": 1.12,
+    "vision_multiplier": 1.15
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "melee": {
+    "name": "Infantaria de choque",
+    "building": "barracks",
+    "units": [
+      "clubman",
+      "stone_warrior",
+      "axeman",
+      "swordsman",
+      "sword_guard",
+      "man_at_arms"
+    ],
+    "retire_era": 7,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "spears": {
+    "name": "Infantaria de haste",
+    "building": "barracks",
+    "units": [
+      "spearman",
+      "copper_spear",
+      "bronze_spear",
+      "heavy_spear",
+      "pikeman",
+      "halberdier"
+    ],
+    "retire_era": 9,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "bows": {
+    "name": "Atiradores antigos",
+    "building": "archery",
+    "units": [
+      "slinger",
+      "archer",
+      "composite_archer",
+      "longbow",
+      "warbow",
+      "crossbow",
+      "arbalest"
+    ],
+    "retire_era": 7,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "cavalry": {
+    "name": "Cavalaria de choque",
+    "building": "stable",
+    "units": [
+      "rider",
+      "charioteer",
+      "heavy_rider",
+      "knight",
+      "lancer",
+      "cuirassier",
+      "hussar"
+    ],
+    "retire_era": 9,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "mounted_ranged": {
+    "name": "Cavalaria de tiro",
+    "building": "stable",
+    "units": [
+      "horse_archer",
+      "mounted_bow",
+      "mounted_crossbow",
+      "dragoon",
+      "carabineer",
+      "mounted_rifle"
+    ],
+    "retire_era": 9,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "rams": {
+    "name": "Aríetes",
+    "building": "workshop",
+    "units": [
+      "ram",
+      "heavy_ram"
+    ],
+    "retire_era": 7,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "catapults": {
+    "name": "Cerco mecânico",
+    "building": "workshop",
+    "units": [
+      "catapult",
+      "onager",
+      "trebuchet"
+    ],
+    "retire_era": 8,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "firearms": {
+    "name": "Infantaria de fogo",
+    "building": "barracks",
+    "units": [
+      "arquebus",
+      "musketeer",
+      "rifleman",
+      "bolt_rifle",
+      "automatic_rifle",
+      "modern_infantry",
+      "energy_infantry",
+      "nano_infantry"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "artillery": {
+    "name": "Artilharia",
+    "building": "workshop",
+    "units": [
+      "bombard",
+      "cannon",
+      "field_gun",
+      "heavy_field_gun",
+      "howitzer",
+      "mobile_howitzer",
+      "smart_artillery",
+      "energy_artillery"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "anti_tank": {
+    "name": "Antiblindados",
+    "building": "barracks",
+    "units": [
+      "anti_tank",
+      "bazooka",
+      "missile_team",
+      "rail_team",
+      "nano_lancer"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "anti_air": {
+    "name": "Defesa antiaérea",
+    "building": "factory",
+    "units": [
+      "anti_air",
+      "flak",
+      "missile_aa",
+      "laser_aa",
+      "pulse_aa"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "armor": {
+    "name": "Blindados",
+    "building": "factory",
+    "units": [
+      "tank",
+      "medium_tank",
+      "main_tank",
+      "coil_tank",
+      "grav_tank"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "recon": {
+    "name": "Reconhecimento mecanizado",
+    "building": "factory",
+    "units": [
+      "scout_car",
+      "armored_car",
+      "recon_car",
+      "drone_rover",
+      "recon_hover"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "mechs": {
+    "name": "Robótica de combate",
+    "building": "cyber_factory",
+    "units": [
+      "assault_mech",
+      "nano_mech"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "siege_mechs": {
+    "name": "Robótica de artilharia",
+    "building": "cyber_factory",
+    "units": [
+      "siege_mech",
+      "nano_siege"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "support_mechs": {
+    "name": "Robótica de apoio",
+    "building": "cyber_lab",
+    "units": [
+      "support_mech",
+      "nano_support"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "ships": {
+    "name": "Navios de combate",
+    "building": "dock",
+    "units": [
+      "galley",
+      "war_galley",
+      "trireme",
+      "dromon",
+      "warship",
+      "caravel",
+      "galleon",
+      "frigate",
+      "destroyer",
+      "modern_destroyer",
+      "missile_destroyer",
+      "stealth_destroyer",
+      "energy_frigate"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "heavy_ships": {
+    "name": "Navios pesados",
+    "building": "dock",
+    "units": [
+      "ironclad",
+      "battleship",
+      "cruiser",
+      "missile_cruiser",
+      "stealth_cruiser",
+      "arsenal_ship"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "submarines": {
+    "name": "Submarinos",
+    "building": "naval_yard",
+    "units": [
+      "submarine",
+      "hunter_sub",
+      "nuclear_sub",
+      "stealth_sub",
+      "nano_sub"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "transports": {
+    "name": "Transportes navais",
+    "building": "dock",
+    "units": [
+      "transport",
+      "modern_transport",
+      "hover_transport"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "fishing": {
+    "name": "Pesca",
+    "building": "dock",
+    "units": [
+      "fishing_boat",
+      "fishing_trawler"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "carriers": {
+    "name": "Porta-aviões",
+    "building": "naval_yard",
+    "units": [
+      "carrier",
+      "fleet_carrier",
+      "drone_carrier",
+      "advanced_carrier"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "fighters": {
+    "name": "Caças",
+    "building": "airport",
+    "units": [
+      "fighter",
+      "prop_fighter",
+      "jet",
+      "stealth_fighter",
+      "advanced_fighter"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "bombers": {
+    "name": "Bombardeiros",
+    "building": "airport",
+    "units": [
+      "bomber",
+      "heavy_bomber",
+      "modern_bomber",
+      "stealth_bomber",
+      "plasma_bomber"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "helicopters": {
+    "name": "Apoio aéreo",
+    "building": "airport",
+    "units": [
+      "gunship",
+      "attack_drone",
+      "nano_drone"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "strategic_air": {
+    "name": "Aviação estratégica",
+    "building": "airport",
+    "units": [
+      "strategic_bomber",
+      "strategic_jet",
+      "strategic_drone"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "healers": {
+    "name": "Medicina",
+    "building": "hospital",
+    "units": [
+      "healer",
+      "physician",
+      "medic",
+      "advanced_medic"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "priests": {
+    "name": "Conversão",
+    "building": "temple",
+    "units": [
+      "priest",
+      "scholar_priest",
+      "diplomat"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "prophets": {
+    "name": "Poderes territoriais",
+    "building": "temple",
+    "units": [
+      "prophet",
+      "sage",
+      "storm_operator"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "commanders": {
+    "name": "Liderança de combate",
+    "building": "town",
+    "units": [
+      "commander",
+      "field_commander",
+      "future_commander"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  },
+  "strategists": {
+    "name": "Liderança de apoio",
+    "building": "town",
+    "units": [
+      "strategist",
+      "field_strategist",
+      "future_strategist"
+    ],
+    "retire_era": 14,
+    "upgrade_multiplier": 4.2,
+    "improvement_budget": 8
+  }
+}

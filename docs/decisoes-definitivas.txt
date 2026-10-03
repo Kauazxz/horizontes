@@ -1,0 +1,355 @@
+DECISÕES DEFINITIVAS SOBRE CIVILIZAÇÕES, ECONOMIA, POPULAÇÃO,
+EVOLUÇÃO E COMBATE
+
+Use o Empire Earth original apenas como referência de sensação, ritmo e
+princípios gerais de design. Não copie código, interface, modelos, textos,
+campanhas, mapas, sons, ícones, nomes de personagens ou valores exatos.
+
+O objetivo é construir um jogo original que preserve os seguintes princípios:
+
+- progressão histórica perceptível;
+- escolha da era inicial e final;
+- economia baseada em poucos recursos universais;
+- civilizações que compartilham uma base tecnológica;
+- bônus moderados por civilização;
+- modernização de linhas de unidades;
+- relações claras de vantagem e desvantagem;
+- combate terrestre, marítimo e aéreo;
+- modalidades de partida com ritmos diferentes;
+- população configurável;
+- moral defensiva associada às cidades.
+
+CIVILIZAÇÕES DO MVP
+
+O MVP terá duas civilizações históricas:
+
+1. Civilização Britânica.
+2. Civilização Japonesa.
+
+Cada uma representa uma linhagem cultural e regional através das quatro eras,
+e não um único governo existindo inalterado durante toda a história.
+
+CIVILIZAÇÃO BRITÂNICA
+
+Progressão visual:
+
+- Era Primitiva: povos tribais e celtas da região britânica;
+- Era Medieval: reinos anglo-saxões e Inglaterra medieval;
+- Era Industrial: industrialização britânica;
+- Era Moderna: Reino Unido contemporâneo.
+
+Identidade de jogo:
+
+- boa infantaria de ataque à distância;
+- marinha resistente;
+- defesa urbana eficiente;
+- expansão terrestre ligeiramente mais cara.
+
+Bônus iniciais para testes:
+
+- coleta de madeira 10% mais rápida;
+- infantaria de ataque à distância com 10% mais precisão;
+- embarcações com 10% mais pontos de vida;
+- cavalaria e veículos leves com custo 8% maior.
+
+CIVILIZAÇÃO JAPONESA
+
+Progressão visual:
+
+- Era Primitiva: culturas Jōmon e Yayoi;
+- Era Medieval: Japão feudal;
+- Era Industrial: modernização japonesa;
+- Era Moderna: Japão contemporâneo.
+
+Identidade de jogo:
+
+- infantaria rápida;
+- produção disciplinada;
+- pesca eficiente;
+- marinha veloz;
+- cerco e artilharia mais caros.
+
+Bônus iniciais para testes:
+
+- pesca 15% mais eficiente;
+- infantaria produzida 10% mais rapidamente;
+- infantaria com 5% mais velocidade;
+- embarcações com 10% mais velocidade;
+- artilharia e cerco com custo 8% maior.
+
+Todos os bônus deverão ser armazenados em recursos ou arquivos de dados.
+Não fixe valores diretamente nos scripts.
+
+As civilizações deverão compartilhar a maioria das unidades e construções.
+As unidades características devem funcionar preferencialmente como
+substituições de uma unidade comum, evitando duplicar desnecessariamente
+todo o conteúdo.
+
+RECURSOS
+
+Utilize exatamente cinco recursos no MVP:
+
+- comida;
+- madeira;
+- pedra;
+- ouro;
+- ferro.
+
+Não implemente petróleo, eletricidade ou combustível como recursos coletáveis.
+
+Aeronaves deverão possuir autonomia de missão e retornar automaticamente
+ao aeroporto ou porta-aviões para reabastecimento, rearmamento e reparo,
+sem consumir um recurso global de combustível.
+
+POPULAÇÃO
+
+Ofereça os seguintes limites por jogador:
+
+- 100;
+- 150;
+- 200.
+
+O objetivo principal de balanceamento será 200 pontos por jogador.
+
+Permita que unidades pesadas consumam mais de um ponto:
+
+- trabalhador e infantaria: 1;
+- cavalaria e cerco: 2;
+- veículos leves: 2;
+- tanques: 3;
+- aeronaves: 2 ou 3;
+- navios grandes: até 4.
+
+Casas não aumentam o limite populacional.
+
+Casas construídas dentro da área de influência de um centro urbano ou
+capital aumentam a moral defensiva da cidade até um limite máximo.
+
+MODALIDADES
+
+Implemente três perfis baseados nos mesmos dados:
+
+1. Torneio:
+   - coleta acelerada;
+   - avanços mais baratos;
+   - pesquisas mais rápidas;
+   - construções menos resistentes;
+   - moral máxima reduzida;
+   - duração pretendida de 30 a 45 minutos.
+
+2. Padrão:
+   - valores normais;
+   - modalidade principal;
+   - duração pretendida de 55 a 80 minutos.
+
+3. Épico:
+   - recursos iniciais menores;
+   - pesquisas e avanços mais caros;
+   - fortificações mais resistentes;
+   - duração pretendida de 90 a 120 minutos ou mais.
+
+Implemente e balanceie primeiro a modalidade Padrão.
+
+CONFIGURAÇÃO DAS ERAS
+
+As quatro eras serão:
+
+1. Era Primitiva.
+2. Era Medieval.
+3. Era Industrial.
+4. Era Moderna.
+
+Permita escolher a era inicial e a era final antes da partida.
+
+Se uma partida começar em uma era posterior, conceda automaticamente os
+pré-requisitos e melhorias básicas das eras anteriores.
+
+AVANÇO DE ERA
+
+Para avançar, o jogador deve:
+
+- possuir centro urbano ou capital;
+- construir pelo menos dois edifícios relevantes da era atual;
+- pagar recursos;
+- realizar uma pesquisa;
+- aguardar o tempo de evolução.
+
+Casas, muralhas, torres e fazendas não contam como os dois edifícios
+necessários.
+
+Ao avançar:
+
+- atualize a aparência dos trabalhadores;
+- atualize construções civis importantes;
+- libere novas unidades;
+- libere novos edifícios;
+- libere novas tecnologias;
+- encerre determinadas linhas obsoletas;
+- permita modernizar linhas compatíveis;
+- mantenha no mapa unidades antigas que ainda estejam vivas;
+- preserve melhorias pesquisadas quando uma unidade for modernizada.
+
+Não modernize todo o exército gratuitamente.
+
+LINHAS DE UNIDADES
+
+Planeje linhas de modernização para:
+
+- trabalhadores;
+- infantaria de combate próximo;
+- infantaria de ataque à distância;
+- cavalaria;
+- cerco e artilharia;
+- blindados;
+- embarcações;
+- aeronaves.
+
+Nem toda linha precisa atravessar todas as eras.
+
+Uma linha de espadachins pode terminar quando armas de fogo se tornam
+dominantes. Não transforme automaticamente unidades historicamente
+incompatíveis apenas para manter uma linha contínua.
+
+COMBATE
+
+Implemente um sistema orientado a dados.
+
+Cada unidade deverá possuir:
+
+- tipo de ataque;
+- tipo de armadura;
+- pontos de vida;
+- dano;
+- alcance;
+- velocidade;
+- cadência;
+- precisão;
+- área de efeito;
+- prioridades de alvo;
+- peso populacional;
+- custos;
+- era;
+- civilização;
+- linha de modernização.
+
+Tipos de ataque iniciais:
+
+- impacto ou corte;
+- perfuração;
+- projétil;
+- cerco;
+- balístico;
+- alto explosivo;
+- perfurante de blindagem;
+- antitanque;
+- antiaéreo;
+- antinavio.
+
+Tipos de proteção iniciais:
+
+- armadura leve;
+- armadura pesada;
+- proteção contra perfuração;
+- proteção contra projéteis;
+- proteção balística;
+- blindagem veicular;
+- blindagem naval;
+- proteção estrutural;
+- proteção aérea.
+
+Armazene os multiplicadores entre ataque e armadura em uma matriz de dados.
+
+Não codifique relações específicas através do nome de cada unidade.
+
+RELAÇÕES BÁSICAS
+
+- lanceiros vencem cavalaria;
+- cavalaria vence arqueiros isolados;
+- arqueiros vencem infantaria lenta;
+- espadachins vencem arqueiros quando conseguem aproximação;
+- cerco vence construções;
+- unidades rápidas vencem cerco desprotegido;
+- antitanque vence blindados;
+- alto explosivo vence infantaria;
+- artilharia vence grupos concentrados;
+- antiaéreo vence aeronaves;
+- caças vencem bombardeiros;
+- bombardeiros vencem construções e grupos terrestres;
+- submarinos vencem navios grandes sem escolta;
+- unidades antissubmarino vencem submarinos;
+- cruzadores e destróieres oferecem proteção especializada;
+- transportes são frágeis.
+
+FORMAÇÕES
+
+Implemente inicialmente:
+
+- linha;
+- coluna;
+- caixa;
+- cunha;
+- dispersa.
+
+COMPORTAMENTOS
+
+Implemente:
+
+- agressivo;
+- defensivo;
+- manter posição;
+- não atacar;
+- patrulhar;
+- escoltar;
+- explorar.
+
+MORAL
+
+A moral será territorial e simples.
+
+Centros urbanos e capitais fornecem moral dentro de sua área de influência.
+Casas aumentam o nível dessa moral até um limite.
+
+A moral pode fornecer:
+
+- resistência moderada;
+- redução de dano;
+- recuperação lenta fora de combate.
+
+Não implemente inicialmente:
+
+- soldados fugindo;
+- pânico individual;
+- fadiga;
+- munição individual;
+- combustível individual;
+- linhas logísticas complexas;
+- necessidade constante de suprimentos.
+
+HERÓIS
+
+Não implemente heróis antes de economia, inteligência artificial, navegação,
+e combate básico estarem estáveis.
+
+Entretanto, prepare uma arquitetura de componentes de aura para permitir
+que líderes futuros forneçam moral, cura ou outros bônus.
+
+ORDEM DE IMPLEMENTAÇÃO
+
+1. Recursos e trabalhadores.
+2. Construções e produção.
+3. População.
+4. Uma única era com unidades provisórias.
+5. Tipos de ataque e armadura.
+6. Seleção, movimentação e combate.
+7. Inteligência artificial básica.
+8. Avanço de era.
+9. Modernização de unidades.
+10. Moral urbana.
+11. Segunda civilização.
+12. Sistema naval.
+13. Sistema aéreo.
+14. Formações.
+15. Balanceamento das três modalidades.
+
+Não produza todos os modelos e conteúdos finais antes que os sistemas
+centrais estejam funcionando com placeholders.

@@ -1,0 +1,119 @@
+{
+  "wood": {
+    "name": "Silvicultura",
+    "effects": [
+      {
+        "stat": "gather",
+        "multiplier": 1.1,
+        "resource": "madeira"
+      }
+    ]
+  },
+  "food": {
+    "name": "Alimentos",
+    "effects": [
+      {
+        "stat": "gather",
+        "multiplier": 1.1,
+        "resource": "comida"
+      }
+    ]
+  },
+  "stone": {
+    "name": "Pedreiras",
+    "effects": [
+      {
+        "stat": "gather",
+        "multiplier": 1.1,
+        "resource": "pedra"
+      }
+    ]
+  },
+  "gold": {
+    "name": "Mineração de ouro",
+    "effects": [
+      {
+        "stat": "gather",
+        "multiplier": 1.1,
+        "resource": "ouro"
+      }
+    ]
+  },
+  "iron": {
+    "name": "Metalurgia",
+    "effects": [
+      {
+        "stat": "gather",
+        "multiplier": 1.1,
+        "resource": "ferro"
+      }
+    ]
+  },
+  "infantry": {
+    "name": "Infantaria resistente",
+    "effects": [
+      {
+        "stat": "hp",
+        "multiplier": 1.08,
+        "tag": "infantry"
+      }
+    ]
+  },
+  "cavalry": {
+    "name": "Cavalaria veloz",
+    "effects": [
+      {
+        "stat": "speed",
+        "multiplier": 1.08,
+        "tag": "cavalry"
+      }
+    ]
+  },
+  "ships": {
+    "name": "Construção naval",
+    "effects": [
+      {
+        "stat": "hp",
+        "multiplier": 1.08,
+        "tag": "ship"
+      }
+    ]
+  },
+  "research": {
+    "name": "Estudos",
+    "effects": [
+      {
+        "stat": "research_speed",
+        "multiplier": 1.1
+      }
+    ]
+  },
+  "builders": {
+    "name": "Engenharia",
+    "effects": [
+      {
+        "stat": "build_speed",
+        "multiplier": 1.1
+      }
+    ]
+  },
+  "healing": {
+    "name": "Medicina",
+    "effects": [
+      {
+        "stat": "healing",
+        "multiplier": 1.1
+      }
+    ]
+  },
+  "aircraft": {
+    "name": "Aeronáutica",
+    "effects": [
+      {
+        "stat": "mission",
+        "multiplier": 1.12,
+        "tag": "aircraft"
+      }
+    ]
+  }
+}
