@@ -2,6 +2,7 @@ extends "res://scripts/epoch_interface.gd"
 const Catalog=preload("res://scripts/expansion_catalog.gd")
 const Geography=preload("res://scripts/geography.gd")
 const Guide=preload("res://scripts/progression_guide.gd")
+const ARMOR_NAMES:={"light":"leve","heavy":"pesada","pierce_protected":"contra perfuração","projectile_protected":"contra projéteis","ballistic_protected":"balística","vehicle":"de veículo","naval":"naval","air":"aérea","structural":"estrutural"}
 var goal_button: Button
 var goal_panel: Panel
 var goal_rows: VBoxContainer
@@ -19,7 +20,8 @@ var draft_ai: OptionButton
 var solo_slots: Array=[]
 var selected_ai:=-1
 var stock_panel: Panel
-var stock_rows: VBoxContainer
+var stock_rows: GridContainer
+var stock_title: Label
 var journey_panel: Panel
 var journey_rows: VBoxContainer
 var cargo_fields: Dictionary={}
@@ -34,30 +36,14 @@ var expedition_source:="earth"
 var planet_focus: Dictionary={}
 var palette_signature:=""
 var ai_mover: OptionButton
-var resource_captions: Array=[]
 var resource_icons: Array=[]
 var stock_labels: Dictionary={}
 
-func box(color: Color,border: Color=Color("82704c")) -> StyleBoxFlat:
-	var style:=super.box(color,border)
-	style.set_corner_radius_all(10)
-	style.shadow_color=Color(0,0,0,.25)
-	style.shadow_size=4
-	style.shadow_offset=Vector2(0,2)
-	return style
-
 func build_ui() -> void:
 	super.build_ui()
-	# Warm metal edging and dark glass retain the compact footprint.
-	for card in [header_panel,selection_panel,action_panel,minimap_panel]:
-		card.add_theme_stylebox_override("panel",box(Color("19231eee"),Color("8c784b")))
 	progress.add_theme_constant_override("outline_size",0)
-	progress.position.y=69
-	progress.size=Vector2(250,5)
-	for key in resource_labels:
-		resource_labels[key].add_theme_color_override("font_color",Color("f3dfac"))
-	for item in header_panel.get_children():
-		if item is Label and item.text.to_lower() in sim.rules.resources: resource_captions.append(item)
+	progress.position.y=96
+	progress.size=Vector2(246,6)
 	add_resource_icons()
 	stock_button=button("Estoque",open_stock,null,Vector2(102,32))
 	journey_button=button("Expedições",open_journeys,null,Vector2(120,32))
@@ -73,26 +59,19 @@ func build_ui() -> void:
 	map_choice.tooltip_text="Terra ampliada. O jogo sorteia posições seguras e afastadas ao iniciar."
 	size_choice.disabled=true
 	for surface in [menu,result_panel,pause_panel,atlas,draft_panel,stock_panel,journey_panel,goal_panel]: hud.move_child(surface,-1)
-	add_menu_horizon()
+	refine_menu()
 	layout_hud()
 
-func add_menu_horizon() -> void:
-	# Faixa de colinas e amanhecer no rodapé do menu: uma textura estática, sem custo durante a partida.
-	var svg:='<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="240" viewBox="0 0 1440 240"><defs><radialGradient id="g" cx="0.74" cy="1" r="0.6"><stop offset="0" stop-color="#e2b865" stop-opacity="0.26"/><stop offset="0.55" stop-color="#b98f4c" stop-opacity="0.08"/><stop offset="1" stop-color="#b98f4c" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="240" fill="url(#g)"/><path d="M0 168C170 128 320 146 470 134S760 108 905 126S1190 110 1440 138L1440 240L0 240Z" fill="#16241d"/><path d="M0 168C170 128 320 146 470 134S760 108 905 126S1190 110 1440 138" fill="none" stroke="#c7a563" stroke-opacity="0.32" stroke-width="1.5"/><path d="M0 206C230 170 430 190 650 178S1050 158 1250 182S1390 190 1440 182L1440 240L0 240Z" fill="#111d17"/></svg>'
-	var image:=Image.new()
-	if image.load_svg_from_string(svg)!=OK: return
-	var art:=TextureRect.new()
-	art.texture=ImageTexture.create_from_image(image)
-	art.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-	art.stretch_mode=TextureRect.STRETCH_SCALE
-	art.anchor_left=0
-	art.anchor_right=1
-	art.anchor_top=1
-	art.anchor_bottom=1
-	art.offset_top=-150
-	menu.add_child(art)
-	menu.move_child(art,0)
+func refine_menu() -> void:
+	# Na 0.8 o mapa é sempre a Terra e as posições são sorteadas ao começar: semente, terreno e
+	# tamanho não mudam nada, então dão lugar a um quadro que explica isso. Os controles continuam existindo.
+	for item in map_row: item.hide()
+	menu_tip.hide()
+	var world_card:=inset(Rect2(28,490,564,108),menu_left)
+	label("Terra ampliada",Vector2(16,12),15,INK,world_card).add_theme_font_override("font",UI.font("strong"))
+	wrapped(label("Posições sorteadas em terra firme a cada partida, afastadas da água e dos adversários. Cada povo começa com 1 cabana e 1 trabalhador.",Vector2(16,38),13,MUTED,world_card),Vector2(532,60))
+	stat_tiles[2][0].text=str(Catalog.WORLDS.size())
+	stat_tiles[2][1].text="mundos para explorar"
 
 func add_resource_icons() -> void:
 	var symbols: Array=[
@@ -107,19 +86,12 @@ func add_resource_icons() -> void:
 		img.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34">'+symbols[i]+'</svg>')
 		var icon:=TextureRect.new()
 		icon.texture=ImageTexture.create_from_image(img)
-		icon.position=Vector2(222+i*124,12)
-		icon.size=Vector2(27,27)
+		icon.position=Vector2(221+i*124,13)
+		icon.size=Vector2(26,26)
 		icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 		icon.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		header_panel.add_child(icon)
 		resource_icons.append(icon)
-
-func button(text: String,callback: Callable,parent: Node=null,dimensions: Vector2=Vector2(194,54)) -> Button:
-	var b:=super.button(text,callback,parent,dimensions)
-	b.add_theme_stylebox_override("normal",box(Color("283a30"),Color("84764f")))
-	b.add_theme_stylebox_override("hover",box(Color("3b5140"),Color("d2b975")))
-	b.add_theme_stylebox_override("pressed",box(Color("192b23"),Color("d2b975")))
-	return b
 
 func go_home() -> void:
 	for e in sim.entities:
@@ -166,37 +138,41 @@ func layout_hud() -> void:
 	if stock_button!=null: stock_button.position=Vector2(236,104)
 	if journey_button!=null: journey_button.position=Vector2(346,104)
 	for surface in [draft_panel,stock_panel,journey_panel,goal_panel]:
-		if surface!=null: surface.size=extent
+		if surface!=null: center_surface(surface,extent)
 
 func build_draft() -> void:
-	draft_panel=panel(Rect2(0,0,1440,900),Color("101b17"))
-	label("PREPARE SUA EXPEDIÇÃO NA TERRA",Vector2(48,32),30,INK,draft_panel)
-	label("Escolha sua cor · uma cabana e um trabalhador · posições sorteadas ao começar",Vector2(48,82),16,MUTED,draft_panel)
+	draft_panel=panel(Rect2(0,0,1440,900),UI.NIGHT)
+	UI.add_backdrop(draft_panel)
+	label("Prepare sua expedição",Vector2(72,40),34,INK,draft_panel)
+	label("Escolha sua cor. Cada povo começa com uma cabana e um trabalhador, em posições sorteadas na Terra.",Vector2(72,92),16,MUTED,draft_panel)
+	var map_card:=panel(Rect2(72,216,728,376),UI.GLASS,draft_panel)
 	draft_map=preload("res://scripts/world_draft.gd").new()
 	# Proporção 4:3 do mundo real do jogo (antes o mapa ficava esticado).
-	draft_map.position=Vector2(48,160)
+	draft_map.position=Vector2(12,12)
 	draft_map.size=Vector2(704,352)
-	draft_panel.add_child(draft_map)
+	map_card.add_child(draft_map)
 	draft_rows=VBoxContainer.new()
-	draft_rows.position=Vector2(790,160)
-	draft_rows.size=Vector2(600,528)
+	draft_rows.position=Vector2(832,216)
+	draft_rows.size=Vector2(536,516)
 	draft_rows.add_theme_constant_override("separation",12)
 	draft_panel.add_child(draft_rows)
-	draft_caption=label("",Vector2(48,702),16,INK,draft_panel)
-	draft_caption.size=Vector2(1300,56)
-	draft_caption.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	label("Sua cor",Vector2(48,122),13,MUTED,draft_panel)
-	draft_color=option(Vector2(130,116),["Azul","Vermelho","Dourado","Verde","Violeta","Turquesa"],draft_panel)
+	draft_caption=wrapped(label("",Vector2(72,608),14,MUTED,draft_panel),Vector2(728,84))
+	field("Sua cor",Vector2(72,138),draft_panel)
+	draft_color=option(Vector2(72,160),["Azul","Vermelho","Dourado","Verde","Violeta","Turquesa"],draft_panel)
+	for index in range(draft_color.item_count): draft_color.set_item_icon(index,UI.swatch(draft_map.colors[index]))
 	draft_color.item_selected.connect(pick_color)
-	label("Computadores",Vector2(430,122),13,MUTED,draft_panel)
-	draft_ai=option(Vector2(570,116),["0 IAs","1 IA","2 IAs","3 IAs","4 IAs","5 IAs"],draft_panel)
+	field("Computadores",Vector2(362,138),draft_panel)
+	draft_ai=option(Vector2(362,160),["0 IAs","1 IA","2 IAs","3 IAs","4 IAs","5 IAs"],draft_panel)
 	draft_ai.item_selected.connect(change_ai)
-	draft_ready=button("Marcar Pronto",func(): network.set_ready(not local_member().get("ready",false)),draft_panel,Vector2(220,48))
-	draft_ready.position=Vector2(904,800)
-	draft_start=button("Começar partida",launch_draft,draft_panel,Vector2(248,48))
-	draft_start.position=Vector2(1140,800)
-	var back:=button("Voltar",func(): draft_panel.hide(),draft_panel,Vector2(170,48))
-	back.position=Vector2(48,800)
+	draft_ready=button("Marcar Pronto",func(): network.set_ready(not local_member().get("ready",false)),draft_panel,Vector2(220,50))
+	draft_ready.position=Vector2(888,794)
+	draft_start=button("Começar partida  →",launch_draft,draft_panel,Vector2(248,50))
+	draft_start.position=Vector2(1120,794)
+	draft_start.add_theme_font_size_override("font_size",15)
+	UI.paint(draft_start,"primary")
+	var back:=button("←  Voltar",func(): draft_panel.hide(),draft_panel,Vector2(170,50))
+	back.position=Vector2(72,794)
+	UI.paint(back,"ghost")
 	draft_panel.hide()
 
 func local_member() -> Dictionary:
@@ -225,18 +201,16 @@ func refresh_draft() -> void:
 		var assigned: Dictionary=slots[index] if index<slots.size() else {}
 		var text: String="%d  %s\nPosição aleatória em terra"%[index+1,assigned.get("name","Vaga livre")]
 		if assigned.has("ready"): text+=" · "+("Pronto" if assigned.ready else "Escolhendo")
-		var row:=button(text,func(): pass,draft_rows,Vector2(600,76))
+		if assigned.is_empty(): text="%d  Vaga livre"%(index+1)
+		var row:=button(text,func(): pass,draft_rows,Vector2(536,76))
 		row.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		# Cartão de jogador: faixa lateral na cor escolhida, como num tabuleiro.
-		var stripe: Color=draft_map.colors[assigned.color_id] if not assigned.is_empty() else Color("4d544a")
-		var card:=box(Color("22342c") if not assigned.is_empty() else Color("18231e"),stripe)
-		card.border_width_left=12
-		card.content_margin_left=26
+		var card:=UI.flat(UI.GLASS if not assigned.is_empty() else Color(1,1,1,.02),draft_map.colors[assigned.color_id] if not assigned.is_empty() else UI.LINE,12,Vector2(16,8))
+		if not assigned.is_empty():
+			card.border_width_left=6
+			card.content_margin_left=22
 		row.add_theme_stylebox_override("normal",card)
-		var lit:=card.duplicate()
-		lit.bg_color=Color("2f473b")
-		lit.border_color=stripe.lightened(.25)
-		row.add_theme_stylebox_override("hover",lit)
+		row.add_theme_color_override("font_color",INK if not assigned.is_empty() else UI.FAINT)
 		row.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		row.add_theme_font_size_override("font_size",15)
 	var me: Dictionary=local_member() if network.active else solo_slots[0]
@@ -342,74 +316,101 @@ func enter_world() -> void:
 	world_selector.select(Catalog.WORLDS.keys().find(sim.world_id))
 
 func build_stock() -> void:
-	stock_panel=panel(Rect2(0,0,1440,900),Color("101b17fa"))
-	label("ESTOQUES E CADEIAS DE PRODUÇÃO",Vector2(50,30),28,INK,stock_panel)
-	label("O estoque pertence ao território aberto. Novos materiais exigem prospecção na cidade.",Vector2(50,76),16,MUTED,stock_panel)
-	var close:=button("Voltar [Esc]",func(): stock_panel.hide(),stock_panel,Vector2(170,36))
-	close.position=Vector2(1200,28)
+	stock_panel=panel(Rect2(0,0,1440,900),UI.NIGHT)
+	UI.add_backdrop(stock_panel,false)
+	label("Estoques e cadeias de produção",Vector2(72,40),34,INK,stock_panel)
+	label("O estoque pertence ao território aberto. Novos materiais exigem prospecção na cidade.",Vector2(72,92),16,MUTED,stock_panel)
+	var close:=button("Voltar  [Esc]",func(): stock_panel.hide(),stock_panel,Vector2(176,40))
+	close.position=Vector2(1192,42)
+	UI.paint(close,"ghost")
+	var card:=panel(Rect2(72,148,1296,696),UI.GLASS,stock_panel)
+	stock_title=label("",Vector2(28,20),22,INK,card)
 	var scroll:=ScrollContainer.new()
-	scroll.position=Vector2(50,125)
-	scroll.size=Vector2(1290,690)
-	stock_panel.add_child(scroll)
-	stock_rows=VBoxContainer.new()
-	stock_rows.add_theme_constant_override("separation",8)
+	scroll.position=Vector2(28,66)
+	scroll.size=Vector2(1248,608)
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	card.add_child(scroll)
+	# Três colunas de fichas: cabe o estoque inteiro de um território sem rolar tanto.
+	stock_rows=GridContainer.new()
+	stock_rows.columns=3
+	stock_rows.add_theme_constant_override("h_separation",12)
+	stock_rows.add_theme_constant_override("v_separation",10)
 	scroll.add_child(stock_rows)
 	stock_panel.hide()
 
 func open_stock() -> void:
 	stock_labels.clear()
 	for row in stock_rows.get_children(): row.free()
-	label(Catalog.WORLDS[sim.world_id].name,Vector2.ZERO,22,INK,stock_rows)
+	stock_title.text=Catalog.WORLDS[sim.world_id].name
 	for resource in sim.players[0].resources:
 		var known: bool=sim.knows(resource)
-		var name: String=Catalog.PRODUCTS.get(resource,Catalog.MATERIALS.get(resource,{}).get("name",resource.capitalize())) if known else "? Material ainda não identificado"
+		var name: String=Catalog.PRODUCTS.get(resource,Catalog.MATERIALS.get(resource,{}).get("name",resource.capitalize())) if known else "? Não identificado"
 		var text: String=name+"  ·  "+str(int(sim.players[0].resources[resource]))
 		if not known: text+=" · pesquise na cidade"
-		stock_labels[resource]=label(text,Vector2.ZERO,17,INK if known else MUTED,stock_rows)
+		var tile:=PanelContainer.new()
+		tile.custom_minimum_size=Vector2(402,44)
+		stock_rows.add_child(tile)
+		stock_labels[resource]=label(text,Vector2.ZERO,15,INK if known else MUTED,tile)
+		stock_labels[resource].clip_text=true
 	stock_panel.show()
 	hud.move_child(stock_panel,-1)
 
 func build_journeys() -> void:
-	journey_panel=panel(Rect2(0,0,1440,900),Color("101b17fa"))
-	label("EXPEDIÇÕES · TERRA, LUA E PLANETAS",Vector2(44,25),27,INK,journey_panel)
-	var close:=button("Voltar [Esc]",func(): journey_panel.hide(),journey_panel,Vector2(170,36))
-	close.position=Vector2(1200,24)
-	label("Destino",Vector2(44,84),14,MUTED,journey_panel)
-	destination_choice=option(Vector2(124,76),Catalog.WORLDS.values().map(func(w): return w.name),journey_panel)
+	journey_panel=panel(Rect2(0,0,1440,900),UI.NIGHT)
+	UI.add_backdrop(journey_panel)
+	label("Expedições",Vector2(72,40),34,INK,journey_panel)
+	label("Terra, Lua e planetas",Vector2(74,92),16,MUTED,journey_panel)
+	var close:=button("Voltar  [Esc]",func(): journey_panel.hide(),journey_panel,Vector2(176,40))
+	close.position=Vector2(1192,42)
+	UI.paint(close,"ghost")
+	field("Destino",Vector2(72,134),journey_panel)
+	destination_choice=option(Vector2(72,156),Catalog.WORLDS.values().map(func(w): return w.name),journey_panel)
+	destination_choice.size.x=320
 	destination_choice.item_selected.connect(func(_i): update_manifest())
-	journey_reason=label("",Vector2(44,125),15,INK,journey_panel)
-	journey_reason.size=Vector2(1260,62)
-	journey_reason.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	journey_reason=wrapped(label("",Vector2(420,152),14,INK,journey_panel),Vector2(948,50))
+	var crew_card:=panel(Rect2(72,220,460,496),UI.GLASS,journey_panel)
 	var scroll:=ScrollContainer.new()
-	scroll.position=Vector2(44,210)
-	scroll.size=Vector2(490,490)
-	journey_panel.add_child(scroll)
+	scroll.position=Vector2(22,18)
+	scroll.size=Vector2(424,460)
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	crew_card.add_child(scroll)
 	journey_rows=VBoxContainer.new()
+	journey_rows.add_theme_constant_override("separation",4)
 	scroll.add_child(journey_rows)
+	var cargo_card:=panel(Rect2(556,220,812,496),UI.GLASS,journey_panel)
+	caption("CARGA",Vector2(24,20),cargo_card)
 	var cargo_scroll:=ScrollContainer.new()
-	cargo_scroll.position=Vector2(580,210)
-	cargo_scroll.size=Vector2(770,490)
-	journey_panel.add_child(cargo_scroll)
-	var rows:=VBoxContainer.new()
+	cargo_scroll.position=Vector2(24,50)
+	cargo_scroll.size=Vector2(776,428)
+	cargo_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	cargo_card.add_child(cargo_scroll)
+	# Duas colunas de material + quantidade: metade da rolagem de antes.
+	var rows:=GridContainer.new()
+	rows.columns=2
+	rows.add_theme_constant_override("h_separation",28)
+	rows.add_theme_constant_override("v_separation",6)
 	cargo_scroll.add_child(rows)
 	for resource in sim.players[0].resources:
 		var row:=HBoxContainer.new()
 		rows.add_child(row)
-		var title:=label(Catalog.PRODUCTS.get(resource,Catalog.MATERIALS.get(resource,{}).get("name",resource.capitalize())),Vector2.ZERO,15,INK,row)
-		title.custom_minimum_size.x=210
+		var title:=label(Catalog.PRODUCTS.get(resource,Catalog.MATERIALS.get(resource,{}).get("name",resource.capitalize())),Vector2.ZERO,14,INK,row)
+		title.custom_minimum_size.x=196
+		title.clip_text=true
 		var amount:=SpinBox.new()
 		amount.min_value=0
 		amount.max_value=1000
 		amount.step=5
-		amount.custom_minimum_size=Vector2(140,32)
+		amount.custom_minimum_size=Vector2(150,36)
 		row.add_child(amount)
 		amount.value_changed.connect(func(_v): update_manifest())
 		cargo_fields[resource]=amount
-	journey_status=label("",Vector2(44,726),15,MUTED,journey_panel)
-	var send:=button("Lançar expedição",send_expedition,journey_panel,Vector2(280,48))
-	send.position=Vector2(1080,802)
-	var initial:=button("Carga para primeira base",initial_manifest,journey_panel,Vector2(280,48))
-	initial.position=Vector2(44,802)
+	journey_status=label("",Vector2(72,734),14,MUTED,journey_panel)
+	var send:=button("Lançar expedição  →",send_expedition,journey_panel,Vector2(280,50))
+	send.position=Vector2(1088,794)
+	send.add_theme_font_size_override("font_size",15)
+	UI.paint(send,"primary")
+	var initial:=button("Carga para primeira base",initial_manifest,journey_panel,Vector2(280,50))
+	initial.position=Vector2(72,794)
 	journey_panel.hide()
 
 func open_journeys() -> void:
@@ -418,10 +419,11 @@ func open_journeys() -> void:
 		destination_choice.select(1 if sim.world_id!="orbit" else 2)
 	crew_checks.clear()
 	for row in journey_rows.get_children(): row.free()
-	label("Passageiros · reúna perto da base",Vector2.ZERO,17,INK,journey_rows)
+	label("PASSAGEIROS  ·  REÚNA PERTO DA BASE",Vector2.ZERO,12,GOLD,journey_rows).add_theme_font_override("font",UI.tracked("strong",2))
 	for e in sim.entities:
 		if e.owner!=0 or e.building or e.aboard>=0: continue
 		var check:=CheckButton.new()
+		check.focus_mode=Control.FOCUS_NONE
 		check.text=sim.units[e.kind].name+" #%d"%e.id
 		check.button_pressed=e.id in selected
 		check.toggled.connect(func(_value): update_manifest())
@@ -552,15 +554,21 @@ func refresh_ui() -> void:
 		var job: Dictionary=e.tasks[0]
 		progress.tooltip_text="%d%% · %ds restantes"%[progress.value,ceili(job.remaining)]
 		selection_label.text=task_name(job)+"\n%d%% · %ds · fila %d · Vida %d/%d"%[progress.value,ceili(job.remaining),e.tasks.size(),e.hp,e.max_hp]
+	# Atributos à vista na barra (antes só apareciam ao passar o mouse, e a armadura vinha em inglês).
+	stats_label.text=""
 	if not e.is_empty():
 		var d: Dictionary=sim.definition(e)
-		selection_panel.tooltip_text=name_for(e)+"\nVida: %d/%d\n"%[e.hp,e.max_hp]+("Ataque base: %.1f · intervalo %.1fs\nAlcance: %.0f · Armadura: %s\nDano efetivo varia conforme armadura, moral e melhorias."%[d.get("damage",0),d.get("cadence",1),d.get("range",0),d.get("armor","nenhuma")] if not e.building or d.has("damage") else "Pode ser reparado por trabalhadores. Resistência acompanha a era.")
-	progress.size=Vector2(250,8)
+		var armor: String=ARMOR_NAMES.get(d.get("armor",""),"nenhuma")
+		selection_panel.tooltip_text=name_for(e)+"\nVida: %d/%d\n"%[e.hp,e.max_hp]+("Ataque base: %.1f · intervalo %.1fs\nAlcance: %.0f · Armadura: %s\nDano efetivo varia conforme armadura, moral e melhorias."%[d.get("damage",0),d.get("cadence",1),d.get("range",0),armor] if not e.building or d.has("damage") else "Pode ser reparado por trabalhadores. Resistência acompanha a era.")
+		if selected.size()==1:
+			if d.get("damage",0)>0: stats_label.text="Ataque %d  ·  Alcance %d  ·  Armadura %s"%[roundi(d.damage),roundi(d.get("range",0)),armor]
+			elif d.has("armor"): stats_label.text="Armadura "+armor
+	progress.size=Vector2(minf(420,selection_panel.size.x-128),8)
 	if journey_panel!=null and journey_panel.visible: update_manifest()
 	if stock_panel!=null and stock_panel.visible:
 		for resource in stock_labels:
 			var known: bool=sim.knows(resource)
-			stock_labels[resource].text=(Catalog.PRODUCTS.get(resource,Catalog.MATERIALS.get(resource,{}).get("name",resource.capitalize())) if known else "? Material ainda não identificado")+" · "+str(int(sim.players[0].resources[resource]))+("" if known else " · pesquise na cidade")
+			stock_labels[resource].text=(Catalog.PRODUCTS.get(resource,Catalog.MATERIALS.get(resource,{}).get("name",resource.capitalize())) if known else "? Não identificado")+" · "+str(int(sim.players[0].resources[resource]))+("" if known else " · pesquise na cidade")
 
 func world_hit(point: Vector2) -> bool:
 	for surface in [draft_panel,stock_panel,journey_panel,goal_panel]:
@@ -592,24 +600,30 @@ func _unhandled_input(event: InputEvent) -> void:
 func build_goal() -> void:
 	goal_button=button("PRÓXIMO PASSO",open_goal,null,Vector2(560,32))
 	goal_button.add_theme_font_size_override("font_size",13)
-	goal_panel=panel(Rect2(0,0,1440,900),Color("101b17fa"))
-	goal_title=label("",Vector2(48,36),28,INK,goal_panel)
-	goal_detail=label("",Vector2(48,88),18,MUTED,goal_panel)
-	goal_detail.size=Vector2(1100,60)
-	goal_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	var close:=button("Voltar [Esc]",func(): goal_panel.hide(),goal_panel,Vector2(170,36))
-	close.position=Vector2(1200,28)
+	UI.paint(goal_button,"accent")
+	goal_panel=panel(Rect2(0,0,1440,900),UI.NIGHT)
+	UI.add_backdrop(goal_panel)
+	caption("PRÓXIMO PASSO",Vector2(74,30),goal_panel)
+	goal_title=label("",Vector2(72,52),34,INK,goal_panel)
+	goal_detail=wrapped(label("",Vector2(72,108),16,MUTED,goal_panel),Vector2(1090,48))
+	var close:=button("Voltar  [Esc]",func(): goal_panel.hide(),goal_panel,Vector2(176,40))
+	close.position=Vector2(1192,42)
+	UI.paint(close,"ghost")
+	var card:=panel(Rect2(72,176,1296,594),UI.GLASS,goal_panel)
 	var scroll:=ScrollContainer.new()
-	scroll.position=Vector2(48,166)
-	scroll.size=Vector2(1290,580)
-	goal_panel.add_child(scroll)
+	scroll.position=Vector2(28,22)
+	scroll.size=Vector2(1248,550)
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	card.add_child(scroll)
 	goal_rows=VBoxContainer.new()
-	goal_rows.add_theme_constant_override("separation",12)
+	goal_rows.add_theme_constant_override("separation",10)
 	scroll.add_child(goal_rows)
-	var go:=button("Ir ao próximo passo",follow_goal,goal_panel,Vector2(300,44))
-	go.position=Vector2(48,792)
-	var tree:=button("Ver eras e desbloqueios [T]",func(): goal_panel.hide(); open_atlas("eras"),goal_panel,Vector2(300,44))
-	tree.position=Vector2(368,792)
+	var go:=button("Ir ao próximo passo  →",follow_goal,goal_panel,Vector2(300,50))
+	go.position=Vector2(72,794)
+	go.add_theme_font_size_override("font_size",15)
+	UI.paint(go,"primary")
+	var tree:=button("Ver eras e desbloqueios  [T]",func(): goal_panel.hide(); open_atlas("eras"),goal_panel,Vector2(300,50))
+	tree.position=Vector2(384,794)
 	goal_panel.hide()
 
 func open_goal() -> void:
@@ -627,12 +641,12 @@ func refresh_goal() -> void:
 	goal_title.text=g.title
 	goal_detail.text=g.detail
 	for row in goal_rows.get_children(): row.free()
-	for item in checks: label(("✓  " if item[1] else "○  ")+item[0],Vector2.ZERO,18,Color("a9cc86") if item[1] else INK,goal_rows)
-	label("COMO FUNCIONA",Vector2.ZERO,16,Color("dcc48b"),goal_rows)
+	for item in checks: label(("✓  " if item[1] else "○  ")+item[0],Vector2.ZERO,17,UI.GREEN if item[1] else INK,goal_rows)
+	label("COMO FUNCIONA",Vector2.ZERO,12,GOLD,goal_rows).add_theme_font_override("font",UI.tracked("strong",2))
 	label("A era libera construções e pesquisas. Edifícios e trabalhadores mudam ao avançar; soldados são modernizados na construção que os produz.",Vector2.ZERO,16,MUTED,goal_rows)
 	label("Recursos básicos: clique direito para coletar. Minerais desconhecidos: pesquise a prospecção na cidade. Materiais fabricados: selecione a instalação e escolha Produzir materiais.",Vector2.ZERO,16,MUTED,goal_rows)
 	label("Bosque cultivado: 12 madeira / 15s. Fazenda: comida com trabalhador. Recicladora recupera metais e cristais; sintetizador futuro mantém a indústria com novas receitas.",Vector2.ZERO,16,MUTED,goal_rows)
-	label("INDÚSTRIA · insumos → produto · instalação",Vector2.ZERO,16,Color("dcc48b"),goal_rows)
+	label("INDÚSTRIA  ·  INSUMOS → PRODUTO  ·  INSTALAÇÃO",Vector2.ZERO,12,GOLD,goal_rows).add_theme_font_override("font",UI.tracked("strong",2))
 	for id in ["charcoal","bronze","cart","steel","parts","fuel","car","aluminium","silicon","chips","battery","computer","drone","propellant","earth_oxygen","satellite","internet","deep_mine","synthesis","synthesis_electronics","synthesis_rare","synthesis_industry"]:
 		var r: Dictionary=Catalog.RECIPES[id]
 		if r.era>sim.players[0].era: continue

@@ -35,6 +35,11 @@ var current_wall_plan: Dictionary = {}
 var shortcut_button: MenuButton
 var notification_text := ""
 var notification_until := 0
+var map_row: Array = []
+var atlas_tabs: Dictionary = {}
+var atlas_nav_card: Panel
+var atlas_body_card: Panel
+var atlas_scroll: ScrollContainer
 const HELP_TOPICS := [
 	["Começar e coletar", "Selecione uma pessoa e clique com o botão direito nas frutas, árvores ou pedras. Ela coleta e entrega na cidade.\n\nCom 45 de comida, selecione sua cabana e use Criar trabalhador.\n\nO botão Ociosos localiza pessoas sem tarefa. I seleciona a próxima; Shift + I seleciona todas."],
 	["Construir e fechar muros", "Selecione um trabalhador → Construir → escolha o edifício. A prévia verde indica um local válido.\n\nMuralha: arraste entre as extremidades. Confira o traçado e o custo total. Vermelho indica bloqueio ou falta de recursos.\n\nSolte para confirmar. Continue arrastando para prolongar: o trabalhador recebe uma fila. Esc ou botão direito sai. Deixe um espaço para o portão."],
@@ -124,7 +129,7 @@ func layout_hud() -> void:
 	if idle_button!=null: idle_button.position=Vector2(extent.x-464,9)
 	if shortcut_button!=null: shortcut_button.position=Vector2(extent.x-308,9)
 	if help_panel!=null: help_panel.position=Vector2(extent.x-480,64)
-	if atlas!=null: atlas.size=extent
+	if atlas!=null: center_surface(atlas,extent)
 
 func world_hit(point: Vector2) -> bool:
 	if not super.world_hit(point): return false
@@ -137,19 +142,21 @@ func toggle_fullscreen() -> void:
 	apply_preferences()
 
 func build_quick_help() -> void:
-	help_panel=panel(Rect2(956,120,464,410),Color("202d26"))
-	label("Guia da partida",Vector2(18,12),22,INK,help_panel)
-	var close:=button("×",func(): help_panel.hide(),help_panel,Vector2(36,30))
-	close.position=Vector2(412,10)
-	help_topic=option(Vector2(18,54),HELP_TOPICS.map(func(t): return t[0]),help_panel)
-	help_topic.size.x=428
-	help_text=label("",Vector2(18,104),16,INK,help_panel)
-	help_text.size=Vector2(426,270)
-	help_text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	help_panel=panel(Rect2(956,120,464,410),UI.GLASS_SOLID)
+	label("Guia da partida",Vector2(20,14),22,INK,help_panel)
+	var close:=button("",func(): help_panel.hide(),help_panel,Vector2(32,32))
+	close.position=Vector2(412,12)
+	close.icon=UI.icon("close")
+	close.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	close.tooltip_text="Fechar  [Esc]"
+	UI.paint(close,"icon")
+	help_topic=option(Vector2(20,56),HELP_TOPICS.map(func(t): return t[0]),help_panel)
+	help_topic.size.x=424
+	help_text=wrapped(label("",Vector2(20,110),14,INK,help_panel),Vector2(424,240))
 	help_topic.item_selected.connect(func(index): help_text.text=HELP_TOPICS[index][1])
 	help_text.text=HELP_TOPICS[0][1]
-	var more:=button("Manual completo e opções",func(): help_panel.hide(); open_atlas("help"),help_panel,Vector2(428,30))
-	more.position=Vector2(18,368)
+	var more:=button("Manual completo e opções",func(): help_panel.hide(); open_atlas("help"),help_panel,Vector2(424,34))
+	more.position=Vector2(20,362)
 	help_panel.hide()
 
 func toggle_help() -> void:
@@ -175,46 +182,53 @@ func select_idle(all_workers: bool=false) -> void:
 
 func build_menu() -> void:
 	super.build_menu()
-	for item in solo_panel.get_children():
-		if item is Label and item.position.y in [232.0,266.0]: item.hide()
-	difficulty_choice=option(Vector2(0,212),["IA tranquila","IA normal","IA desafiadora"],solo_panel)
+	solo_note_caption.hide()
+	solo_note.hide()
+	field("Dificuldade das IAs",Vector2(0,196),solo_panel)
+	difficulty_choice=option(Vector2(0,218),["IA tranquila","IA normal","IA desafiadora"],solo_panel)
+	difficulty_choice.size.x=290
 	difficulty_choice.select(1)
 	wonder_choice=CheckButton.new()
 	wonder_choice.text="Vitória por monumento"
-	wonder_choice.position=Vector2(284,213)
+	wonder_choice.position=Vector2(298,218)
+	wonder_choice.size=Vector2(290,42)
+	wonder_choice.focus_mode=Control.FOCUS_NONE
 	solo_panel.add_child(wonder_choice)
-	label("O monumento precisa resistir por 6 minutos.\nA conquista das cidades continua valendo.",Vector2(0,270),15,MUTED,solo_panel)
-	team_choice=option(Vector2(364,536),["Sem equipe · todos contra todos","Equipe 1","Equipe 2","Equipe 3"],menu)
-	var details:=button("Civilizações e bônus  →",func(): open_atlas("civilizations"),menu,Vector2(536,32))
-	details.position=Vector2(84,579)
-	label("Mapa",Vector2(84,740),13,MUTED,menu)
+	wrapped(label("O monumento precisa resistir por 6 minutos. A conquista das cidades continua valendo.",Vector2(0,272),13,MUTED,solo_panel),Vector2(588,40))
+	field("Equipe",Vector2(318,376),menu_left)
+	team_choice=option(Vector2(318,398),["Sem equipe · todos contra todos","Equipe 1","Equipe 2","Equipe 3"],menu_left)
+	var details:=button("Civilizações e bônus  →",func(): open_atlas("civilizations"),menu_left,Vector2(564,36))
+	details.position=Vector2(28,208)
+	UI.paint(details,"ghost")
+	caption("MAPA",Vector2(28,462),menu_left)
+	map_row.append(field("Semente",Vector2(28,490),menu_left))
 	seed_input=SpinBox.new()
 	seed_input.min_value=1
 	seed_input.max_value=999999999
 	seed_input.value=7319
-	seed_input.position=Vector2(84,766)
-	seed_input.size=Vector2(180,32)
-	menu.add_child(seed_input)
-	var random_map:=button("Sortear mapa",func(): seed_input.value=randi_range(1,999999999),menu,Vector2(160,32))
-	random_map.position=Vector2(282,766)
-	var guide_button:=button("Manual",func(): open_atlas("help"),menu,Vector2(164,32))
-	guide_button.position=Vector2(456,766)
-	map_choice=option(Vector2(672,766),["Costa clássica","Continente com lagos","Arquipélago","Continentes","Mundo · geografia simplificada"],menu)
+	seed_input.position=Vector2(28,512)
+	seed_input.size=Vector2(150,40)
+	menu_left.add_child(seed_input)
+	var random_map:=button("Sortear",func(): seed_input.value=randi_range(1,999999999),menu_left,Vector2(96,40))
+	random_map.position=Vector2(186,512)
+	map_row.append(field("Terreno",Vector2(292,490),menu_left))
+	map_choice=option(Vector2(292,512),["Costa clássica","Continente com lagos","Arquipélago","Continentes","Mundo · geografia simplificada"],menu_left)
 	map_choice.select(1)
-	map_choice.size.x=290
-	size_choice=option(Vector2(988,766),["Normal","Grande · 1,5×","Enorme · 2×"],menu)
-	size_choice.size.x=268
+	map_choice.size=Vector2(180,40)
+	map_row.append(field("Tamanho",Vector2(482,490),menu_left))
+	size_choice=option(Vector2(482,512),["Normal","Grande · 1,5×","Enorme · 2×"],menu_left)
+	size_choice.size=Vector2(110,40)
 	size_choice.select(1)
-	label("Terreno",Vector2(672,740),13,MUTED,menu)
-	label("Tamanho",Vector2(988,740),13,MUTED,menu)
+	map_row.append_array([seed_input,random_map,map_choice,size_choice])
 	map_choice.tooltip_text="Ilhas e continentes exigem navegação. A era final mínima será a Idade da Pedra, que libera transportes."
-	room_start.position.y=536
-	network_label.position.y=358
-	network_label.size.y=72
-	for control in friends_panel.get_children():
-		if control is Button and control.text=="Sair da sala": control.position.y=536
-	for control in menu.get_children():
-		if control is Label and control.text.begins_with("HORIZONTES 0.8"): control.position.y=876
+	# Atalhos discretos no canto: antes só havia Manual, e nenhuma forma de sair em tela cheia.
+	var corner:=1368.0
+	for entry in [["Sair",request_quit],["Opções",func(): open_atlas("options")],["Manual",func(): open_atlas("help")]]:
+		var shortcut:=button(entry[0],entry[1],menu,Vector2(112,38))
+		corner-=112
+		shortcut.position=Vector2(corner,62)
+		corner-=8
+		UI.paint(shortcut,"ghost")
 	for choice in [civ_choice,first_choice,last_choice]:
 		choice.clip_text=true
 		choice.item_selected.connect(func(_index): choice.tooltip_text=choice.get_item_text(choice.selected))
@@ -278,43 +292,61 @@ func name_for(e: Dictionary) -> String:
 	return super.name_for(e)
 
 func build_atlas() -> void:
-	atlas=panel(Rect2(0,0,1440,900),Color(0.04,0.065,0.05,1))
-	atlas_title=label("Evoluções",Vector2(42,30),32,INK,atlas)
+	atlas=panel(Rect2(0,0,1440,900),UI.NIGHT)
+	UI.add_backdrop(atlas,false)
+	atlas_title=label("Evoluções",Vector2(72,38),34,INK,atlas)
 	var close_button:=button("Voltar  [Esc]",close_atlas,atlas,Vector2(176,40))
-	close_button.position=Vector2(1220,28)
+	close_button.position=Vector2(1192,42)
+	UI.paint(close_button,"ghost")
 	var tabs: Array=[["Eras","eras"],["Civilizações","civilizations"],["Diplomacia","diplomacy"],["Como jogar","help"],["Opções","options"]]
+	inset(Rect2(72,100,764,48),atlas)
 	for i in range(tabs.size()):
 		var id: String=tabs[i][1]
-		var tab:=button(tabs[i][0],func(): open_atlas(id),atlas,Vector2(176,36))
-		tab.position=Vector2(42+i*188,86)
+		var tab:=button(tabs[i][0],func(): open_atlas(id),atlas,Vector2(148,40))
+		tab.position=Vector2(76+i*152,104)
+		atlas_tabs[id]=tab
+	# A lista lateral só existe em Eras e Civilizações; nas outras abas o texto usa a largura toda.
+	var frame:=Control.new()
+	frame.position=Vector2(72,168)
+	frame.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	atlas.add_child(frame)
+	atlas_nav_card=panel(Rect2(0,0,300,686),UI.GLASS,frame)
 	var navigation:=ScrollContainer.new()
-	navigation.position=Vector2(42,145)
-	navigation.size=Vector2(292,710)
+	navigation.position=Vector2(12,12)
+	navigation.size=Vector2(276,662)
 	navigation.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
-	atlas.add_child(navigation)
+	atlas_nav_card.add_child(navigation)
 	atlas_nav=VBoxContainer.new()
-	atlas_nav.add_theme_constant_override("separation",6)
+	atlas_nav.add_theme_constant_override("separation",4)
 	navigation.add_child(atlas_nav)
-	var scroll:=ScrollContainer.new()
-	scroll.position=Vector2(366,145)
-	scroll.size=Vector2(1030,710)
-	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
-	atlas.add_child(scroll)
+	atlas_body_card=panel(Rect2(320,0,976,686),UI.GLASS,frame)
+	atlas_scroll=ScrollContainer.new()
+	atlas_scroll.position=Vector2(28,22)
+	atlas_scroll.size=Vector2(936,642)
+	atlas_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	atlas_body_card.add_child(atlas_scroll)
 	atlas_body=VBoxContainer.new()
-	atlas_body.custom_minimum_size.x=1000
+	atlas_body.custom_minimum_size.x=900
 	atlas_body.add_theme_constant_override("separation",14)
-	scroll.add_child(atlas_body)
+	atlas_scroll.add_child(atlas_body)
 	atlas.hide()
 
 func prose(text: String,font_size: int=17,color: Color=INK,parent: Node=null) -> Label:
 	var item:=Label.new()
 	item.text=text
 	item.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	item.custom_minimum_size.x=990
+	item.custom_minimum_size.x=890
 	item.add_theme_font_size_override("font_size",font_size)
 	item.add_theme_color_override("font_color",color)
+	if font_size>=20: item.add_theme_font_override("font",UI.font("display"))
 	(parent if parent!=null else atlas_body).add_child(item)
 	return item
+
+## Destaca na lista lateral o item que está aberto.
+func mark_nav(active: int) -> void:
+	for index in range(atlas_nav.get_child_count()):
+		var item=atlas_nav.get_child(index)
+		if item is Button: UI.paint(item,"list_active" if index==active else "list")
 
 func open_atlas(section: String) -> void:
 	if atlas==null: return
@@ -331,16 +363,23 @@ func open_atlas(section: String) -> void:
 	for child in atlas_nav.get_children(): child.free()
 	for child in atlas_body.get_children(): child.free()
 	atlas_title.text={"eras":"Árvore de evolução","civilizations":"Escolha o jeito de desenvolver seu povo","diplomacy":"Diplomacia e tributos","help":"Manual do Horizontes","options":"Opções do jogo"}[section]
+	for id in atlas_tabs: UI.paint(atlas_tabs[id],"tab_active" if id==section else "tab")
+	var listed: bool=section in ["eras","civilizations"]
+	atlas_nav_card.visible=listed
+	atlas_body_card.position.x=320 if listed else 0
+	atlas_body_card.size.x=976 if listed else 1296
+	atlas_scroll.size.x=atlas_body_card.size.x-40
 	match section:
 		"eras":
 			for era in range(sim.eras.size()):
-				var b:=button("%02d  %s"%[era+1,sim.eras[era].name],func(): atlas_era=era; show_era(),atlas_nav,Vector2(270,42))
+				var b:=button("%02d  %s"%[era+1,sim.eras[era].name],func(): atlas_era=era; show_era(),atlas_nav,Vector2(264,40))
 				b.add_theme_font_size_override("font_size",13)
 				b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 			show_era()
 		"civilizations":
 			for id in sim.civilizations:
-				button(sim.civilizations[id].name,func(): show_civilization(id),atlas_nav,Vector2(270,40))
+				var b:=button(sim.civilizations[id].name,func(): show_civilization(id),atlas_nav,Vector2(264,40))
+				b.alignment=HORIZONTAL_ALIGNMENT_LEFT
 			show_civilization(selected_civilization())
 		"diplomacy": show_diplomacy()
 		"help": show_help()
@@ -364,12 +403,14 @@ func roster_card(kind: String,is_building: bool,subtitle: String="") -> void:
 	var description:=VBoxContainer.new()
 	row.add_child(description)
 	var title:=prose(d.name,19,INK,description)
-	title.custom_minimum_size.x=850
+	title.add_theme_font_override("font",UI.font("strong"))
+	title.custom_minimum_size.x=760
 	var detail:=prose(subtitle+"\n"+price_text(sim.cost(kind,0))+" · "+str(int(d.get("build_time",d.get("production_time",0))))+" s",14,MUTED,description)
-	detail.custom_minimum_size.x=850
+	detail.custom_minimum_size.x=760
 
 func show_era() -> void:
 	for child in atlas_body.get_children(): child.free()
+	mark_nav(atlas_era)
 	var epoch: Dictionary=sim.eras[atlas_era]
 	prose(epoch.name,30)
 	prose(epoch.theme,20,Color("bdc891"))
@@ -414,6 +455,7 @@ func technology_text(id: String) -> String:
 
 func show_civilization(id: String) -> void:
 	for child in atlas_body.get_children(): child.free()
+	mark_nav(sim.civilizations.keys().find(id))
 	var civ: Dictionary=sim.civilizations[id]
 	prose(civ.name,30)
 	prose(civ.get("description","Uma civilização com características próprias."),18)
@@ -426,6 +468,8 @@ func show_civilization(id: String) -> void:
 			for key in sim.traditions: choice.add_item(sim.traditions[key].name)
 			choice.select(sim.traditions.keys().find(custom_traits[index]))
 			choice.disabled=playing or network.active
+			choice.custom_minimum_size=Vector2(340,42)
+			choice.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
 			choice.item_selected.connect(func(value):
 				custom_traits[index]=sim.traditions.keys()[value]
 				custom_traits=sim.valid_traditions(custom_traits)
@@ -433,7 +477,9 @@ func show_civilization(id: String) -> void:
 			atlas_body.add_child(choice)
 		for tradition_id in custom_traits: prose(effect_text(sim.traditions[tradition_id].effects),17)
 	if not playing:
-		var choose:=button("Jogar com esta civilização",func(): civ_choice.select(sim.civilizations.keys().find(id)); close_atlas(),atlas_body,Vector2(340,44))
+		var choose:=button("Jogar com esta civilização",func(): civ_choice.select(sim.civilizations.keys().find(id)); close_atlas(),atlas_body,Vector2(340,46))
+		choose.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
+		UI.paint(choose,"primary")
 		choose.disabled=network.active
 
 func show_diplomacy() -> void:
@@ -801,20 +847,26 @@ func show_options() -> void:
 		slider.step=.05
 		slider.value=preferences[setting[0]]
 		slider.custom_minimum_size=Vector2(500,30)
+		slider.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
 		slider.value_changed.connect(func(value): preferences[setting[0]]=value; apply_preferences())
 		atlas_body.add_child(slider)
 	for setting in [["shadows","Sombras · desligue para melhorar o desempenho"],["fullscreen","Tela cheia"],["hints","Mostrar dicas de início de partida"]]:
 		var toggle:=CheckButton.new()
 		toggle.text=setting[1]
+		toggle.custom_minimum_size=Vector2(500,36)
+		toggle.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
+		toggle.focus_mode=Control.FOCUS_NONE
 		toggle.button_pressed=preferences[setting[0]]
 		toggle.toggled.connect(func(value): preferences[setting[0]]=value; apply_preferences())
 		atlas_body.add_child(toggle)
 	prose("Seus ajustes são salvos neste computador.",15,MUTED)
 	prose("Partida individual",24)
 	var save:=button("Salvar partida  [F5]",func(): sim.save_match(); prose(sim.message,16),atlas_body,Vector2(340,42))
+	save.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
 	save.disabled=not playing or network.active or local_finished()
 	var load_button:=button("Carregar última partida  [F9]",func():
 		if sim.load_match():
 			close_atlas()
 			enter_world(),atlas_body,Vector2(340,42))
+	load_button.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
 	load_button.disabled=network.active or not FileAccess.file_exists("user://partida.hzn")

@@ -1,3 +1,9 @@
 .godot/
-tools/
 captures/
+# Cópia dos scripts de antes do novo visual; o histórico do git já guarda isso.
+backup-antes-menu/
+# Página de terceiros salva para consulta; não é nossa para publicar.
+tools/rts-assets-page.html
+# Site de download: dependências e saída da Vercel.
+node_modules/
+.vercel/

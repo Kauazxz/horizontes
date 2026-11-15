@@ -1,6 +1,8 @@
 extends Node2D
 var game
 var font := ThemeDB.fallback_font
+## Etiqueta que acompanha o mouse: mesmo vidro escuro dos outros painéis.
+var hint_box := preload("res://scripts/ui_style.gd").flat(Color(0.04, 0.07, 0.08, 0.94), Color(1, 1, 1, 0.14), 8)
 
 func text_line(text: String, pos: Vector2, color: Color = Color("eee7d1"), size: int = 14) -> void:
 	draw_string(font, pos + Vector2(1, 1), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color("151e18"))
@@ -26,8 +28,7 @@ func _draw() -> void:
 	var sim = game.sim
 	var rect: Rect2 = game.MINI
 	var map_size := Vector2(sim.rules.world.width, sim.rules.world.height)
-	draw_rect(rect.grow(2), Color("7b8065"))
-	draw_rect(rect, Color("141e18"))
+	draw_rect(rect, Color("0a1316"))
 	if game.view.minimap_texture!=null: draw_texture_rect(game.view.minimap_texture,rect,false)
 	for d in sim.deposits:
 		if not sim.fog_enabled or sim.seen[0].has(Vector2i(d.pos / 64.0)):
@@ -41,7 +42,8 @@ func _draw() -> void:
 	for p in [game.MAP.position,Vector2(game.MAP.end.x,game.MAP.position.y),game.MAP.end,Vector2(game.MAP.position.x,game.MAP.end.y),game.MAP.position]:
 		var world: Vector2 = game.view.screen_to_world(p)
 		corners.append((rect.position + world / map_size * rect.size).clamp(rect.position, rect.end))
-	draw_polyline(corners, Color("e2dab2"), 1.0, true)
+	draw_polyline(corners, Color("f6cf88"), 1.0, true)
+	draw_rect(rect.grow(1), Color(1, 1, 1, 0.16), false, 1)
 	if not game.playing:
 		return
 	unknown_badges(sim, map_size)
@@ -90,5 +92,5 @@ func _draw() -> void:
 		if text != "":
 			var p: Vector2 = game.mouse + Vector2(18, 24)
 			p.x = minf(p.x, game.MAP.end.x - font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x - 24)
-			draw_rect(Rect2(p - Vector2(8, 19), font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14) + Vector2(16, 10)), Color("29372b"))
+			draw_style_box(hint_box, Rect2(p - Vector2(10, 20), font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14) + Vector2(20, 12)))
 			text_line(text, p)

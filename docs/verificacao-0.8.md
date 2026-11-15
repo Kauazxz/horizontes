@@ -39,6 +39,21 @@ A campanha econômica começou com uma cabana, um trabalhador e nenhum recurso. 
 - Receitas de mesma prioridade mantêm uma ordem estável: obtenção de água a partir de gelo antecede sua reciclagem a partir de oxigênio.
 - Rotas são reaproveitadas em um cache limitado, com invalidação quando a navegação muda. Trabalhadores compartilham materiais gráficos. Não foi medida uma taxa de quadros em partida longa.
 
+## Atualização de 15 de novembro de 2026: visual dos menus e barra de comandos
+
+Regras, rede, salvamentos e o mundo 3D não mudaram. Mudou a apresentação: novo menu principal, mesmo estilo em todas as telas e botões (`scripts/ui_style.gd`) e uma barra de comandos única no rodapé, com minimapa, seleção e comandos. A seleção mostra vida, ataque, alcance e armadura sem precisar passar o mouse.
+
+| Verificação | Resultado |
+|---|---|
+| Os 11 testes de tools/test_release.ps1, com o código novo | Nenhuma falha |
+| test_compact_ui e test_network_ui | Nenhuma falha |
+| Pacote regerado: menu, dados, áudio, início da partida e guia | Nenhuma falha; encerramento normal |
+| Capturas das telas (captures/interface-*.png) | Concluídas sem erro registrado |
+
+O test_compact_ui.gd foi ajustado: ele exigia um vão clicável entre os painéis do rodapé, que deixou de existir com a barra única. Agora verifica que a barra bloqueia o clique e que o mapa segue clicável logo acima dela. Os testes legados test_lobby.gd e test_frontier.gd já falhavam antes desta mudança e continuam com as mesmas falhas; não fazem parte da suíte.
+
+Não foi testada uma partida em rede entre este pacote e o pacote de 3 de outubro. Todos devem usar o mesmo pacote. Os scripts anteriores estão em backup-antes-menu/scripts/.
+
 ## Limites da entrega
 
 A rede foi exercitada entre seis conexões na mesma máquina. Isso não substitui uma partida entre computadores por LAN, Radmin ou internet. Equilíbrio competitivo, desempenho em diferentes PCs e clareza para pessoas novas precisam de partidas reais. Não há servidor público, reconexão ou convite por código.

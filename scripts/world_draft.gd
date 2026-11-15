@@ -38,4 +38,4 @@ func _draw() -> void:
 		var text: String=names[i]
 		var width:=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,11).x
 		draw_string(font,centers[i]*size-Vector2(width/2,0),text,HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("f2e4bd"))
-	draw_rect(Rect2(Vector2.ZERO,size).grow(-1),Color("a18b5a"),false,2)
+	draw_rect(Rect2(Vector2.ZERO,size),Color(1,1,1,.16),false,1)

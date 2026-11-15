@@ -4,14 +4,31 @@ const Simulation = preload("res://scripts/expansion_simulation.gd")
 const WorldView = preload("res://scripts/expansion_view.gd")
 const Overlay = preload("res://scripts/game_overlay.gd")
 const Network = preload("res://scripts/match_network.gd")
+const UI = preload("res://scripts/ui_style.gd")
 var MAP := Rect2(0, 52, 1440, 848)
 var MINI := Rect2(16, 804, 150, 80)
-const INK := Color("eee5cc")
-const MUTED := Color("b3b5a0")
+const INK := Color("f3eddc")
+const MUTED := Color("a7afa3")
+const GOLD := Color("e8b964")
+var menu_left: Panel
+var menu_right: Panel
+var solo_tab: Button
+var friend_tab: Button
+var start_button: Button
+var leave_button: Button
+var solo_note_caption: Label
+var solo_note: Label
+var menu_tip: Label
+var version_label: Label
+var stat_tiles: Array = []
+var resource_captions: Array = []
+var command_bar: Panel
+var stats_label: Label
+var health_bar: ProgressBar
 var sim = Simulation.new()
 var view
 var overlay
-var hud: CanvasLayer
+var hud: Control
 var selected: Array = []
 var playing := false
 var paused := false
@@ -130,24 +147,23 @@ func _ready() -> void:
 		selected = [sim.entities[0].id]
 		refresh_ui()
 
-func box(color: Color, border: Color = Color("655f47")) -> StyleBoxFlat:
-	var result := StyleBoxFlat.new()
-	result.bg_color = color
-	result.border_color = border
-	result.set_border_width_all(1)
-	result.set_corner_radius_all(7)
-	result.content_margin_left = 12
-	result.content_margin_right = 12
-	result.content_margin_top = 8
-	result.content_margin_bottom = 8
-	return result
+func box(color: Color, border: Color = UI.LINE) -> StyleBoxFlat:
+	return UI.flat(color, border, 10, Vector2(12, 8))
 
 func panel(rect: Rect2, color: Color, parent: Node = null) -> Panel:
 	var item := Panel.new()
 	item.position = rect.position
 	item.size = rect.size
-	item.add_theme_stylebox_override("panel", box(color))
+	# Telas inteiras recebem fundo liso; o restante vira cartão com borda e sombra.
+	item.add_theme_stylebox_override("panel", UI.flat(color, UI.CLEAR, 0) if rect.size == UI.DESIGN else UI.card(color))
 	(parent if parent != null else hud).add_child(item)
+	return item
+
+## Fundo discreto dentro de um cartão: fichas de recurso, quadros de texto e trilhos de abas.
+func inset(rect: Rect2, parent: Node, radius: int = 12, color: Color = UI.WELL) -> Panel:
+	var item := panel(rect, color, parent)
+	item.add_theme_stylebox_override("panel", UI.flat(color, UI.LINE, radius))
+	item.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return item
 
 func label(text: String, pos: Vector2, size: int = 16, color: Color = INK, parent: Node = null) -> Label:
@@ -157,7 +173,28 @@ func label(text: String, pos: Vector2, size: int = 16, color: Color = INK, paren
 	item.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	item.add_theme_color_override("font_color", color)
 	item.add_theme_font_size_override("font_size", size)
+	if size >= 20: item.add_theme_font_override("font", UI.font("display"))
 	(parent if parent != null else hud).add_child(item)
+	return item
+
+## Título de seção em maiúsculas espaçadas.
+func caption(text: String, pos: Vector2, parent: Node = null) -> Label:
+	var item := label(text, pos, 12, GOLD, parent)
+	item.add_theme_font_override("font", UI.tracked("strong", 2))
+	return item
+
+## Rótulo pequeno acima de um campo.
+func field(text: String, pos: Vector2, parent: Node = null) -> Label:
+	return label(text, pos, 12, MUTED, parent)
+
+func wrapped(item: Label, extent: Vector2) -> Label:
+	# Um rótulo já preenchido impõe a largura do texto inteiro como tamanho mínimo.
+	# Por isso o texto sai, a caixa é definida com quebra de linha, e só então ele volta.
+	var text := item.text
+	item.text = ""
+	item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	item.size = extent
+	item.text = text
 	return item
 
 func button(text: String, callback: Callable, parent: Node = null, dimensions: Vector2 = Vector2(194, 54)) -> Button:
@@ -165,78 +202,108 @@ func button(text: String, callback: Callable, parent: Node = null, dimensions: V
 	item.text = text
 	item.custom_minimum_size = dimensions
 	item.clip_text = true
-	item.tooltip_text = text
-	item.add_theme_font_size_override("font_size", 14)
-	item.add_theme_color_override("font_color", INK)
-	item.add_theme_color_override("font_disabled_color", Color("898979"))
-	item.add_theme_stylebox_override("normal", box(Color("3d493d"), Color("7e8062")))
-	item.add_theme_stylebox_override("hover", box(Color("56634c"), Color("c4c298")))
-	item.add_theme_stylebox_override("pressed", box(Color("293c30")))
-	item.add_theme_stylebox_override("disabled", box(Color("2d352d"), Color("4a5143")))
+	# Só os comandos da partida repetem o texto na dica (eles somam custo e detalhes a ela).
+	# Nos menus o rótulo já aparece inteiro, e a dica só repetia o que estava escrito.
+	if parent != null and parent == actions: item.tooltip_text = text
 	item.focus_mode = Control.FOCUS_NONE
+	item.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	item.pressed.connect(callback)
 	(parent if parent != null else hud).add_child(item)
 	return item
 
 func build_ui() -> void:
-	hud = CanvasLayer.new()
-	add_child(hud)
-	header_panel = panel(Rect2(0, 0, 1440, 52), Color("17221df2"))
-	label("H O R I Z O N T E S", Vector2(16, 5), 16, INK, header_panel)
-	clock_label = label("", Vector2(16, 29), 11, MUTED, header_panel)
+	# O tema não atravessa um CanvasLayer, então a interface ganha uma raiz própria que o carrega.
+	# A janela também recebe o tema por causa das dicas de mouse, que nascem fora dessa raiz.
+	get_window().theme = UI.theme()
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	hud = Control.new()
+	hud.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.theme = UI.theme()
+	layer.add_child(hud)
+	header_panel = panel(Rect2(0, 0, 1440, 52), UI.GLASS_HUD)
+	header_panel.add_theme_stylebox_override("panel", UI.bar())
+	var brand := label("HORIZONTES", Vector2(18, 8), 15, INK, header_panel)
+	brand.add_theme_font_override("font", UI.tracked("display", 4))
+	clock_label = label("", Vector2(18, 30), 11, MUTED, header_panel)
 	var i := 0
 	for resource in sim.rules.resources:
-		label(resource.capitalize(), Vector2(255 + i * 124, 6), 11, MUTED, header_panel)
-		resource_labels[resource] = label("0", Vector2(255 + i * 124, 22), 21, INK, header_panel)
+		inset(Rect2(214 + i * 124, 8, 116, 36), header_panel, 9, UI.FIELD)
+		resource_captions.append(label(resource.capitalize(), Vector2(255 + i * 124, 7), 10, MUTED, header_panel))
+		resource_labels[resource] = label("0", Vector2(255 + i * 124, 20), 18, INK, header_panel)
+		resource_labels[resource].add_theme_font_override("font", UI.font("display"))
 		i += 1
-	population_label = label("", Vector2(850, 16), 15, INK, header_panel)
+	inset(Rect2(838, 8, 126, 36), header_panel, 9, UI.FIELD)
+	population_label = label("", Vector2(851, 16), 14, INK, header_panel)
+	population_label.add_theme_font_override("font", UI.font("strong"))
 	menu_button = button("Menu  [Esc]", open_pause_menu, header_panel, Vector2(128, 34))
-	minimap_panel = panel(Rect2(8, 796, 166, 96), Color("17221df2"))
-	selection_panel = panel(Rect2(184, 812, 330, 80), Color("17221df2"))
+	# Barra de comandos única no rodapé: minimapa à esquerda, seleção no meio, comandos à direita.
+	command_bar = panel(Rect2(0, 764, 1440, 136), UI.GLASS_HUD)
+	command_bar.add_theme_stylebox_override("panel", UI.bar(true))
+	minimap_panel = panel(Rect2(8, 770, 162, 124), UI.GLASS_HUD)
+	selection_panel = panel(Rect2(182, 776, 548, 112), UI.GLASS_HUD)
+	for section in [minimap_panel, selection_panel]: section.add_theme_stylebox_override("panel", UI.section())
+	inset(Rect2(10, 10, 92, 88), selection_panel, 10, UI.FIELD)
 	selection_portrait = TextureRect.new()
-	selection_portrait.position = Vector2(8, 12)
-	selection_portrait.size = Vector2(48, 48)
+	selection_portrait.position = Vector2(12, 12)
+	selection_portrait.size = Vector2(88, 84)
 	selection_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	selection_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	selection_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	selection_panel.add_child(selection_portrait)
-	title_label = label("", Vector2(66, 7), 17, INK, selection_panel)
-	title_label.size.x = 250
+	# Vida da seleção logo abaixo do retrato, para ler de relance.
+	health_bar = ProgressBar.new()
+	health_bar.position = Vector2(10, 102)
+	health_bar.custom_minimum_size = Vector2(92, 4)
+	health_bar.size = Vector2(92, 4)
+	health_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	health_bar.show_percentage = false
+	health_bar.add_theme_font_size_override("font_size", 1)
+	health_bar.add_theme_stylebox_override("background", UI.flat(Color(1, 1, 1, 0.1), UI.CLEAR, 2, Vector2.ZERO))
+	health_bar.hide()
+	selection_panel.add_child(health_bar)
+	title_label = label("", Vector2(116, 8), 18, INK, selection_panel)
+	title_label.add_theme_font_override("font", UI.font("display"))
+	title_label.size.x = 420
 	title_label.clip_text = true
-	selection_label = label("", Vector2(66, 32), 12, MUTED, selection_panel)
-	selection_label.size = Vector2(250, 34)
+	selection_label = label("", Vector2(116, 34), 12, MUTED, selection_panel)
+	selection_label.size = Vector2(420, 34)
 	selection_label.clip_text = true
+	stats_label = label("", Vector2(116, 72), 12, INK, selection_panel)
+	stats_label.size = Vector2(420, 18)
+	stats_label.clip_text = true
 	progress = ProgressBar.new()
-	progress.position = Vector2(66, 70)
-	progress.custom_minimum_size = Vector2(250, 5)
-	progress.size = Vector2(250, 5)
+	progress.position = Vector2(116, 96)
+	progress.custom_minimum_size = Vector2(246, 5)
+	progress.size = Vector2(246, 5)
 	progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	progress.show_percentage = false
 	progress.add_theme_font_size_override("font_size",1)
-	for style_name in ["background", "fill"]:
-		var style := StyleBoxFlat.new()
-		style.bg_color = Color("a2b77b") if style_name == "fill" else Color("141d17")
-		progress.add_theme_stylebox_override(style_name, style)
 	selection_panel.add_child(progress)
 	selection_panel.clip_contents = true
-	action_panel = panel(Rect2(742, 812, 690, 80), Color("17221df2"))
+	action_panel = panel(Rect2(742, 808, 690, 80), UI.GLASS_HUD)
+	action_panel.add_theme_stylebox_override("panel", UI.section())
 	action_scroll = ScrollContainer.new()
 	action_scroll.position = Vector2(8, 25)
 	action_scroll.size = Vector2(674, 48)
 	action_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	action_panel.add_child(action_scroll)
-	action_caption = label("AÇÕES · passe o mouse para ver detalhes", Vector2(10, 5), 11, MUTED, action_panel)
+	action_caption = label("AÇÕES · passe o mouse para ver detalhes", Vector2(12, 6), 10, MUTED, action_panel)
+	action_caption.add_theme_font_override("font", UI.tracked("strong", 1))
 	actions = GridContainer.new()
 	actions.columns = 3
 	actions.add_theme_constant_override("h_separation", 6)
 	actions.add_theme_constant_override("v_separation", 8)
 	action_scroll.add_child(actions)
-	var guide := panel(Rect2(22, 86, 342, 116), Color(0.12, 0.17, 0.13, 0.94))
+	var guide := panel(Rect2(22, 86, 342, 116), UI.GLASS_HUD)
 	guide_panel = guide
 	guide.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	guide_title = label("", Vector2(18, 14), 19, INK, guide)
-	guide_label = label("", Vector2(18, 44), 14, Color("c7cfb6"), guide)
+	guide_title.add_theme_font_override("font", UI.font("display"))
+	guide_label = label("", Vector2(18, 44), 14, MUTED, guide)
 	status_label = label("", Vector2(25, 743), 14)
+	status_label.add_theme_font_override("font", UI.font("strong"))
 	status_label.add_theme_color_override("font_shadow_color", Color.BLACK)
 	status_label.add_theme_constant_override("shadow_outline_size", 4)
 	overlay = Overlay.new()
@@ -259,25 +326,43 @@ func layout_hud() -> void:
 	var mini_size := Vector2(150, 112)
 	if world_size.x / world_size.y > mini_size.x / mini_size.y: mini_size.y = roundf(mini_size.x * world_size.y / world_size.x)
 	else: mini_size.x = roundf(mini_size.y * world_size.x / world_size.y)
-	minimap_panel.size = mini_size + Vector2(16, 16)
-	minimap_panel.position = Vector2(8, extent.y - minimap_panel.size.y - 8)
-	MINI = Rect2(minimap_panel.position + Vector2(8, 8), mini_size)
-	selection_panel.position = Vector2(184, extent.y - 88)
+	# A barra ocupa a largura toda. As três seções ficam alinhadas por baixo, a 12 px da borda.
+	command_bar.position = Vector2(0, extent.y - 136)
+	command_bar.size = Vector2(extent.x, 136)
+	minimap_panel.size = mini_size + Vector2(12, 12)
+	minimap_panel.position = Vector2(8, extent.y - 130 + roundf((112 - mini_size.y) / 2))
+	MINI = Rect2(minimap_panel.position + Vector2(6, 6), mini_size)
+	selection_panel.position = Vector2(182, extent.y - 124)
+	selection_panel.size = Vector2(maxf(360, extent.x - 698 - 12 - 182), 112)
+	for item in [title_label, selection_label, stats_label]: item.size.x = selection_panel.size.x - 128
+	# Reafirmado aqui porque, antes de entrar na cena, a barra herda a altura mínima do tema padrão.
+	health_bar.size = Vector2(92, 4)
 	var expanded := page != "main" and build_kind == ""
 	var panel_height := 232.0 if expanded else 80.0
 	action_panel.size = Vector2(690, panel_height)
-	action_panel.position = Vector2(extent.x - 698, extent.y - panel_height - 8)
+	action_panel.position = Vector2(extent.x - 698, extent.y - panel_height - 12)
 	action_scroll.size = Vector2(674, panel_height - 32)
 	action_caption.text = {"build":"CONSTRUIR", "research":"PESQUISAS E EVOLUÇÃO", "more":"MAIS AÇÕES", "queue":"FILA DE PRODUÇÃO", "attributes":"MELHORIAS", "recruit":"CRIAR UNIDADES"}.get(page, "AÇÕES") + " · passe o mouse para ver detalhes"
-	status_label.position = Vector2(184, extent.y - 116)
-	status_label.size.x = extent.x - 200
+	# Avisos aparecem dentro da barra, logo acima dos comandos; com a lista aberta, sobem junto com ela.
+	status_label.position = Vector2(extent.x - 688, action_panel.position.y - 27)
+	status_label.size.x = 672
 	status_label.clip_text = true
 	for surface in [menu, result_panel, pause_panel]:
-		if surface != null: surface.size = extent
+		if surface != null: center_surface(surface, extent)
+
+## As telas inteiras são desenhadas em 1440 × 900. Em janelas maiores o fundo ocupa tudo
+## e o conteúdo fica centralizado, em vez de encostar no canto esquerdo.
+func center_surface(surface: Control, extent: Vector2) -> void:
+	surface.size = extent
+	var shift := ((extent - UI.DESIGN) / 2).floor().max(Vector2.ZERO)
+	for child in surface.get_children():
+		if child is Control and not child.has_meta("bleed"):
+			if not child.has_meta("base"): child.set_meta("base", child.position)
+			child.position = child.get_meta("base") + shift
 
 func world_hit(point: Vector2) -> bool:
 	if not MAP.has_point(point): return false
-	for surface in [minimap_panel, selection_panel, action_panel, guide_panel]:
+	for surface in [command_bar, minimap_panel, selection_panel, action_panel, guide_panel]:
 		if surface != null and surface.visible and surface.get_global_rect().has_point(point): return false
 	return true
 
@@ -293,95 +378,130 @@ func open_pause_menu() -> void:
 func option(pos: Vector2, choices: Array, parent: Node) -> OptionButton:
 	var item := OptionButton.new()
 	item.position = pos
-	item.size = Vector2(256, 38)
-	item.add_theme_font_size_override("font_size", 14)
+	item.fit_to_longest_item = false
+	item.clip_text = true
+	item.size = Vector2(274, 42)
+	item.focus_mode = Control.FOCUS_NONE
+	item.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for choice in choices:
 		item.add_item(str(choice))
 	parent.add_child(item)
 	return item
 
 func build_menu() -> void:
-	menu = panel(Rect2(0, 0, 1440, 900), Color(0.065, 0.095, 0.08, 1))
-	label("H O R I Z O N T E S", Vector2(80, 70), 46, INK, menu)
-	label("Uma cabana. Uma pessoa. Um mundo para conquistar.", Vector2(84, 138), 20, MUTED, menu)
-	label("SUA CIVILIZAÇÃO", Vector2(84, 226), 14, Color("b6a579"), menu)
-	label("Nome do jogador", Vector2(84, 265), 14, MUTED, menu)
+	menu = panel(Rect2(0, 0, 1440, 900), UI.NIGHT)
+	UI.add_backdrop(menu)
+	var brand := label("HORIZONTES", Vector2(72, 46), 58, INK, menu)
+	brand.add_theme_font_override("font", UI.tracked("light", 14))
+	label("Uma cabana. Uma pessoa. Um mundo para conquistar.", Vector2(76, 126), 18, MUTED, menu)
+	# Cartão da esquerda: quem você é e as regras da partida.
+	menu_left = panel(Rect2(72, 180, 620, 626), UI.GLASS, menu)
+	caption("SUA CIVILIZAÇÃO", Vector2(28, 24), menu_left)
+	field("Nome do jogador", Vector2(28, 54), menu_left)
 	name_input = LineEdit.new()
 	name_input.text = "Jogador"
 	name_input.max_length = 22
-	name_input.position = Vector2(84, 293)
-	name_input.size = Vector2(536, 42)
-	menu.add_child(name_input)
-	civ_choice = option(Vector2(84, 362), sim.civilizations.values().map(func(c): return c.name), menu)
-	population_choice = option(Vector2(364, 362), ["População: 100 pontos", "População: 150 pontos", "População: 200 pontos"], menu)
+	name_input.position = Vector2(28, 76)
+	name_input.size = Vector2(564, 42)
+	menu_left.add_child(name_input)
+	field("Civilização", Vector2(28, 132), menu_left)
+	civ_choice = option(Vector2(28, 154), sim.civilizations.values().map(func(c): return c.name), menu_left)
+	field("População", Vector2(318, 132), menu_left)
+	population_choice = option(Vector2(318, 154), ["100 pontos", "150 pontos", "200 pontos"], menu_left)
 	population_choice.select(2)
-	label("ERAS E REGRAS", Vector2(84, 441), 14, Color("b6a579"), menu)
-	first_choice = option(Vector2(84, 478), sim.eras.map(func(e): return "Início: "+e.name), menu)
-	last_choice = option(Vector2(364, 478), sim.eras.map(func(e): return "Fim: "+e.name), menu)
+	caption("ERAS E REGRAS", Vector2(28, 268), menu_left)
+	field("Era inicial", Vector2(28, 298), menu_left)
+	first_choice = option(Vector2(28, 320), sim.eras.map(func(e): return e.name), menu_left)
+	field("Era final", Vector2(318, 298), menu_left)
+	last_choice = option(Vector2(318, 320), sim.eras.map(func(e): return e.name), menu_left)
 	last_choice.select(13)
-	mode_choice = option(Vector2(84, 536), ["Padrão", "Torneio", "Épico"], menu)
-	label("Cada povo começa com 1 cabana e 1 trabalhador.\nColete recursos, crie pessoas e prepare suas defesas.\nCasas melhoram a moral do território.", Vector2(84, 625), 16, MUTED, menu)
-	var solo_tab := button("Contra IAs", show_solo, menu, Vector2(278, 44))
-	solo_tab.position = Vector2(720, 222)
-	var friend_tab := button("Com amigos", show_friends, menu, Vector2(278, 44))
-	friend_tab.position = Vector2(1010, 222)
+	field("Modo de jogo", Vector2(28, 376), menu_left)
+	mode_choice = option(Vector2(28, 398), ["Padrão", "Torneio", "Épico"], menu_left)
+	menu_tip = wrapped(label("Cada povo começa com 1 cabana e 1 trabalhador. Colete recursos, crie pessoas e prepare suas defesas. Casas melhoram a moral do território.", Vector2(28, 566), 13, MUTED, menu_left), Vector2(564, 40))
+	# Cartão da direita: contra quem você joga. As abas mostram qual modo está aberto.
+	menu_right = panel(Rect2(724, 180, 644, 626), UI.GLASS, menu)
+	inset(Rect2(28, 24, 588, 48), menu_right)
+	solo_tab = button("Contra IAs", show_solo, menu_right, Vector2(288, 40))
+	solo_tab.position = Vector2(32, 28)
+	friend_tab = button("Com amigos", show_friends, menu_right, Vector2(288, 40))
+	friend_tab.position = Vector2(324, 28)
 	solo_panel = Control.new()
-	solo_panel.position = Vector2(720, 288)
-	menu.add_child(solo_panel)
-	label("Construa seu império", Vector2(0, 22), 30, INK, solo_panel)
-	label("Escolha quantos adversários vão disputar o mapa.\nCada IA constrói sua aldeia e administra seus recursos.", Vector2(0, 76), 16, MUTED, solo_panel)
-	ai_choice = option(Vector2(0, 150), ["Você + 1 IA  ·  2 jogadores", "Você + 2 IAs  ·  3 jogadores", "Você + 3 IAs  ·  4 jogadores", "Você + 4 IAs  ·  5 jogadores", "Você + 5 IAs  ·  6 jogadores"], solo_panel)
-	ai_choice.size.x = 566
-	label("ATÉ 6 JOGADORES", Vector2(0, 232), 13, Color("b6a579"), solo_panel)
-	label("Bases separadas e território desconhecido.\nA partida termina quando resta uma civilização\ncom uma cidade de pé.", Vector2(0, 266), 18, MUTED, solo_panel)
-	var start_button := button("Começar partida  →", begin_game, solo_panel, Vector2(566, 58))
-	start_button.position = Vector2(0, 380)
+	solo_panel.position = Vector2(28, 100)
+	menu_right.add_child(solo_panel)
+	label("Construa seu império", Vector2(0, 0), 30, INK, solo_panel)
+	label("Escolha quantos adversários vão disputar o mapa.\nCada IA constrói sua aldeia e administra seus recursos.", Vector2(0, 46), 15, MUTED, solo_panel)
+	field("Adversários", Vector2(0, 112), solo_panel)
+	ai_choice = option(Vector2(0, 134), ["Você + 1 IA  ·  2 jogadores", "Você + 2 IAs  ·  3 jogadores", "Você + 3 IAs  ·  4 jogadores", "Você + 4 IAs  ·  5 jogadores", "Você + 5 IAs  ·  6 jogadores"], solo_panel)
+	ai_choice.size.x = 588
+	solo_note_caption = caption("ATÉ 6 JOGADORES", Vector2(0, 198), solo_panel)
+	solo_note = wrapped(label("Bases separadas e território desconhecido. A partida termina quando resta uma civilização com uma cidade de pé.", Vector2(0, 224), 14, MUTED, solo_panel), Vector2(588, 44))
+	var facts: Array = [[str(sim.eras.size()), "eras de evolução"], ["6", "jogadores por partida"], [str(sim.rules.resources.size()), "recursos básicos"]]
+	for index in range(facts.size()):
+		var tile := inset(Rect2(index * 200, 326, 188, 76), solo_panel, 12, UI.FIELD)
+		stat_tiles.append([label(facts[index][0], Vector2(16, 8), 28, GOLD, tile), label(facts[index][1], Vector2(16, 46), 12, MUTED, tile)])
+	start_button = button("Começar partida  →", begin_game, solo_panel, Vector2(588, 60))
+	start_button.position = Vector2(0, 438)
+	start_button.add_theme_font_size_override("font_size", 17)
+	UI.paint(start_button, "primary")
 	friends_panel = Control.new()
-	friends_panel.position = Vector2(720, 288)
-	menu.add_child(friends_panel)
-	connection_choice = option(Vector2(0, 0), ["Mesma rede / Wi-Fi", "Internet · conexão por endereço"], friends_panel)
-	connection_choice.size.x = 566
+	friends_panel.position = Vector2(28, 100)
+	menu_right.add_child(friends_panel)
+	field("Conexão", Vector2(0, 0), friends_panel)
+	connection_choice = option(Vector2(0, 22), ["Mesma rede / Wi-Fi", "Internet · conexão por endereço"], friends_panel)
+	connection_choice.size.x = 588
 	connection_choice.item_selected.connect(func(_index): refresh_network_help())
 	address_input = LineEdit.new()
-	address_input.position = Vector2(0, 52)
-	address_input.size = Vector2(566, 40)
+	address_input.position = Vector2(0, 76)
+	address_input.size = Vector2(588, 42)
 	address_input.placeholder_text = "Endereço de quem criou a sala"
 	friends_panel.add_child(address_input)
-	host_button = button("Criar sala", host_room, friends_panel, Vector2(278, 44))
-	host_button.position = Vector2(0, 107)
-	join_button = button("Entrar na sala", join_room, friends_panel, Vector2(278, 44))
-	join_button.position = Vector2(288, 107)
-	room_ai = option(Vector2(0, 165), ["Sem IAs", "+ 1 IA", "+ 2 IAs", "+ 3 IAs", "+ 4 IAs"], friends_panel)
+	host_button = button("Criar sala", host_room, friends_panel, Vector2(290, 44))
+	host_button.position = Vector2(0, 130)
+	join_button = button("Entrar na sala", join_room, friends_panel, Vector2(290, 44))
+	join_button.position = Vector2(298, 130)
+	room_ai = option(Vector2(0, 186), ["Sem IAs", "+ 1 IA", "+ 2 IAs", "+ 3 IAs", "+ 4 IAs"], friends_panel)
+	room_ai.size.x = 290
 	room_ai.item_selected.connect(func(index): network.set_ai_count(index))
 	ready_button = CheckButton.new()
 	ready_button.text = "Estou pronto"
-	ready_button.position = Vector2(310, 164)
+	ready_button.position = Vector2(298, 186)
+	ready_button.size = Vector2(290, 42)
+	ready_button.focus_mode = Control.FOCUS_NONE
 	ready_button.toggled.connect(func(value): network.set_ready(value))
 	friends_panel.add_child(ready_button)
-	lobby_label = label("", Vector2(0, 213), 14, INK, friends_panel)
-	network_label = label("", Vector2(0, 375), 13, MUTED, friends_panel)
-	network_label.size = Vector2(566, 82)
-	network_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	room_start = button("Iniciar partida", func(): network.start_match(), friends_panel, Vector2(278, 46))
-	room_start.position = Vector2(0, 478)
-	var leave := button("Sair da sala", func(): network.close(); refresh_lobby(); refresh_network_help(), friends_panel, Vector2(278, 46))
-	leave.position = Vector2(288, 478)
-	label("HORIZONTES 0.7  ·  Base jogável · Até 6 jogadores", Vector2(84, 829), 12, MUTED, menu)
+	var room := inset(Rect2(0, 240, 588, 156), friends_panel)
+	lobby_label = label("", Vector2(16, 12), 13, INK, room)
+	lobby_label.add_theme_constant_override("line_spacing", 1)
+	network_label = wrapped(label("", Vector2(0, 402), 12, MUTED, friends_panel), Vector2(588, 46))
+	network_label.max_lines_visible = 3
+	room_start = button("Iniciar partida", func(): network.start_match(), friends_panel, Vector2(290, 46))
+	room_start.position = Vector2(0, 452)
+	UI.paint(room_start, "primary")
+	leave_button = button("Sair da sala", func(): network.close(); refresh_lobby(); refresh_network_help(), friends_panel, Vector2(290, 46))
+	leave_button.position = Vector2(298, 452)
+	version_label = label(str(ProjectSettings.get_setting("application/config/name", "Horizontes")) + "  ·  Até 6 jogadores", Vector2(76, 868), 12, MUTED, menu)
 	friends_panel.hide()
+	mark_tabs()
 	refresh_lobby()
 
 func match_settings() -> Dictionary:
 	return {"limit":[100,150,200][population_choice.selected], "first":first_choice.selected, "last":maxi(first_choice.selected,last_choice.selected), "mode":["standard","tournament","epic"][mode_choice.selected]}
 
+func mark_tabs() -> void:
+	UI.paint(solo_tab, "tab_active" if solo_panel.visible else "tab")
+	UI.paint(friend_tab, "tab" if solo_panel.visible else "tab_active")
+
 func show_solo() -> void:
 	if network.active: network.close()
 	solo_panel.show()
 	friends_panel.hide()
+	mark_tabs()
 	refresh_lobby()
 
 func show_friends() -> void:
 	solo_panel.hide()
 	friends_panel.show()
+	mark_tabs()
 	refresh_lobby()
 	refresh_network_help()
 
@@ -423,7 +543,7 @@ func refresh_lobby() -> void:
 			last_choice.select(network.settings.last)
 			mode_choice.select(["standard","tournament","epic"].find(network.settings.mode))
 		var total: int = network.members.size() + network.ai_count
-		lobby_label.text = "SALA  ·  %d / 6 participantes\n" % total
+		lobby_label.text = "SALA  ·  %d / 6 participantes" % total
 		for member in network.members:
 			lobby_label.text += "\n%s  ·  %s" % [member.name, "Pronto" if member.ready else "Aguardando"]
 		if network.ai_count > 0: lobby_label.text += "\n%d adversários controlados pelo computador" % network.ai_count
@@ -435,24 +555,26 @@ func refresh_lobby() -> void:
 		for i in range(room_ai.item_count): room_ai.set_item_disabled(i, false)
 
 func build_result_screen() -> void:
-	result_panel = panel(Rect2(0,0,1440,900), Color(0.04,0.06,0.05,0.83))
-	var card := panel(Rect2(390,250,660,386), Color("263028"), result_panel)
-	result_title = label("Fim da partida", Vector2(38,30), 38, INK, card)
-	result_text = label("", Vector2(38,99), 18, MUTED, card)
-	replay_button = button("Jogar novamente", begin_game, card, Vector2(280,54))
-	replay_button.position = Vector2(38,252)
-	var back := button("Menu principal", return_to_menu, card, Vector2(280,54))
-	back.position = Vector2(338,252)
-	result_footer = label("", Vector2(38,330), 13, MUTED, card)
+	result_panel = panel(Rect2(0,0,1440,900), UI.SCRIM)
+	var card := panel(Rect2(390,250,660,386), UI.GLASS_SOLID, result_panel)
+	result_title = label("Fim da partida", Vector2(40,32), 38, INK, card)
+	result_text = label("", Vector2(40,98), 17, MUTED, card)
+	replay_button = button("Jogar novamente", begin_game, card, Vector2(284,54))
+	replay_button.position = Vector2(40,256)
+	UI.paint(replay_button, "primary")
+	var back := button("Menu principal", return_to_menu, card, Vector2(284,54))
+	back.position = Vector2(336,256)
+	result_footer = label("", Vector2(40,332), 13, MUTED, card)
 	result_panel.hide()
-	pause_panel = panel(Rect2(0,0,1440,900), Color(0.04,0.06,0.05,0.8))
-	var pause_card := panel(Rect2(460,300,520,288), Color("263028"), pause_panel)
-	label("Menu da partida", Vector2(36,28), 32, INK, pause_card)
+	pause_panel = panel(Rect2(0,0,1440,900), UI.SCRIM)
+	var pause_card := panel(Rect2(460,300,520,288), UI.GLASS_SOLID, pause_panel)
+	label("Menu da partida", Vector2(36,28), 30, INK, pause_card)
 	var resume := button("Continuar", func(): pause_panel.hide(); paused = false, pause_card, Vector2(448,52))
-	resume.position = Vector2(36,94)
+	resume.position = Vector2(36,92)
+	UI.paint(resume, "primary")
 	var exit_button := button("Sair para o menu principal", return_to_menu, pause_card, Vector2(448,52))
-	exit_button.position = Vector2(36,164)
-	pause_hint = label("", Vector2(22,241), 12, MUTED, pause_card)
+	exit_button.position = Vector2(36,156)
+	pause_hint = wrapped(label("", Vector2(36,226), 12, MUTED, pause_card), Vector2(448,40))
 	pause_panel.hide()
 
 func local_finished() -> bool:
@@ -644,7 +766,11 @@ func refresh_ui() -> void:
 	title_label.text = "Seu território" if e.is_empty() else (name_for(e) if selected.size() == 1 else "%d unidades" % selected.size())
 	selection_label.text = "Selecione uma pessoa\nou uma construção no mapa."
 	progress.value = 0
+	health_bar.visible = not e.is_empty()
 	if not e.is_empty():
+		var vitality: float = clampf(float(e.hp) / maxf(1.0, e.max_hp), 0.0, 1.0)
+		health_bar.value = vitality * 100
+		health_bar.add_theme_stylebox_override("fill", UI.health_fill(vitality))
 		selection_label.text = "Vida: %d / %d" % [e.hp, e.max_hp]
 		if e.building:
 			if e.construction < 1:

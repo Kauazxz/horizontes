@@ -45,7 +45,9 @@ func run() -> void:
 		check(game.action_panel.get_global_rect().end.x<=extent.x and game.action_panel.get_global_rect().end.y<=extent.y,"Actions stay inside window")
 		check(game.MINI.end.y<extent.y,"Minimap stays visible")
 		check(not game.selection_panel.get_global_rect().intersects(game.action_panel.get_global_rect()),"Floating panels do not overlap")
-		check(game.world_hit(Vector2(600,extent.y-25)),"Gap between panels remains playable")
+		# Barra de comandos única (15/11/2026): o rodapé inteiro pertence à interface; o mapa começa logo acima.
+		check(not game.world_hit(Vector2(600,extent.y-25)),"Command bar blocks world clicks along its whole width")
+		check(game.world_hit(Vector2(600,extent.y-150)),"World stays playable right above the command bar")
 		var worker: Dictionary=game.sim.entities[1]
 		game.selected=[worker.id]
 		game.change_page("main")
