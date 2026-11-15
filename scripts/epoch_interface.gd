@@ -40,6 +40,9 @@ var atlas_tabs: Dictionary = {}
 var atlas_nav_card: Panel
 var atlas_body_card: Panel
 var atlas_scroll: ScrollContainer
+var version_button: Button
+const VERSION_API:="https://api.github.com/repos/Kauazxz/horizontes/releases/latest"
+const DOWNLOAD_PAGE:="https://horizontes-nine.vercel.app"
 const HELP_TOPICS := [
 	["Começar e coletar", "Selecione uma pessoa e clique com o botão direito nas frutas, árvores ou pedras. Ela coleta e entrega na cidade.\n\nCom 45 de comida, selecione sua cabana e use Criar trabalhador.\n\nO botão Ociosos localiza pessoas sem tarefa. I seleciona a próxima; Shift + I seleciona todas."],
 	["Construir e fechar muros", "Selecione um trabalhador → Construir → escolha o edifício. A prévia verde indica um local válido.\n\nMuralha: arraste entre as extremidades. Confira o traçado e o custo total. Vermelho indica bloqueio ou falta de recursos.\n\nSolte para confirmar. Continue arrastando para prolongar: o trabalhador recebe uma fila. Esc ou botão direito sai. Deixe um espaço para o portão."],
@@ -229,9 +232,58 @@ func build_menu() -> void:
 		shortcut.position=Vector2(corner,62)
 		corner-=8
 		UI.paint(shortcut,"ghost")
+	# Rodapé: versão instalada e, se houver, a versão mais nova publicada. O clique abre a página de download.
+	version_label.hide()
+	version_button=button("Versão "+current_version(),func(): OS.shell_open(DOWNLOAD_PAGE),menu,Vector2(380,34))
+	version_button.position=Vector2(66,856)
+	version_button.alignment=HORIZONTAL_ALIGNMENT_LEFT
+	version_button.add_theme_font_size_override("font_size",13)
+	version_button.tooltip_text="Abre a página de download do Horizontes no navegador."
+	UI.paint(version_button,"tab")
+	check_latest_version()
 	for choice in [civ_choice,first_choice,last_choice]:
 		choice.clip_text=true
 		choice.item_selected.connect(func(_index): choice.tooltip_text=choice.get_item_text(choice.selected))
+
+func current_version() -> String:
+	return str(ProjectSettings.get_setting("application/config/version","0.8"))
+
+static func version_newer(candidate: String,installed: String) -> bool:
+	var a:=candidate.split(".")
+	var b:=installed.split(".")
+	for i in range(maxi(a.size(),b.size())):
+		var x:=int(a[i]) if i<a.size() else 0
+		var y:=int(b[i]) if i<b.size() else 0
+		if x!=y: return x>y
+	return false
+
+## Pergunta ao GitHub qual foi a última versão publicada. Sem internet o jogo segue normal:
+## o rodapé só deixa de dizer se há novidade. Testes e servidores sem tela não consultam nada.
+func check_latest_version(force: bool=false) -> void:
+	if not force and (silent_test or DisplayServer.get_name()=="headless"): return
+	version_button.text="Versão %s  ·  conferindo atualizações…"%current_version()
+	var request:=HTTPRequest.new()
+	request.timeout=8
+	add_child(request)
+	request.request_completed.connect(func(result: int,code: int,_headers: PackedStringArray,body: PackedByteArray):
+		request.queue_free()
+		var data=JSON.parse_string(body.get_string_from_utf8()) if result==HTTPRequest.RESULT_SUCCESS and code==200 else null
+		show_latest_version(str(data.get("tag_name","")) if data is Dictionary else ""))
+	if request.request(VERSION_API,["User-Agent: Horizontes","Accept: application/vnd.github+json"])!=OK:
+		request.queue_free()
+		show_latest_version("")
+
+func show_latest_version(tag: String) -> void:
+	var latest:=tag.trim_prefix("v")
+	if latest=="":
+		version_button.text="Versão %s  ·  ver página de download"%current_version()
+		UI.paint(version_button,"tab")
+	elif version_newer(latest,current_version()):
+		version_button.text="Nova versão %s disponível  ·  baixar  →"%latest
+		UI.paint(version_button,"accent")
+	else:
+		version_button.text="Versão %s  ·  é a mais recente"%current_version()
+		UI.paint(version_button,"tab")
 
 func selected_traditions() -> Array:
 	return custom_traits

@@ -49,6 +49,9 @@ Regras, rede, salvamentos e o mundo 3D não mudaram. Mudou a apresentação: nov
 | test_compact_ui e test_network_ui | Nenhuma falha |
 | Pacote regerado: menu, dados, áudio, início da partida e guia | Nenhuma falha; encerramento normal |
 | Capturas das telas (captures/interface-*.png) | Concluídas sem erro registrado |
+| Aviso de versão no menu (test_version_notice), incluindo a consulta real ao GitHub | Nenhuma falha |
+
+Esta atualização é a versão 0.8.1 (`config/version` em project.godot). O rodapé do menu mostra a versão instalada, consulta a última versão publicada em github.com/Kauazxz/horizontes e abre a página de download ao clicar. Sem internet o jogo funciona normalmente; a consulta não envia nenhum dado do jogador. O nome da pasta de salvamentos continua Horizontes-0.8, então as partidas salvas são mantidas.
 
 O test_compact_ui.gd foi ajustado: ele exigia um vão clicável entre os painéis do rodapé, que deixou de existir com a barra única. Agora verifica que a barra bloqueia o clique e que o mapa segue clicável logo acima dela. Os testes legados test_lobby.gd e test_frontier.gd já falhavam antes desta mudança e continuam com as mesmas falhas; não fazem parte da suíte.
 

@@ -6,6 +6,19 @@ RTS para Windows de 64 bits. Até seis participantes entre pessoas e IAs. Uma ca
 
 Abra Jogar.cmd na pasta extraída. Envie Horizontes-0.8-amigos.zip aos amigos; cada pessoa deve extrair a pasta inteira. Todos precisam usar a mesma versão. A 0.7 continua separada, com seu próprio atalho e salvamentos.
 
+## Baixar e saber qual é a última versão
+
+A página https://horizontes-nine.vercel.app mostra sempre a última versão publicada e o botão de download. Dentro do jogo, o rodapé do menu mostra a versão instalada e avisa quando existe uma mais nova; clicar ali abre a página.
+
+Para publicar uma versão nova, na pasta do jogo:
+
+1. Aumente `config/version` em `project.godot` (por exemplo, de 0.8.1 para 0.8.2).
+2. Rode `Testar.cmd` e, sem falhas, `powershell -ExecutionPolicy Bypass -File tools\package_release.ps1`.
+3. Rode `python tools/bundle_release.py`. Ele gera o zip dos amigos e a cópia `Horizontes-windows.zip`.
+4. Grave e envie o código (`git commit`, `git push`) e publique: `gh release create v0.8.2 ..\distribuicao\Horizontes-windows.zip --title "Horizontes 0.8.2" --notes "o que mudou"`.
+
+O site e o aviso dentro do jogo leem a versão publicada no GitHub, então não precisam de mais nada.
+
 ## Primeiros passos
 
 1. Escolha Contra IAs ou Com amigos. Escolha sua cor na organização. O nascimento é sorteado em terra, afastado da costa e dos adversários.
