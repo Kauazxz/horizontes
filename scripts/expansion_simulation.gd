@@ -430,6 +430,17 @@ func ai_tick(side: int=1) -> void:
 	ai_gather_materials(side)
 
 func ai_place(side: int,kind: String,workers: Array,base: Vector2) -> bool:
+	if kind!="oil_platform" and buildings.get(kind,{}).has("extracts") and world_id=="earth":
+		# A grade padrão da IA pode cair fora do raio da cidade; a extratora é procurada em volta de cada cidade.
+		var crew: Array=workers.filter(func(e): return e.action not in ["build","staff"] and e.aboard<0)
+		if crew.is_empty() or not ai_affords(side,cost(kind,side)): return false
+		for city in entities.filter(func(e): return e.owner==side and e.kind in ["town","settlement"] and e.hp>0 and e.construction>=1):
+			if place_reason(kind,city.pos,side)!="": continue
+			for ring in [150.0,210.0,270.0,330.0,390.0]:
+				for step in range(16):
+					var point: Vector2=city.pos+Vector2.from_angle(step*TAU/16+ring)*ring
+					if can_build(kind,point) and place_reason(kind,point,side)=="": return build(kind,point,crew[0].id)
+		return false
 	if kind!="oil_platform": return super.ai_place(side,kind,workers,base)
 	# A plataforma fica na água, ao alcance de um Porto próprio que ainda não tenha uma.
 	var builders: Array=workers.filter(func(e): return e.action not in ["build","staff"] and e.aboard<0)

@@ -104,14 +104,17 @@ numeração é proposta minha, a confirmar.
 - O mapa da Terra passa a gerar só comida, madeira, pedra, ouro e ferro.
 - A pesquisa "Prospectar X" sai do centro urbano e vai para a Academia (era 2),
   que passa a se chamar Universidade. Cada material mantém a era do catálogo.
-- Uma construção nova por material: a extratora. Regra: no máximo uma extratora
-  de cada material por cidade (centro urbano ou assentamento), dentro de um
-  raio de extração próprio, novo em `rules.json` (valor de partida: 420), maior
-  que o raio de moral. Produzir mais exige expandir.
+- Uma construção nova por material: a extratora. Regra: fica a até 420 de uma
+  cidade (centro urbano ou assentamento) e a pelo menos 840 de outra extratora
+  sua do mesmo material. Na prática é uma por cidade, e cidades coladas contam
+  como uma: produzir mais exige expandir para longe. A revisão do código mostrou
+  que contar por cidade deixava burlar a regra com assentamentos baratos lado a
+  lado, por isso a medida é a distância. Os números ficam em `data/extraction.json`.
 - Três níveis, comprados na própria extratora. Produção por ciclo de 20 segundos:
   8, 12 e 16 unidades. São valores de partida, a ajustar jogando.
 - Manutenção em duas partes (decisão minha, para a regra nunca travar o jogo):
-  - **Comida, obrigatória:** 4 por nível a cada ciclo. Sem comida a extratora
+  - **Comida, obrigatória:** 4 por nível em uso a cada ciclo (sem energia ela
+    trabalha, rende e come como nível 1). Sem comida a extratora
     para, mostra um ícone de alerta sobre o prédio e avisa uma vez na tela.
     Volta sozinha quando o estoque repõe.
   - **Energia, para os níveis 2 e 3:** pedido do dono em 29/11/2026. O nível 1
@@ -139,15 +142,15 @@ numeração é proposta minha, a confirmar.
 - Água continua como produto ("Tratar água" na cidade, "Derreter gelo" no
   habitat). O que o dono quer mudar na água ainda está em aberto.
 - Petróleo: a plataforma é a extratora de petróleo, com os mesmos três níveis,
-  a mesma comida e a mesma energia. Fica na água junto à costa e no raio de um Porto; uma por
-  Porto. Em mapa sem mar ela vira poço em terra, no raio de extração da cidade.
+  a mesma comida e a mesma energia. Fica na água junto à costa, a até 320 de um
+  Porto e a pelo menos 640 de outra plataforma sua. Em mapa sem mar ela vira poço em terra, no raio de extração da cidade.
 - Fundição, refinaria e eletrônica já repetem a receita enquanto há insumo;
   passa a ser o padrão ao construir, com um botão único de ligar e desligar.
 - Nenhum item de estoque é cortado: continuam 5 básicos, 15 materiais e 14
   produtos. A mudança é de onde vêm e de onde aparecem.
 - Colônias ficam como estão: jazidas de todos os materiais do planeta, coleta à
-  mão e extrator colonial junto à jazida. O extrator colonial só ganha os três
-  níveis e a manutenção de comida.
+  mão e extrator colonial junto à jazida. O extrator colonial mantém os 20 por
+  ciclo da 0.8 no nível 1 (30 e 40 nos níveis 2 e 3) e ganha a manutenção de comida.
 - IA: troca "mandar trabalhador à jazida avançada" por "pesquisar e construir
   extratora".
 - Salvamento: sobe a versão do arquivo; partidas da 0.8 não abrem. A pasta de

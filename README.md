@@ -31,13 +31,13 @@ O site e o aviso dentro do jogo leem a versão publicada no GitHub, então não 
 
 No mapa da Terra só existem jazidas dos cinco recursos básicos: comida, madeira, pedra, ouro e ferro. Cobre, estanho, carvão mineral, petróleo, diamante, esmeralda, zinco, nióbio, bauxita, titânio, quartzo e lítio são descobertos na Universidade, na era de cada um, e depois vêm de extratoras.
 
-Cada cidade (centro urbano ou assentamento) abriga uma extratora de cada material, a até 420 unidades dela; para produzir mais, funde outra cidade. A extratora rende 8 unidades a cada 20 segundos e gasta 4 de comida por nível nesse ciclo. Sem comida ela para e mostra um "!"; volta sozinha quando houver comida. Os níveis 2 e 3 rendem 12 e 16 e pedem energia; sem energia, rendem como o nível 1.
+A extratora fica a até 420 unidades de uma cidade sua (centro urbano ou assentamento) e a pelo menos 840 de outra extratora sua do mesmo material: na prática, uma por cidade, e cidades coladas contam como uma. Para produzir mais, funde outra cidade mais longe. A extratora rende 8 unidades a cada 20 segundos e gasta 4 de comida por nível em uso nesse ciclo. Sem comida ela para e mostra um "!"; volta sozinha quando houver comida. Os níveis 2 e 3 rendem 12 e 16 e pedem energia; sem energia, rendem como o nível 1.
 
 Energia é um número por território, mostrado como produzida / pedida. Geram energia a roda d'água (era 4, junto à água), o moinho de vento (era 5), a usina a carvão (era 8, queima carvão mineral) e a placa solar (era 11). Da era 8 em diante fundição, refinaria, eletrônica e fábricas também pedem energia e, sem ela, produzem na metade da velocidade. Nada para por falta de energia.
 
 O bosque cultivado fornece 12 madeira por lote de 15 segundos; custa recursos para construir e pode ser destruído. Fazendas precisam de trabalhadores. A recicladora recupera metais e cristais pagando insumos; o sintetizador futuro fabrica materiais com água e regolito. Produção contínua repete receitas enquanto houver insumos e pode ser desligada.
 
-Fundição → ligas; oficina → peças e primeira carroça; plataforma na água, perto de um Porto seu → petróleo (uma por Porto); refinaria → gasolina; eletrônica → computadores e baterias. Automóveis exigem a carroça anterior. Tanques históricos usam gasolina; blindados futuros usam baterias. Selecione o edifício e abra Produzir materiais. O guia mostra as receitas das eras alcançadas.
+Fundição → ligas; oficina → peças e primeira carroça; plataforma na água, a até 320 de um Porto seu e a 640 de outra plataforma → petróleo; refinaria → gasolina; eletrônica → computadores e baterias. Automóveis exigem a carroça anterior. Tanques históricos usam gasolina; blindados futuros usam baterias. Selecione o edifício e abra Produzir materiais. O guia mostra as receitas das eras alcançadas.
 
 Há recursos nas ilhas. Transporte naval leva trabalhadores para criar novas bases. Cada jogador recebe recursos iniciais em distâncias equivalentes; terreno e exploração variam.
 

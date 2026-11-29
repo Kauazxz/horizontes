@@ -347,7 +347,7 @@ func receive(sender: int, packet: Dictionary) -> void:
 		if packet.get("type") == "hello":
 			if members.any(func(member): return member.peer == sender): return
 			if packet.get("version") != VERSION or in_match or members.size() + ai_count >= 6:
-				send(sender, {"type":"reject", "reason":"Sala cheia, partida iniciada ou versão diferente. Use Horizontes 0.7."})
+				send(sender, {"type":"reject", "reason":"Sala cheia, partida iniciada ou versão diferente. Todos precisam da mesma versão do Horizontes."})
 				return
 			if not packet.get("name") is String or packet.get("civilization") not in sim.civilizations or not packet.get("team",0) is int: return
 			members.append({"peer":sender, "name":clean_name(packet.name), "civilization":packet.civilization, "ready":false,"traditions":sim.valid_traditions(packet.get("traditions",[])),"team":clampi(packet.get("team",0),0,3),"continent":free_choice("continent"),"color_id":free_choice("color_id")})

@@ -9,14 +9,16 @@ GTX 1650, Windows 11, Godot 4.6 estável. Plano: [PLANO-0.9.md](PLANO-0.9.md).
 
 - O mapa da Terra gera só comida, madeira, pedra, ouro e ferro.
 - Os doze materiais avançados são descobertos na Universidade (antiga Academia).
-- Extratora por material, uma por cidade, a até 420 unidades dela. Três níveis:
-  8, 12 e 16 unidades a cada 20 s. Gasta 4 de comida por nível no ciclo; sem comida
-  para e volta sozinha.
+- Extratora por material, a até 420 de uma cidade e a pelo menos 840 de outra do
+  mesmo material (uma por cidade; cidades coladas contam como uma). Três níveis:
+  8, 12 e 16 unidades a cada 20 s. Gasta 4 de comida por nível em uso no ciclo;
+  sem comida para e volta sozinha. O extrator colonial rende 20, 30 e 40.
 - Energia por território: roda d'água 4, moinho 3, usina a carvão 12 (queima 4 de
   carvão por ciclo), placa solar 8. Pedem energia as extratoras de nível 2 e 3 e,
   da era 8 em diante, fundição, refinaria, eletrônica e fábricas. Sem energia a
   extratora rende como nível 1 e a indústria anda na metade da velocidade.
-- Plataforma de petróleo: na água junto à costa, ao alcance de um Porto, uma por Porto.
+- Plataforma de petróleo: na água junto à costa, a até 320 de um Porto e a pelo
+  menos 640 de outra plataforma.
 - Fundição, refinaria e eletrônica de jogador humano repetem a receita por padrão.
 - Salvamento na versão 6 e rede na versão 9: a 0.8 não abre partidas nem entra
   em salas da 0.9. Pasta de dados do usuário: `Horizontes-0.9`.
@@ -41,16 +43,18 @@ Todos os números estão em `data/extraction.json`.
 | test_expansion_network | 24 |
 | test_expansion_economy | partida de 5 min com 6 jogadores |
 | test_version_notice | 12 |
-| test_extraction09 (novo) | 58 |
+| test_extraction09 (novo) | 67 |
 
 O `test_extraction09` cobre: ausência de jazida avançada; descoberta na Universidade e
-não na cidade; recusa de material desconhecido, de ponto fora do raio e de segunda
-extratora na mesma cidade; rendimento exato por nível; parada sem comida e retomada
+não na cidade; recusa de material desconhecido, de ponto fora do raio, de segunda
+extratora na mesma cidade e de segunda extratora junto a um assentamento vizinho;
+aceite junto a uma cidade distante; rendimento exato por nível; parada sem comida e retomada
 sem ordem; compra de níveis; era 8 com zero de carvão sem nenhuma extratora parar;
 indústria na metade da velocidade sem energia; usina com e sem carvão; plataforma
 com e sem Porto; salvar e carregar nível, relógio e cidade; ordem de rede de nível
-aceita do dono e recusada de outro jogador; extrator colonial; IA construindo
-extratora sozinha.
+aceita do dono e recusada de outro jogador; extrator colonial; mineral desconhecido
+em colônia; nível fora da faixa; um aviso só para várias extratoras sem comida; IA
+achando ponto válido com a grade padrão ocupada e construindo extratora sozinha.
 
 Fora da bateria oficial, também sem falha: `test_expansion_ai`, `test_compact_ui`,
 `test_network_ui`, `test_six_economy`, `test_epoch_campaign`.
@@ -62,6 +66,24 @@ Fora da bateria oficial, também sem falha: `test_expansion_ai`, `test_compact_u
 extratoras com a cor do minério, usina e placa solar, medidor "Energia 27 / 3",
 "!" sobre extratoras sem comida, linha de estado da seleção, botão "Melhorar ·
 nível 3" e "Universidade" na lista de construção.
+
+### Revisão independente
+
+Um segundo leitor revisou o commit e confirmou no código os cinco pontos de atenção
+do plano. Achou e foram corrigidos, cada um com teste que falhava antes:
+
+- a regra "uma por cidade" era burlada com assentamentos colados (120 de madeira
+  cada); passou a valer a distância entre extratoras;
+- a IA podia nunca achar ponto para a extratora, porque a grade padrão dela cai
+  fora do raio da cidade; agora procura em anéis em volta de cada cidade;
+- o extrator colonial tinha caído de 20 para 8 por ciclo sem o plano pedir;
+- sem energia a extratora rendia como nível 1 mas comia pelo nível comprado;
+- a usina queimava a cada 21 s, não 20; nível fora da faixa num salvamento
+  adulterado estourava a tabela; o aviso de fome repetia por prédio.
+
+Não corrigidos, por serem menores: convidado de rede recebe mensagem genérica
+quando o anfitrião recusa a extratora; jogador humano substituído por IA mantém
+a repetição ligada nos prédios dele; a IA pode construir usina sem ter carvão.
 
 ### Testes antigos alterados
 
@@ -99,6 +121,10 @@ Rodados também numa cópia da `main`, com as mesmas mensagens:
 - Na lista de construção as extratoras ficam abaixo da rolagem; a grade de ícones
   com abas é a etapa 0.9.2.
 - A barra de recursos ainda não mostra os materiais com "?"; também é da 0.9.2.
-- A IA constrói no máximo uma extratora de cada material por cidade e um gerador
-  de cada tipo, e só constrói gerador onde falta energia.
+- A IA constrói no máximo uma extratora de cada material e um gerador de cada
+  tipo, e só constrói gerador onde falta energia.
 - Extratora cuja cidade foi destruída continua funcionando.
+- Ao chegar à era 8 a indústria passa a pedir energia de uma vez; sem gerador,
+  as extratoras de nível 2 e 3 caem para o rendimento do nível 1 nesse momento.
+- Clicar uma receita na fundição, refinaria ou eletrônica liga a repetição:
+  ela segue gastando o insumo até o jogador desligar.

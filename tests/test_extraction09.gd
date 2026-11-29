@@ -76,6 +76,18 @@ func run() -> void:
 	check(not s.build("extract_cobre",second_spot,worker.id),"Refused placement creates nothing")
 	check(s.entities.filter(func(e): return e.kind=="extract_cobre").size()==1,"Still one copper extractor")
 
+	# Cidades coladas contam como uma: um assentamento ao lado não libera a segunda extratora.
+	var hamlet: Dictionary=s.spawn("settlement",0,base+Vector2(0,-260),true)
+	var beside:=Vector2.INF
+	for step in range(24):
+		var point: Vector2=hamlet.pos+Vector2.from_angle(step*TAU/24)*150
+		if s.can_build("extract_cobre",point) and point.distance_to(mine.pos)>200: beside=point; break
+	check(beside.is_finite() and Extraction.place_reason(s,"extract_cobre",beside,0).contains("já tem"),"A settlement next door does not unlock a second extractor")
+	var colony_town: Dictionary=s.spawn("settlement",0,base+Vector2(0,-(rules.spacing+rules.radius+300)),true)
+	check(Extraction.place_reason(s,"extract_cobre",colony_town.pos+Vector2(0,-150),0)=="","A distant city unlocks another extractor")
+	hamlet.hp=0
+	colony_town.hp=0
+
 	# Rendimento e comida.
 	s.players[0].resources.cobre=0
 	s.players[0].resources.comida=100
@@ -83,7 +95,7 @@ func run() -> void:
 	check(stock(s,"cobre")==8 and stock(s,"comida")==96,"Level 1 yields 8 for 4 food per cycle")
 	mine.level=2
 	seconds(s,cycle)
-	check(stock(s,"cobre")==16 and stock(s,"comida")==88,"Level 2 without energy yields like level 1")
+	check(stock(s,"cobre")==16 and stock(s,"comida")==92,"Level 2 without energy yields and eats like level 1")
 
 	# Energia.
 	s.players[0].era=5
@@ -110,6 +122,11 @@ func run() -> void:
 	check(s.level_up(mine.id) and mine.level==2 and stock(s,"madeira")==wood-rules.level_costs[0].madeira,"Level up is paid once")
 	check(s.level_up(mine.id) and mine.level==3,"Level 3 can be bought")
 	check(not s.level_up(mine.id) and Extraction.level_cost(s,mine).is_empty(),"There is no level 4")
+	mine.level=9
+	check(Extraction.status(s,mine).contains("Nível 3") and Extraction.level_cost(s,mine).is_empty(),"A level out of range is read as the highest level")
+	mine.level=0
+	check(Extraction.status(s,mine).contains("Nível 1"),"A level below range is read as level 1")
+	mine.level=3
 
 	# Era 8 com zero de carvão: energia nunca para a extratora.
 	s.players[0].era=8
@@ -139,8 +156,8 @@ func run() -> void:
 	s.building_tick(smelter,12)
 	check(smelter.tasks.is_empty(),"Powered industry runs at full speed")
 	s.players[0].resources.carvao=0
-	seconds(s,cycle+1)
-	check(s.energy_state[0].supply==3,"Coal plant stops generating when coal runs out")
+	seconds(s,cycle)
+	check(s.energy_state[0].supply==3,"Coal plant burns once per cycle and stops when coal runs out")
 	check(mill.hp>0 and plant.hp>0,"Generators are never damaged by shortage")
 
 	# Petróleo: plataforma junto a um Porto.
@@ -161,13 +178,21 @@ func run() -> void:
 	for step in range(24):
 		var point: Vector2=rig_spot+Vector2.from_angle(step*TAU/24)*150
 		if s.can_build("oil_platform",point) and point.distance_to(dock.pos)<rules.dock_radius: other_spot=point; break
-	check(not other_spot.is_finite() or Extraction.place_reason(s,"oil_platform",other_spot,0).contains("já tem"),"One platform per dock")
+	check(other_spot.is_finite() and Extraction.place_reason(s,"oil_platform",other_spot,0).contains("já tem"),"One platform per dock")
 	s.players[0].resources.petroleo=0
 	s.players[0].resources.comida=100
 	rig.extract_clock=0
 	mine.extract_clock=0
 	seconds(s,cycle)
 	check(stock(s,"petroleo")==8,"Platform extracts oil on the same cycle")
+
+	# Várias extratoras sem comida: um aviso só, não um por prédio.
+	var logged: int=s.events.size()
+	s.players[0].resources.comida=0
+	seconds(s,cycle)
+	check(rig.get("starved",false) and mine.get("starved",false) and s.events.size()==logged+1,"Starvation is announced once for all extractors")
+	s.players[0].resources.comida=200
+	seconds(s,1)
 
 	# Salvar e carregar.
 	mine.level=2
@@ -216,7 +241,18 @@ func run() -> void:
 	mars.players[0].resources.comida=100
 	mars.spawn("extractor",0,ice.pos+Vector2(70,0),true)
 	seconds(mars,cycle)
-	check(mars.players[0].resources.gelo==8 and ice.remaining==before-8 and mars.players[0].resources.comida==96,"Colonial extractor follows the same cycle and drains its deposit")
+	check(mars.players[0].resources.gelo==20 and ice.remaining==before-20 and mars.players[0].resources.comida==96,"Colonial extractor keeps its 0.8 yield of 20 per cycle and now eats")
+	# Em colônia os minerais continuam sendo jazidas: desconhecido não se coleta e não aparece no snapshot.
+	var ore: Dictionary=mars.deposits.filter(func(d): return d.resource=="titanio")[0]
+	var miner: Dictionary=mars.spawn("worker",0,ore.pos)
+	mars.command([miner.id],"gather",ore.id)
+	mars.gather_tick(miner,10)
+	check(miner.cargo==0 and miner.action=="idle","Unknown mineral cannot be gathered in a colony")
+	check(mars.snapshot_for(0).deposits.any(func(d): return d.id==ore.id and d.resource=="desconhecido"),"Snapshot hides unknown mineral identity")
+	mars.players[0].techs.append("identify_titanio")
+	mars.command([miner.id],"gather",ore.id)
+	mars.gather_tick(miner,10)
+	check(miner.cargo>0,"Identified mineral can be gathered in a colony")
 	check(mars.deposits.any(func(d): return d.resource=="titanio"),"Colonies keep their deposits")
 	for world in s.colonies.values(): world.coordinator=null
 
@@ -228,6 +264,11 @@ func run() -> void:
 	ai.players[1].techs.append("identify_cobre")
 	var ai_town: Dictionary=ai.entities.filter(func(e): return e.owner==1 and e.kind=="town")[0]
 	for i in range(6): ai.spawn("worker",1,ai_town.pos+Vector2(60+i*12,90))
+	# A grade padrão da IA só tem pontos fora do raio da cidade livres: ela precisa procurar em volta da cidade.
+	for y in [180,-180,340,-340]:
+		for x in [-180,180,-340,340,0]: ai.spawn("house",1,ai_town.pos+Vector2(x,y),true)
+	var ai_workers: Array=ai.entities.filter(func(e): return e.owner==1 and e.kind=="worker")
+	check(ai.ai_place(1,"extract_cobre",ai_workers,ai_town.pos),"AI finds an in-range extractor spot when its default grid is taken")
 	for i in range(3000): ai.tick(.1)
 	check(ai.entities.any(func(e): return e.owner==1 and e.kind=="extract_cobre"),"AI builds an extractor for a discovered material")
 

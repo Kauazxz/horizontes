@@ -1,9 +1,12 @@
 {
   "cycle": 20,
   "radius": 420,
+  "spacing": 840,
   "dock_radius": 320,
+  "dock_spacing": 640,
   "deposit_reach": 220,
   "yield": [8, 12, 16],
+  "colony_yield": [20, 30, 40],
   "food_per_level": 4,
   "energy_per_extra_level": 1,
   "extractor_cost": {"madeira": 110, "pedra": 60},
