@@ -2,6 +2,8 @@ extends "res://scripts/epoch_interface.gd"
 const Catalog=preload("res://scripts/expansion_catalog.gd")
 const Geography=preload("res://scripts/geography.gd")
 const Guide=preload("res://scripts/progression_guide.gd")
+const Extraction=preload("res://scripts/extraction_system.gd")
+var energy_label: Label
 const ARMOR_NAMES:={"light":"leve","heavy":"pesada","pierce_protected":"contra perfuração","projectile_protected":"contra projéteis","ballistic_protected":"balística","vehicle":"de veículo","naval":"naval","air":"aérea","structural":"estrutural"}
 var goal_button: Button
 var goal_panel: Panel
@@ -54,6 +56,9 @@ func build_ui() -> void:
 	build_stock()
 	build_journeys()
 	build_goal()
+	energy_label=label("",Vector2(596,70),14,INK,hud)
+	energy_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	energy_label.hide()
 	map_choice.select(4)
 	map_choice.disabled=true
 	map_choice.tooltip_text="Terra ampliada. O jogo sorteia posições seguras e afastadas ao iniciar."
@@ -319,7 +324,7 @@ func build_stock() -> void:
 	stock_panel=panel(Rect2(0,0,1440,900),UI.NIGHT)
 	UI.add_backdrop(stock_panel,false)
 	label("Estoques e cadeias de produção",Vector2(72,40),34,INK,stock_panel)
-	label("O estoque pertence ao território aberto. Novos materiais exigem prospecção na cidade.",Vector2(72,92),16,MUTED,stock_panel)
+	label("O estoque pertence ao território aberto. Novos materiais são descobertos na Universidade e vêm de extratoras.",Vector2(72,92),16,MUTED,stock_panel)
 	var close:=button("Voltar  [Esc]",func(): stock_panel.hide(),stock_panel,Vector2(176,40))
 	close.position=Vector2(1192,42)
 	UI.paint(close,"ghost")
@@ -346,7 +351,7 @@ func open_stock() -> void:
 		var known: bool=sim.knows(resource)
 		var name: String=Catalog.PRODUCTS.get(resource,Catalog.MATERIALS.get(resource,{}).get("name",resource.capitalize())) if known else "? Não identificado"
 		var text: String=name+"  ·  "+str(int(sim.players[0].resources[resource]))
-		if not known: text+=" · pesquise na cidade"
+		if not known: text+=" · descubra na Universidade"
 		var tile:=PanelContainer.new()
 		tile.custom_minimum_size=Vector2(402,44)
 		stock_rows.add_child(tile)
@@ -498,6 +503,15 @@ func refresh_actions(e: Dictionary) -> void:
 			advance.tooltip_text="Próxima: "+next.name+"\nConfira os requisitos e recursos."
 		action_button("Pesquisas e ordens  →",func(): change_page("research"))
 		return
+	if page=="main" and not e.is_empty() and e.building and e.owner==0 and e.construction>=1 and build_kind=="" and (Extraction.is_extractor(sim,e.kind) or Extraction.is_generator(sim,e.kind)):
+		for child in actions.get_children(): child.free()
+		var price: Dictionary=Extraction.level_cost(sim,e) if Extraction.is_extractor(sim,e.kind) else {}
+		if not price.is_empty():
+			var upgrade:=action_button("Melhorar · nível %d"%(int(e.get("level",1))+1),func(): sim.level_up(e.id); action_signature="",price)
+			upgrade.tooltip_text+="
+Rende mais a cada ciclo. Os níveis 2 e 3 pedem energia; sem energia a extratora rende como nível 1."
+		action_button("Fila e ordens  →",func(): change_page("more"))
+		return
 	if page=="production" and not e.is_empty() and e.building:
 		for child in actions.get_children(): child.free()
 		action_button("← Voltar",func(): change_page("main"))
@@ -547,6 +561,12 @@ func refresh_ui() -> void:
 		goal_button.tooltip_text=g.detail+"\nClique para conferir requisitos e ir até a ação."
 		if goal_panel.visible: refresh_goal()
 	if sim.world_id!="earth": clock_label.text=Catalog.WORLDS[sim.world_id].name+" · "+("Fase 4" if sim.milestone(0,"colony4") else ("Fase 3" if sim.milestone(0,"colony3") else ("Fase 2" if sim.milestone(0,"colony2") or sim.milestone(0,"orbit2") else "Fase 1")))
+	var meter: Dictionary=sim.energy_state.get(0,{})
+	energy_label.visible=playing and not local_finished() and meter.get("supply",0)+meter.get("demand",0)>0
+	if energy_label.visible:
+		var short: bool=meter.supply<meter.demand
+		energy_label.text="Energia  %d / %d"%[meter.supply,meter.demand]+("  ·  falta energia" if short else "")
+		energy_label.add_theme_color_override("font_color",Color("e8875c") if short else INK)
 	var e: Dictionary=sim.find_entity(selected[0]) if not selected.is_empty() else {}
 	for child in actions.get_children():
 		if child.has_meta("recipe") and not e.is_empty(): child.disabled=sim.recipe_reason(child.get_meta("recipe"),e)!=""
@@ -563,12 +583,13 @@ func refresh_ui() -> void:
 		if selected.size()==1:
 			if d.get("damage",0)>0: stats_label.text="Ataque %d  ·  Alcance %d  ·  Armadura %s"%[roundi(d.damage),roundi(d.get("range",0)),armor]
 			elif d.has("armor"): stats_label.text="Armadura "+armor
+			if e.building and e.owner==0 and e.construction>=1 and Extraction.status(sim,e)!="": stats_label.text=Extraction.status(sim,e)
 	progress.size=Vector2(minf(420,selection_panel.size.x-128),8)
 	if journey_panel!=null and journey_panel.visible: update_manifest()
 	if stock_panel!=null and stock_panel.visible:
 		for resource in stock_labels:
 			var known: bool=sim.knows(resource)
-			stock_labels[resource].text=(Catalog.PRODUCTS.get(resource,Catalog.MATERIALS.get(resource,{}).get("name",resource.capitalize())) if known else "? Não identificado")+" · "+str(int(sim.players[0].resources[resource]))+("" if known else " · pesquise na cidade")
+			stock_labels[resource].text=(Catalog.PRODUCTS.get(resource,Catalog.MATERIALS.get(resource,{}).get("name",resource.capitalize())) if known else "? Não identificado")+" · "+str(int(sim.players[0].resources[resource]))+("" if known else " · descubra na Universidade")
 
 func world_hit(point: Vector2) -> bool:
 	for surface in [draft_panel,stock_panel,journey_panel,goal_panel]:
@@ -644,7 +665,7 @@ func refresh_goal() -> void:
 	for item in checks: label(("✓  " if item[1] else "○  ")+item[0],Vector2.ZERO,17,UI.GREEN if item[1] else INK,goal_rows)
 	label("COMO FUNCIONA",Vector2.ZERO,12,GOLD,goal_rows).add_theme_font_override("font",UI.tracked("strong",2))
 	label("A era libera construções e pesquisas. Edifícios e trabalhadores mudam ao avançar; soldados são modernizados na construção que os produz.",Vector2.ZERO,16,MUTED,goal_rows)
-	label("Recursos básicos: clique direito para coletar. Minerais desconhecidos: pesquise a prospecção na cidade. Materiais fabricados: selecione a instalação e escolha Produzir materiais.",Vector2.ZERO,16,MUTED,goal_rows)
+	label("Recursos básicos: clique direito para coletar. Materiais novos: descubra na Universidade e construa a extratora perto de uma cidade. Materiais fabricados: selecione a instalação e escolha Produzir materiais.",Vector2.ZERO,16,MUTED,goal_rows)
 	label("Bosque cultivado: 12 madeira / 15s. Fazenda: comida com trabalhador. Recicladora recupera metais e cristais; sintetizador futuro mantém a indústria com novas receitas.",Vector2.ZERO,16,MUTED,goal_rows)
 	label("INDÚSTRIA  ·  INSUMOS → PRODUTO  ·  INSTALAÇÃO",Vector2.ZERO,12,GOLD,goal_rows).add_theme_font_override("font",UI.tracked("strong",2))
 	for id in ["charcoal","bronze","cart","steel","parts","fuel","car","aluminium","silicon","chips","battery","computer","drone","propellant","earth_oxygen","satellite","internet","deep_mine","synthesis","synthesis_electronics","synthesis_rare","synthesis_industry"]:
@@ -671,3 +692,6 @@ func follow_goal() -> void:
 		if g.page=="journey": page="main"; open_journeys()
 	action_signature=""
 	refresh_ui()
+
+func can_place(kind: String,point: Vector2) -> bool:
+	return super.can_place(kind,point) and sim.place_reason(kind,point,0)==""

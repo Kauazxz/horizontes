@@ -886,7 +886,7 @@ func right_order(screen: Vector2) -> void:
 		sim.command(selected, "build", target.id)
 	elif not deposit.is_empty():
 		sim.command(selected, "gather", deposit.id)
-		sim.message = "Coletando " + sim.deposit_name(deposit) + ". O trabalhador leva a carga até a base." if sim.knows(deposit.resource) else "Material desconhecido. Pesquise prospecção na cidade."
+		sim.message = "Coletando " + sim.deposit_name(deposit) + ". O trabalhador leva a carga até a base." if sim.knows(deposit.resource) else "Material desconhecido. Descubra na Universidade."
 	else:
 		sim.command(selected, "move", -1, pos)
 	view.show_marker(deposit.pos if not deposit.is_empty() else pos)
@@ -1009,7 +1009,7 @@ func _process(delta: float) -> void:
 	view.selected = selected
 	view.sync(delta)
 	var point: Vector2 = view.screen_to_world(mouse)
-	view.show_placement(build_kind if playing and not paused and not pause_panel.visible and not local_finished() and world_hit(mouse) else "", point, build_kind != "" and sim.can_build(build_kind, point) and affordable(sim.cost(build_kind, 0)))
+	view.show_placement(build_kind if playing and not paused and not pause_panel.visible and not local_finished() and world_hit(mouse) else "", point, build_kind != "" and can_place(build_kind, point) and affordable(sim.cost(build_kind, 0)))
 	ui_clock -= delta
 	if ui_clock <= 0:
 		ui_clock = 0.12
@@ -1028,3 +1028,7 @@ func capture() -> void:
 		path = "res://captures/frontier-modern.png"
 	get_viewport().get_texture().get_image().save_png(path)
 	get_tree().quit()
+
+## Prévia de construção: a simulação decide; as camadas de cima acrescentam regras do jogador.
+func can_place(kind: String, point: Vector2) -> bool:
+	return sim.can_build(kind, point)

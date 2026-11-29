@@ -1,4 +1,4 @@
-# Horizontes 0.8 — Terra e colônias
+# Horizontes 0.9 — Terra e colônias
 
 RTS para Windows de 64 bits. Até seis participantes entre pessoas e IAs. Uma cabana, uma pessoa e recursos zerados: desenvolva sua civilização da Pré-História à Era Nanotecnológica, depois explore a órbita, a Lua, Marte e seis outros planetas.
 
@@ -29,11 +29,15 @@ O site e o aviso dentro do jogo leem a versão publicada no GitHub, então não 
 
 ## Produção e exploração
 
-Jazidas com ? exigem prospecção na cidade. A Terra tem cobre, estanho, carvão mineral, petróleo, diamante, esmeralda, zinco, nióbio, bauxita, titânio, quartzo e lítio, além dos recursos básicos.
+No mapa da Terra só existem jazidas dos cinco recursos básicos: comida, madeira, pedra, ouro e ferro. Cobre, estanho, carvão mineral, petróleo, diamante, esmeralda, zinco, nióbio, bauxita, titânio, quartzo e lítio são descobertos na Universidade, na era de cada um, e depois vêm de extratoras.
+
+Cada cidade (centro urbano ou assentamento) abriga uma extratora de cada material, a até 420 unidades dela; para produzir mais, funde outra cidade. A extratora rende 8 unidades a cada 20 segundos e gasta 4 de comida por nível nesse ciclo. Sem comida ela para e mostra um "!"; volta sozinha quando houver comida. Os níveis 2 e 3 rendem 12 e 16 e pedem energia; sem energia, rendem como o nível 1.
+
+Energia é um número por território, mostrado como produzida / pedida. Geram energia a roda d'água (era 4, junto à água), o moinho de vento (era 5), a usina a carvão (era 8, queima carvão mineral) e a placa solar (era 11). Da era 8 em diante fundição, refinaria, eletrônica e fábricas também pedem energia e, sem ela, produzem na metade da velocidade. Nada para por falta de energia.
 
 O bosque cultivado fornece 12 madeira por lote de 15 segundos; custa recursos para construir e pode ser destruído. Fazendas precisam de trabalhadores. A recicladora recupera metais e cristais pagando insumos; o sintetizador futuro fabrica materiais com água e regolito. Produção contínua repete receitas enquanto houver insumos e pode ser desligada.
 
-Fundição → ligas; oficina → peças e primeira carroça; plataforma costeira → petróleo; refinaria → gasolina; eletrônica → computadores e baterias. Automóveis exigem a carroça anterior. Tanques históricos usam gasolina; blindados futuros usam baterias. Selecione o edifício e abra Produzir materiais. O guia mostra as receitas das eras alcançadas.
+Fundição → ligas; oficina → peças e primeira carroça; plataforma na água, perto de um Porto seu → petróleo (uma por Porto); refinaria → gasolina; eletrônica → computadores e baterias. Automóveis exigem a carroça anterior. Tanques históricos usam gasolina; blindados futuros usam baterias. Selecione o edifício e abra Produzir materiais. O guia mostra as receitas das eras alcançadas.
 
 Há recursos nas ilhas. Transporte naval leva trabalhadores para criar novas bases. Cada jogador recebe recursos iniciais em distâncias equivalentes; terreno e exploração variam.
 
@@ -60,4 +64,4 @@ A seleção mostra vida e andamento. Passe o mouse no cartão para ver ataque, a
 
 ## Estado da versão
 
-Consulte docs/verificacao-0.8.md para resultados e limites dos testes. Esta é uma versão para testes com amigos. Equilíbrio competitivo, desempenho em diferentes PCs e campanha humana completa precisam de partidas reais. Não há servidor público, reconexão ou convite por código. Consulte docs/multiplayer.md para criar a sala.
+Consulte docs/verificacao-0.9.md para resultados e limites dos testes. O plano até a 1.0 está em docs/PLANO-0.9.md; partidas salvas na 0.8 não abrem na 0.9. Esta é uma versão para testes com amigos. Equilíbrio competitivo, desempenho em diferentes PCs e campanha humana completa precisam de partidas reais. Não há servidor público, reconexão ou convite por código. Consulte docs/multiplayer.md para criar a sala.

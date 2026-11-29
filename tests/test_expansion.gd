@@ -18,19 +18,13 @@ func run() -> void:
 	s.start("british",200,0,13,"standard",[{"type":"human","continent":5,"color_id":4},{"type":"human","continent":3,"color_id":1}])
 	check(s.entities[0].pos==Vector2(s.rules.opening.bases[0][0],s.rules.opening.bases[0][1]) and not s.is_water(s.entities[0].pos),"Random land position controls start")
 	check(s.players[0].color_id==4,"Selected color persists")
-	check(s.deposits.any(func(d): return d.resource=="litio"),"New materials exist from start")
-	var copper: Dictionary=s.deposits.filter(func(d): return d.resource=="cobre")[0]
-	var worker: Dictionary=s.entities[1]
-	worker.pos=copper.pos
-	s.command([worker.id],"gather",copper.id)
-	s.gather_tick(worker,10)
-	check(worker.cargo==0 and worker.action=="idle","Unknown mineral cannot be gathered")
-	check(s.snapshot_for(0).deposits.any(func(d): return d.id==copper.id and d.resource=="desconhecido"),"Snapshot hides unknown mineral identity")
+	# 0.9: na Terra os materiais novos não são jazidas; a descoberta libera a extratora.
+	check(not s.deposits.any(func(d): return d.resource=="litio"),"New materials are not map deposits")
+	check(not s.knows("cobre",0) and "extract_cobre" not in s.available_buildings(0),"Unknown material cannot be extracted")
+	s.players[0].era=2
 	s.players[0].techs.append("identify_cobre")
-	s.command([worker.id],"gather",copper.id)
-	s.gather_tick(worker,10)
-	check(worker.cargo>0,"Identified mineral can be gathered")
-	check(s.snapshot_for(1).deposits.any(func(d): return d.id==copper.id and d.resource=="desconhecido"),"Discovery belongs to the correct civilization")
+	check(s.knows("cobre",0) and "extract_cobre" in s.available_buildings(0),"Identified material can be extracted")
+	check(not s.knows("cobre",1),"Discovery belongs to the correct civilization")
 	abundant(s)
 	s.players[0].era=13
 	var workshop: Dictionary=s.spawn("workshop",0,Vector2(3000,4000),true)

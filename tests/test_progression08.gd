@@ -82,10 +82,16 @@ func run() -> void:
 	check(s.launch_reason(0,"orbit",crew.map(func(e): return e.id),manifest)=="","AI manifest accounts for workers' existing resource loads")
 	check(s.launch(0,"orbit",crew.map(func(e): return e.id),manifest),"Loaded workers can launch without discarding their resources")
 	s.players[0].techs.append("identify_petroleo")
-	var oil: Dictionary=s.deposits.filter(func(d): return d.resource=="petroleo")[0]
-	var shore: Vector2=s.closest_domain(oil.pos,false)
-	var builder: Dictionary=s.spawn("worker",0,shore)
-	check(s.build("oil_platform",oil.pos,builder.id),"Offshore oil platform placement accepted")
+	# 0.9: a plataforma não depende de jazida; fica na água ao alcance de um Porto.
+	var shore: Vector2=s.shore_near(base,40000)
+	var dock: Dictionary=s.spawn("dock",0,shore,true)
+	var sea:=Vector2.INF
+	for ring in [130.0,180.0,230.0,280.0]:
+		for step in range(24):
+			var point: Vector2=dock.pos+Vector2.from_angle(step*TAU/24)*ring
+			if not sea.is_finite() and s.can_build("oil_platform",point) and s.place_reason("oil_platform",point,0)=="": sea=point
+	var builder: Dictionary=s.spawn("worker",0,s.closest_domain(sea,false))
+	check(s.build("oil_platform",sea,builder.id),"Offshore oil platform placement accepted")
 	var platform: Dictionary=s.entities.filter(func(e): return e.kind=="oil_platform")[0]
 	for i in range(600): s.unit_tick(builder,.1)
 	check(platform.construction>=1,"Worker can complete platform from the shore")

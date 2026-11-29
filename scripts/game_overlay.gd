@@ -22,6 +22,17 @@ func unknown_badges(sim, map_size: Vector2) -> void:
 		draw_arc(p, 10, 0, TAU, 20, Color("c9b27a"), 1.5, true)
 		draw_string(font, p + Vector2(-4, 5), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("f0e3bb"))
 
+## Extratora parada por falta de comida: um "!" sobre o prédio, sem precisar selecioná-lo.
+func starved_badges(sim) -> void:
+	var reach: float = game.view.zoom * 20.0 * 1.3
+	for e in sim.entities:
+		if e.owner != 0 or not e.get("starved", false) or e.hp <= 0 or e.pos.distance_to(game.view.focus) > reach: continue
+		var p: Vector2 = game.view.screen_position(e.pos, 4.2)
+		if not game.world_hit(p): continue
+		draw_circle(p, 11, Color(0.16, 0.05, 0.04, 0.86))
+		draw_arc(p, 11, 0, TAU, 20, Color("e8875c"), 1.5, true)
+		draw_string(font, p + Vector2(-3, 6), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("ffd9c7"))
+
 func _draw() -> void:
 	if game == null:
 		return
@@ -47,6 +58,7 @@ func _draw() -> void:
 	if not game.playing:
 		return
 	unknown_badges(sim, map_size)
+	starved_badges(sim)
 	for effect in sim.effects:
 		var origin: Vector2=game.view.screen_position(effect.from,effect.get("from_height",1))
 		var target: Vector2=game.view.screen_position(effect.to,effect.get("to_height",1))

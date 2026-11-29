@@ -2,7 +2,7 @@ param([switch]$Long)
 $ErrorActionPreference = 'Stop'
 $gameRoot = Split-Path -Parent $PSScriptRoot
 $engine = Join-Path (Split-Path -Parent $gameRoot) 'horizontes\tools\godot\Godot_v4.6-stable_win64_console.exe'
-$tests = @('test_epochs', 'test_epoch_systems', 'test_epoch_roster', 'test_release_systems', 'test_earth08', 'test_progression08', 'test_expansion', 'test_expansion_balance', 'test_expansion_ui', 'test_expansion_network', 'test_expansion_economy', 'test_version_notice')
+$tests = @('test_epochs', 'test_epoch_systems', 'test_epoch_roster', 'test_release_systems', 'test_earth08', 'test_progression08', 'test_expansion', 'test_expansion_balance', 'test_expansion_ui', 'test_expansion_network', 'test_expansion_economy', 'test_version_notice', 'test_extraction09')
 if ($Long) { $tests += 'test_campaign08' }
 foreach ($testName in $tests) {
     $testLog = Join-Path $gameRoot "captures\$testName-release.log"
@@ -15,4 +15,4 @@ foreach ($testName in $tests) {
     }
     Write-Host "$testName : OK"
 }
-Write-Host 'Verificacao da versao 0.8 concluida.'
+Write-Host 'Verificacao da versao 0.9 concluida.'

@@ -5,7 +5,7 @@ signal match_started
 signal connection_closed(reason: String)
 signal notice_changed
 const PORT := 24860
-const VERSION := 8
+const VERSION := 9
 var sim
 var peer: ENetMultiplayerPeer
 var active := false
@@ -258,6 +258,9 @@ func execute_order(owner_id: int, operation: String, args: Array) -> bool:
 		"produce":
 			if args.size()!=2 or not owns(owner_id,args[0]) or not args[1] is String: return false
 			return sim.produce(args[0],args[1])
+		"level":
+			if args.size()!=1 or not owns(owner_id,args[0]): return false
+			return sim.level_up(args[0])
 		"repeat":
 			if args.size()!=2 or not owns(owner_id,args[0]) or not args[1] is bool: return false
 			return sim.set_repeat(args[0],args[1])

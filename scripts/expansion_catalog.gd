@@ -25,7 +25,7 @@ const PRODUCTS := {"bronze":"Bronze","aco":"Aço","gasolina":"Gasolina","alumini
 const COLONY_COSTS := {
 	"smelter":{"aco":30,"regolito":40},"refinery":{"aco":40,"regolito":40},
 	"electronics":{"aco":50,"compostos":30},"recycler":{"aco":50,"computadores":10},
-	"tower":{"aco":30,"regolito":60},"wall":{"regolito":25},"barracks":{"aco":40,"regolito":60},"factory":{"aco":80,"compostos":40}
+	"tower":{"aco":30,"regolito":60},"solar_panel":{"aluminio":20,"pecas":20},"wall":{"regolito":25},"barracks":{"aco":40,"regolito":60},"factory":{"aco":80,"compostos":40}
 }
 const STRUCTURES := {
 	"forester":["Bosque cultivado",1,{"madeira":100,"pedra":30},"Replanta árvores e fornece 12 madeira a cada 15 segundos. Produção renovável; pode ser destruído."],

@@ -1,0 +1,31 @@
+{
+  "cycle": 20,
+  "radius": 420,
+  "dock_radius": 320,
+  "deposit_reach": 220,
+  "yield": [8, 12, 16],
+  "food_per_level": 4,
+  "energy_per_extra_level": 1,
+  "extractor_cost": {"madeira": 110, "pedra": 60},
+  "level_costs": [
+    {"madeira": 120, "pedra": 80},
+    {"madeira": 200, "ferro": 120, "ouro": 60}
+  ],
+  "colony_level_costs": [
+    {"aco": 40, "pecas": 20},
+    {"aco": 80, "compostos": 30}
+  ],
+  "repeat_by_default": ["smelter", "refinery", "electronics"],
+  "industry": {
+    "era": 8,
+    "energy": 2,
+    "unpowered_speed": 0.5,
+    "kinds": ["smelter", "refinery", "electronics", "factory", "cyber_factory"]
+  },
+  "generators": {
+    "water_wheel": {"name": "Roda d'água", "era": 4, "output": 4, "shore": true, "cost": {"madeira": 140, "pedra": 40}, "description": "Gera 4 de energia. Só junto a rio, lago ou costa."},
+    "windmill": {"name": "Moinho de vento", "era": 5, "output": 3, "cost": {"madeira": 160, "pedra": 60}, "description": "Gera 3 de energia em qualquer terreno."},
+    "coal_plant": {"name": "Usina a carvão", "era": 8, "output": 12, "burn": {"carvao": 4}, "cost": {"pedra": 200, "ferro": 150}, "description": "Gera 12 de energia queimando 4 de carvão mineral a cada 20 segundos. Sem carvão, não gera."},
+    "solar_panel": {"name": "Placa solar", "era": 11, "output": 8, "cost": {"ferro": 120, "ouro": 80}, "description": "Gera 8 de energia sem insumo."}
+  }
+}

@@ -37,11 +37,8 @@ func run() -> void:
 			var nearby: Array=s.deposits.filter(func(d): return d.resource==resource and not s.is_water(d.pos) and d.pos.distance_to(origin)<=360)
 			check(not nearby.is_empty(),"Equal accessible opening "+resource)
 			if not nearby.is_empty(): check(absf(nearby[0].pos.distance_to(origin)-[200,240,280,310,330][s.rules.resources.find(resource)])<1,"Same opening distance for all players")
-		for resource in s.Catalog.WORLDS.earth.resources:
-			if resource=="petroleo": continue
-			check(s.deposits.any(func(d): return d.resource==resource and not s.is_water(d.pos) and d.pos.distance_to(origin)<=610),"Nearby advanced resource "+resource)
-	check(s.deposits.filter(func(d): return d.resource=="petroleo").size()==6,"Coastal oil for all players")
-	check(s.deposits.filter(func(d): return d.resource=="petroleo").all(func(d): return s.is_water(d.pos)),"Oil is offshore")
+	# 0.9: materiais avançados e petróleo vêm de extratoras, não de jazidas.
+	check(not s.deposits.any(func(d): return d.resource in s.Catalog.MATERIALS),"Earth only has the five basic deposits")
 	check(s.deposits.filter(func(d): return d.get("source","")!="fish" and d.resource!="petroleo").all(func(d): return not s.is_water(d.pos)),"All terrestrial resources are on land")
 	check(s.deposits.size()>450,"Resources distributed beyond starting bases")
 	var enclosure: Vector2=s.entities[0].pos+Vector2(0,430)

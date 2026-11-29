@@ -1,6 +1,9 @@
 extends "res://scripts/epoch_simulation.gd"
 const Catalog=preload("res://scripts/expansion_catalog.gd")
+const Extraction=preload("res://scripts/extraction_system.gd")
 var world_id:="earth"
+## Energia por jogador neste território: {dono: {"supply", "demand"}}.
+var energy_state: Dictionary={}
 var coordinator
 var colonies: Dictionary={}
 var voyages: Array=[]
@@ -26,6 +29,7 @@ func separate_units(delta: float) -> void:
 func _init() -> void:
 	super()
 	Catalog.install(self)
+	Extraction.install(self)
 
 func universe():
 	return self if coordinator==null else coordinator.get_ref()
@@ -94,24 +98,10 @@ func start(civ: String="british",limit: int=200,first: int=0,last: int=13,profil
 		if first>=13:
 			p.milestones.satellite=true
 			p.milestones.internet=true
+	energy_state.clear()
 	if world_id=="earth":
-		# Equal deposits around each random start, with independently randomized directions and distances.
-		for base in rules.opening.bases:
-			var origin:=Vector2(base[0],base[1])
-			for index in range(Catalog.WORLDS.earth.resources.size()):
-				var resource: String=Catalog.WORLDS.earth.resources[index]
-				var pos:=origin+Vector2.from_angle(index*TAU/12+random.randf_range(-.10,.10))*520
-				if resource=="petroleo":
-					var coast:=shore_near(origin,maxf(rules.world.width,rules.world.height))
-					pos=closest_domain(coast,true) if coast.is_finite() else Vector2.INF
-				elif is_water(pos): pos=closest_domain(pos,false)
-				if pos.is_finite(): add_deposit(resource,pos)
-		for index in range(900):
-			var point:=Vector2(random.randf_range(100,rules.world.width-100),random.randf_range(100,rules.world.height-100))
-			if is_water(point) or deposits.any(func(d): return d.pos.distance_to(point)<150): continue
-			var resource: String=Catalog.WORLDS.earth.resources[index%12]
-			if resource=="petroleo": continue
-			add_deposit(resource,point)
+		# 0.9: a Terra só tem os cinco recursos básicos. Os materiais avançados vêm de
+		# descoberta na Universidade e de extratoras (extraction_system.gd), não de jazidas.
 		# Every sizeable unoccupied island offers an economic reason to send a boat.
 		for polygon in geography.polygons:
 			var center:=Vector2.ZERO
@@ -137,7 +127,7 @@ func gather_tick(e: Dictionary,delta: float) -> void:
 	var d:=find_deposit(e.target)
 	if not d.is_empty() and (not knows(d.resource,e.owner) or d.resource=="petroleo"):
 		e.action="idle"
-		if e.owner==0: message="Pesquise a prospecção na cidade." if d.resource!="petroleo" else "Petróleo exige plataforma na costa."
+		if e.owner==0: message="Descubra este material na Universidade." if d.resource!="petroleo" else "Petróleo exige plataforma na costa."
 		return
 	super.gather_tick(e,delta)
 
@@ -221,8 +211,9 @@ func complete_task(e: Dictionary,job: Dictionary) -> void:
 
 func available_buildings(owner_id: int) -> Array:
 	var result:=super.available_buildings(owner_id)
-	if world_id=="earth": return result.filter(func(id): return id not in ["habitat","orbital_garden","extractor","shipyard"])
-	return result.filter(func(id): return id in ["habitat","orbital_garden","extractor","smelter","electronics","refinery","recycler","shipyard","fusion_forge","tower","wall","barracks","factory"])
+	# Extratora só aparece depois de o material ser descoberto na Universidade.
+	if world_id=="earth": return result.filter(func(id): return id not in ["habitat","orbital_garden","extractor","shipyard"] and (not buildings[id].has("extracts") or knows(buildings[id].extracts,owner_id)))
+	return result.filter(func(id): return id in ["habitat","orbital_garden","extractor","solar_panel","smelter","electronics","refinery","recycler","shipyard","fusion_forge","tower","wall","barracks","factory"])
 
 func available_units(b: Dictionary) -> Array:
 	if b.kind=="habitat": return ["worker"]
@@ -230,8 +221,36 @@ func available_units(b: Dictionary) -> Array:
 
 func can_build(kind: String,pos: Vector2,ignore_ids: Array=[]) -> bool:
 	if kind=="oil_platform":
-		return is_water(pos) and closest_domain(pos,false,3).distance_to(pos)<100 and deposits.any(func(d): return d.resource=="petroleo" and d.pos.distance_to(pos)<240) and not entities.any(func(e): return e.building and e.id not in ignore_ids and e.pos.distance_to(pos)<110)
+		# Sem jazida: basta água junto à costa. O Porto próximo é conferido em place_reason, que conhece o dono.
+		return pos.is_finite() and is_water(pos) and closest_domain(pos,false,3).distance_to(pos)<100 and not entities.any(func(e): return e.building and e.hp>0 and e.id not in ignore_ids and e.pos.distance_to(pos)<110)
 	return super.can_build(kind,pos,ignore_ids)
+
+## Regras que dependem do dono: material descoberto, cidade ou Porto no raio, uma por âncora.
+func place_reason(kind: String,pos: Vector2,owner_id: int) -> String:
+	return Extraction.place_reason(self,kind,pos,owner_id)
+
+func build(kind: String,pos: Vector2,worker_id: int) -> bool:
+	if remote_order.is_valid(): return super.build(kind,pos,worker_id)
+	var worker:=find_entity(worker_id)
+	if worker.is_empty(): return false
+	var reason:=place_reason(kind,pos,worker.owner)
+	if reason!="":
+		if worker.owner==0: message=reason
+		return false
+	var anchor:=Extraction.anchor_for(self,kind,pos,worker.owner) if buildings.get(kind,{}).has("extracts") and world_id=="earth" else {}
+	var known:=next_id
+	if not super.build(kind,pos,worker_id): return false
+	if not anchor.is_empty():
+		for e in entities:
+			if e.id>=known and e.kind==kind and e.owner==worker.owner: e.city=anchor.id
+	return true
+
+func level_up(building_id: int) -> bool:
+	if remote_order.is_valid(): return remote_order.call("level",[building_id])
+	return Extraction.level_up(self,building_id)
+
+func building_tick(e: Dictionary,delta: float) -> void:
+	super.building_tick(e,delta*Extraction.work_speed(self,e))
 
 func local_population(owner_id: int,include_queue: bool=true) -> int:
 	var total:=super.population(owner_id,include_queue)
@@ -383,19 +402,16 @@ func local_tick(delta: float) -> void:
 		if b.kind=="forester" and not b.has("repeat_recipe"):
 			b.repeat_production=true
 			b.repeat_recipe="forest"
+		# 0.9: fundição, refinaria e eletrônica de jogador humano repetem a receita por padrão; ele
+		# desliga se quiser. A IA escolhe receita a cada vez, e o habitat não pode prender a fila.
+		if b.kind in Extraction.rules().repeat_by_default and b.owner not in ai_players and not b.has("repeat_production"): b.repeat_production=true
 		if b.building and b.get("repeat_production",false) and b.tasks.is_empty() and b.get("repeat_recipe","")!="":
 			if recipe_reason(b.repeat_recipe,b)=="": produce(b.id,b.repeat_recipe)
-		if b.kind in ["oil_platform","extractor"]:
-			for d in deposits:
-				if d.remaining>0 and d.pos.distance_to(b.pos)<220 and knows(d.resource,b.owner) and (b.kind!="oil_platform" or d.resource=="petroleo"):
-					var amount:=minf(d.remaining,1.0)
-					d.remaining-=amount
-					players[b.owner].resources[d.resource]+=amount
-					break
 		if b.kind=="farm_drone":
 			if entities.any(func(f): return f.owner==b.owner and f.kind=="farm" and f.pos.distance_to(b.pos)<260) and players[b.owner].resources.baterias>=.02:
 				players[b.owner].resources.baterias-=.02
 				players[b.owner].resources.comida+=2
+	Extraction.tick(self)
 	# Controlled reopening of exhausted deposits, away from occupied building footprints.
 	if world_id=="earth" and elapsed<5400:
 		for d in deposits:
@@ -415,15 +431,18 @@ func ai_tick(side: int=1) -> void:
 
 func ai_place(side: int,kind: String,workers: Array,base: Vector2) -> bool:
 	if kind!="oil_platform": return super.ai_place(side,kind,workers,base)
-	var candidates: Array=deposits.filter(func(d): return d.resource=="petroleo" and d.remaining>0)
-	candidates.sort_custom(func(a,b): return a.pos.distance_squared_to(base)<b.pos.distance_squared_to(base))
+	# A plataforma fica na água, ao alcance de um Porto próprio que ainda não tenha uma.
 	var builders: Array=workers.filter(func(e): return e.action not in ["build","staff"] and e.aboard<0)
-	if candidates.is_empty() or builders.is_empty() or not ai_affords(side,cost(kind,side)): return false
-	for d in candidates:
-		if can_build(kind,d.pos): return build(kind,d.pos,builders[0].id)
+	if builders.is_empty() or not ai_affords(side,cost(kind,side)): return false
+	for dock in entities.filter(func(e): return e.owner==side and e.kind=="dock" and e.hp>0 and e.construction>=1):
+		for ring in [140.0,200.0,260.0]:
+			for step in range(16):
+				var point: Vector2=dock.pos+Vector2.from_angle(step*TAU/16)*ring
+				if can_build(kind,point) and place_reason(kind,point,side)=="": return build(kind,point,builders[0].id)
 	return false
 
 func ai_gather_materials(side: int) -> void:
+	if world_id=="earth": return # 0.9: na Terra os materiais vêm de extratoras, não de jazidas.
 	var workers: Array=entities.filter(func(e): return e.owner==side and e.kind=="worker" and e.aboard<0 and e.action not in ["build","staff","repair"] and not e.get("expedition_reserved",false))
 	if world_id=="earth": workers=workers.slice(workers.size()-mini(8,workers.size()/3)) if workers.size()>=10 else []
 	var choices: Array=deposits.filter(func(d): return d.remaining>0 and knows(d.resource,side) and d.resource!="petroleo" and (world_id!="earth" or d.resource in Catalog.MATERIALS and players[side].resources.get(d.resource,0)<400) and not is_water(d.pos))
@@ -454,11 +473,20 @@ func expansion_ai(side: int) -> void:
 			var needed: bool=r.has("milestone") or r.out.keys().any(func(key): return players[side].resources[key]<(360 if key in ["aco","aluminio","computadores","propelente","compostos"] else 160))
 			if recipe=="fleet": needed=own.filter(func(e): return e.kind=="colony_assault").size()<6
 			if needed and recipe_reason(recipe,b)=="": produce(b.id,recipe); break
+	# Melhora extratoras quando paga o nível e a energia do território comporta mais um.
+	var meter: Dictionary=energy_state.get(side,{"supply":0,"demand":0})
+	var spare: int=meter.supply-meter.demand
+	for b in own:
+		if spare<=0: break
+		if b.building and b.construction>=1 and Extraction.is_extractor(self,b.kind) and not Extraction.level_cost(self,b).is_empty() and ai_affords(side,Extraction.level_cost(self,b)) and level_up(b.id): spare-=1
 	if not workers.is_empty() and workers.filter(func(e): return e.action=="build").size()<2:
 		var base: Vector2=Vector2(rules.opening.bases[side][0],rules.opening.bases[side][1])
-		var choices: Array=["forester","smelter","oil_platform","refinery","electronics","recycler","launch_center","fusion_forge"] if world_id=="earth" else ["orbital_garden","smelter","refinery","recycler","electronics","shipyard","fusion_forge"]
+		var mines: Array=buildings.keys().filter(func(id): return id.begins_with("extract_"))
+		var choices: Array=(["forester","smelter"]+mines+["windmill","water_wheel","coal_plant","solar_panel","oil_platform","refinery","electronics","recycler","launch_center","fusion_forge"]) if world_id=="earth" else ["orbital_garden","solar_panel","smelter","refinery","recycler","electronics","shipyard","fusion_forge"] # placa solar cedo: sem energia a indústria colonial anda na metade da velocidade
 		for id in choices:
 			if id not in available_buildings(side) or own.any(func(b): return b.kind==id): continue
+			# Gerador só onde falta energia: num território sem indústria ele só atrasaria a base.
+			if Extraction.is_generator(self,id) and meter.supply>=meter.demand: continue
 			if ai_place(side,id,workers.filter(func(w): return not w.get("expedition_reserved",false)),base): break
 	if players[side].era>=13: ai_expedition(side,workers)
 	if is_colony():
@@ -556,6 +584,7 @@ func snapshot_for(viewer: int) -> Dictionary:
 	var state:=super.snapshot_for(viewer)
 	state.world_id=world_id
 	state.deposit_revision=deposit_revision
+	state.energy=energy_state.get(viewer,{"supply":0,"demand":0}).duplicate()
 	for d in state.deposits:
 		if not knows(d.resource,viewer): d.resource="desconhecido"
 	if coordinator==null:
@@ -575,6 +604,7 @@ func apply_snapshot(state: Dictionary,first: bool=false) -> void:
 	world_id=state.get("world_id","earth")
 	if world_id!="earth": rules.navigation.water_y=-100
 	deposit_revision=state.get("deposit_revision",0)
+	energy_state={0:state.get("energy",{"supply":0,"demand":0})}
 	super.apply_snapshot(state,first)
 	if state.has("colonies"):
 		for id in state.colonies:

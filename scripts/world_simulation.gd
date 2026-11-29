@@ -1139,7 +1139,7 @@ func save_match(path: String = "user://partida.hzn") -> bool:
 	if file == null:
 		message = "Não foi possível salvar."
 		return false
-	var payload := {"version": 5, "players": players, "entities": entities, "deposits": deposits, "elapsed": elapsed, "next_id": next_id, "mode": mode, "limit": population_limit, "initial": initial_era, "end": end_era, "winner": winner, "formation": formation, "random_state": random.state, "ai_clock": ai_clock, "raid_clock": raid_clock, "ai_build_clock": ai_build_clock, "ai_states":ai_states, "ai_players":ai_players, "world":rules.world, "bases":rules.opening.bases, "fog": fog_enabled, "seen": seen}
+	var payload := {"version": 6, "players": players, "entities": entities, "deposits": deposits, "elapsed": elapsed, "next_id": next_id, "mode": mode, "limit": population_limit, "initial": initial_era, "end": end_era, "winner": winner, "formation": formation, "random_state": random.state, "ai_clock": ai_clock, "raid_clock": raid_clock, "ai_build_clock": ai_build_clock, "ai_states":ai_states, "ai_players":ai_players, "world":rules.world, "bases":rules.opening.bases, "fog": fog_enabled, "seen": seen}
 	payload.merge(save_extra())
 	file.store_var(payload,false)
 	message = "Partida salva. F9 carrega o último salvamento."
@@ -1153,7 +1153,7 @@ func load_match(path: String = "user://partida.hzn") -> bool:
 	if file == null:
 		return false
 	var payload = file.get_var(false)
-	if not payload is Dictionary or payload.get("version", 0) != 5:
+	if not payload is Dictionary or payload.get("version", 0) != 6:
 		message = "Salvamento incompatível."
 		return false
 	var required := ["players", "entities", "deposits", "elapsed", "next_id", "mode", "limit", "initial", "end", "winner", "formation", "random_state", "ai_clock", "raid_clock", "ai_build_clock"]

@@ -18,9 +18,10 @@ func run() -> void:
 		var origin: Vector2=s.entities[side*2].pos
 		for resource in s.rules.resources:
 			check(s.deposits.any(func(d): return d.resource==resource and d.pos.distance_to(origin)<420),"Essential resource reachable on each continent: "+resource)
+		# 0.9: acesso igual aos materiais vem da regra (descoberta + extratora por cidade), não de jazidas.
 		for resource in Catalog.WORLDS.earth.resources:
-			if resource=="petroleo": continue
-			check(s.deposits.any(func(d): return d.resource==resource and d.pos.distance_to(origin)<=610),"Equal discoverable ore access: "+resource)
+			check(not s.deposits.any(func(d): return d.resource==resource),"No map deposit for extracted material: "+resource)
+			check(not s.knows(resource,side),"Every civilization starts without the discovery: "+resource)
 	s.players[0].era=13
 	for key in s.players[0].resources: s.players[0].resources[key]=10000
 	s.players[0].milestones.cart=true

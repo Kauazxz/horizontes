@@ -13,7 +13,9 @@ func run() -> void:
 	for entry in [["launch_center",Vector2(0,170)],["electronics",Vector2(170,0)],["refinery",Vector2(-170,0)],["smelter",Vector2(0,-170)],["recycler",Vector2(170,170)]]: s.spawn(entry[0],1,origin+entry[1],true)
 	s.rebuild_navigation()
 	var reached:=false
-	for i in range(900):
+	# Limite em segundos de jogo. Medido: 890 s na 0.8 e 915 s na 0.9.1, onde a indústria colonial
+	# anda na metade da velocidade até a placa solar da base ficar pronta.
+	for i in range(960):
 		s.tick(1)
 		if i%120==0: print("AI expansion t=",s.elapsed," worlds=",s.colonies.keys()," milestones=",s.players[1].milestones)
 		var mars=s.territory("mars")

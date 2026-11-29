@@ -36,7 +36,59 @@ func rocket(parent: Node,pos: Vector3,owner_id: int,scale_value: float=1.0) -> v
 		var node:=shape(group,fin,Vector3(sin(angle*PI/2)*.5,.6,cos(angle*PI/2)*.5),sim.player_color(owner_id))
 		node.rotation.y=angle*PI/2
 
+## Extratoras e geradores: silhueta própria por função, minério na cor do material e marca na cor do jogador.
+func utility_model(e: Dictionary) -> Node3D:
+	var node:=Node3D.new()
+	var team: Color=sim.player_color(e.owner)
+	var def: Dictionary=sim.buildings[e.kind]
+	var wood:=Color("7d6a52")
+	var dark:=Color("4b4336")
+	if def.has("extracts"):
+		var ore:=Color(Catalog.MATERIALS[def.extracts].color)
+		block(node,Vector3(0,.06,0),Vector3(4,.12,4),Color("5d5343"))
+		block(node,Vector3(-.9,.7,-.6),Vector3(1.8,1.4,1.6),wood)
+		block(node,Vector3(-.9,1.5,-.6),Vector3(2.0,.2,1.8),team)
+		for x in [.5,1.5]:
+			for z in [.2,1.2]: block(node,Vector3(x,1.4,z),Vector3(.14,2.8,.14),dark)
+		block(node,Vector3(1,2.9,.7),Vector3(1.3,.2,1.3),dark)
+		block(node,Vector3(1,3.25,.7),Vector3(.55,.5,.55),ore)
+		for pile in [Vector3(-1.2,.3,1.3),Vector3(-.5,.25,1.5),Vector3(-.9,.2,.9)]: block(node,pile,Vector3(.6,.5,.6),ore)
+	else:
+		match e.kind:
+			"windmill":
+				block(node,Vector3(0,1.6,0),Vector3(1.1,3.2,1.1),Color("b9ab8f"))
+				block(node,Vector3(0,3.4,0),Vector3(1.3,.4,1.3),team)
+				block(node,Vector3(0,3.0,.7),Vector3(3.4,.22,.08),Color("e8dfc8"))
+				block(node,Vector3(0,3.0,.7),Vector3(.22,3.4,.08),Color("e8dfc8"))
+			"water_wheel":
+				block(node,Vector3(-.6,.8,0),Vector3(2,1.6,2),wood)
+				block(node,Vector3(-.6,1.7,0),Vector3(2.2,.2,2.2),team)
+				block(node,Vector3(1.3,.05,0),Vector3(1.2,.1,2.8),Color("4d8fb3"))
+				var wheel:=CylinderMesh.new()
+				wheel.top_radius=1.2
+				wheel.bottom_radius=1.2
+				wheel.height=.35
+				shape(node,wheel,Vector3(1.3,1.15,0),Color("5a4632")).rotation.z=PI/2
+			"coal_plant":
+				block(node,Vector3(0,1.1,0),Vector3(3.4,2.2,2.6),Color("6d5a4e"))
+				block(node,Vector3(0,2.3,0),Vector3(3.5,.2,2.7),team)
+				for x in [-.9,.9]: block(node,Vector3(x,3.0,-.6),Vector3(.6,3.2,.6),Color("4a3f3a"))
+				block(node,Vector3(1.9,.3,1.5),Vector3(.9,.6,.9),Color("26262b"))
+			_:
+				block(node,Vector3(0,.05,0),Vector3(4,.1,4),Color("5d6a6c"))
+				for x in [-1.0,1.0]:
+					for z in [-1.0,1.0]:
+						block(node,Vector3(x,.35,z),Vector3(.12,.7,.12),dark)
+						var panel:=BoxMesh.new()
+						panel.size=Vector3(1.7,.08,1.5)
+						shape(node,panel,Vector3(x,.75,z),Color("23466e")).rotation.x=-.45
+				block(node,Vector3(0,.2,1.9),Vector3(4,.1,.12),team)
+	flag(node,e.owner)
+	return node
+
 func entity_model(e: Dictionary) -> Node3D:
+	if e.kind!="oil_platform" and (sim.buildings.get(e.kind,{}).has("extracts") or sim.buildings.get(e.kind,{}).has("generates")):
+		return finish_model(utility_model(e),e)
 	if e.kind in Catalog.STRUCTURES or e.kind in ["civil_car","farm_drone","colony_assault"]:
 		var node:=Node3D.new()
 		var team: Color=sim.player_color(e.owner)
