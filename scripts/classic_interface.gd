@@ -40,6 +40,8 @@ const KIND_HINTS:={"earth":"O planeta de verdade, com posições sorteadas em te
 var kind_choice: OptionButton
 var extent_choice: OptionButton
 const CivBuilder=preload("res://scripts/civ_builder.gd")
+var stance_key:=""
+var stance_shown:=""
 var builder_boxes: Dictionary={}
 var builder_points: Label
 
@@ -182,6 +184,16 @@ func refresh_draft() -> void:
 	draft_map.queue_redraw()
 	var per_player: int=int(settings.get("unit_limit",1200))/count
 	draft_caption.text="%s%s  ·  %d unidades para cada um dos %d participantes.\n"%[Geography.KIND_NAMES.get(kind,kind),"" if kind=="earth" else "  ·  "+Geography.SIZE_NAMES.get(size_key,size_key),per_player,count]+draft_caption.text
+
+## O "Próximo passo" seleciona o alvo; na grade nova tudo está na página principal,
+## então só falta abrir a aba certa quando o passo é construir.
+func follow_goal() -> void:
+	var g: Dictionary=Guide.goal(sim)
+	super.follow_goal()
+	if page not in ["queue","attributes"]: page="main"
+	if g.kind in sim.buildings: build_tab=category(g.kind)
+	action_signature=""
+	refresh_ui()
 
 ## Criador de civilização: um interruptor por bônus, agrupados por classe, com o saldo à vista.
 func show_civilization(id: String) -> void:
@@ -546,8 +558,15 @@ func building_actions(e: Dictionary) -> void:
 		recruit.set_meta("population",sim.units[kind].population)
 		set_action_image(recruit,kind,false)
 	if e.kind=="town" and sim.players[0].era<sim.end_era:
-		var advance:=action_button("Avançar era  →",open_goal)
-		advance.tooltip_text="Próxima: "+sim.eras[sim.players[0].era+1].name+"\nConfira os requisitos e recursos."
+		# Com os requisitos cumpridos, um clique avança; sem eles, abre a lista do que falta.
+		var next_era: Dictionary=sim.eras[sim.players[0].era+1]
+		var advance:=action_button("Avançar para "+next_era.name,func():
+			if sim.advance_reason(0)=="": sim.advance_era(0)
+			else: open_goal()
+			action_signature="")
+		var missing: String=sim.advance_reason(0)
+		advance.tooltip_text="Avançar para "+next_era.name+"\nCusto: "+price_text(sim.scaled_cost(next_era.cost,sim.modes[sim.mode].advance_cost))+"\n"+("Requisitos cumpridos: clique para avançar." if missing=="" else missing+"\nClique para ver o que falta.")
+		if missing=="": advance.add_theme_stylebox_override("normal",UI.flat(Color(0.91,0.73,0.39,.18),UI.GOLD,6,Vector2(3,3)))
 	for option in sim.upgrade_options(e):
 		var modernize:=action_button("Modernizar linha\n"+sim.units[option.target].name,func(): sim.research_upgrade(e.id,option.line); action_signature="",sim.line_upgrade_cost(0,option.line,option.target))
 		modernize.tooltip_text+="\nAtualiza todas as unidades da linha, preservando suas melhorias."
@@ -609,8 +628,15 @@ func unit_actions(e: Dictionary) -> void:
 			for id in selected: sim.modernize(id))
 	if sim.definition(e).has("transport_capacity"): action_button("Desembarcar",func(): sim.unload(e.id))
 	var stances: Array=sim.rules.stance_names.keys()
-	var stance:=action_button("Postura: "+sim.rules.stance_names.get(e.stance,str(e.stance)),func():
-		sim.set_stance(selected,stances[(stances.find(e.stance)+1)%stances.size()]); action_signature="")
+	# O que foi pedido por último vale para o rótulo e para o próximo clique: num convidado
+	# de rede a postura da entidade só muda quando o anfitrião responde.
+	if stance_key!=str(selected):
+		stance_key=str(selected)
+		stance_shown=e.stance
+	var stance:=action_button("Postura: "+sim.rules.stance_names.get(stance_shown,str(stance_shown)),func():
+		stance_shown=stances[(stances.find(stance_shown)+1)%stances.size()]
+		sim.set_stance(selected,stance_shown)
+		action_signature="")
 	stance.tooltip_text+="\nClique para trocar a postura da seleção."
 	var formations: Array=sim.rules.formation_names.keys()
 	var formation:=action_button("Formação: "+sim.rules.formation_names.get(sim.formation,str(sim.formation)),func():

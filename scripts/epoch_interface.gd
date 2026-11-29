@@ -170,7 +170,7 @@ func build_quick_help() -> void:
 func toggle_help() -> void:
 	help_panel.visible=not help_panel.visible
 	if help_panel.visible:
-		var topic:=1 if build_kind!="" or page=="build" else (2 if page=="research" else 0)
+		var topic:=2 if build_kind!="" or page=="build" else (3 if page=="research" else 0)
 		help_topic.select(topic)
 		help_text.text=HELP_TOPICS[topic][1]
 

@@ -442,7 +442,7 @@ func build_menu() -> void:
 	field("Adversários", Vector2(0, 112), solo_panel)
 	ai_choice = option(Vector2(0, 134), ["Você + 1 IA  ·  2 jogadores", "Você + 2 IAs  ·  3 jogadores", "Você + 3 IAs  ·  4 jogadores", "Você + 4 IAs  ·  5 jogadores", "Você + 5 IAs  ·  6 jogadores", "Você + 6 IAs  ·  7 jogadores", "Você + 7 IAs  ·  8 jogadores"], solo_panel)
 	ai_choice.size.x = 588
-	solo_note_caption = caption("ATÉ 6 JOGADORES", Vector2(0, 198), solo_panel)
+	solo_note_caption = caption("ATÉ 8 JOGADORES", Vector2(0, 198), solo_panel)
 	solo_note = wrapped(label("Bases separadas e território desconhecido. A partida termina quando resta uma civilização com uma cidade de pé.", Vector2(0, 224), 14, MUTED, solo_panel), Vector2(588, 44))
 	var facts: Array = [[str(sim.eras.size()), "eras de evolução"], ["6", "jogadores por partida"], [str(sim.rules.resources.size()), "recursos básicos"]]
 	for index in range(facts.size()):
@@ -468,7 +468,7 @@ func build_menu() -> void:
 	host_button.position = Vector2(0, 130)
 	join_button = button("Entrar na sala", join_room, friends_panel, Vector2(290, 44))
 	join_button.position = Vector2(298, 130)
-	room_ai = option(Vector2(0, 186), ["Sem IAs", "+ 1 IA", "+ 2 IAs", "+ 3 IAs", "+ 4 IAs", "+ 5 IAs", "+ 6 IAs"], friends_panel)
+	room_ai = option(Vector2(0, 186), ["Sem IAs", "+ 1 IA", "+ 2 IAs", "+ 3 IAs", "+ 4 IAs", "+ 5 IAs", "+ 6 IAs", "+ 7 IAs"], friends_panel)
 	room_ai.size.x = 290
 	room_ai.item_selected.connect(func(index): network.set_ai_count(index))
 	ready_button = CheckButton.new()
@@ -488,7 +488,7 @@ func build_menu() -> void:
 	UI.paint(room_start, "primary")
 	leave_button = button("Sair da sala", func(): network.close(); refresh_lobby(); refresh_network_help(), friends_panel, Vector2(290, 46))
 	leave_button.position = Vector2(298, 452)
-	version_label = label(str(ProjectSettings.get_setting("application/config/name", "Horizontes")) + "  ·  Até 6 jogadores", Vector2(76, 868), 12, MUTED, menu)
+	version_label = label(str(ProjectSettings.get_setting("application/config/name", "Horizontes")) + "  ·  Até 8 jogadores", Vector2(76, 868), 12, MUTED, menu)
 	friends_panel.hide()
 	mark_tabs()
 	refresh_lobby()
@@ -556,7 +556,7 @@ func refresh_lobby() -> void:
 		for member in network.members:
 			lobby_label.text += "\n%s  ·  %s" % [member.name, "Pronto" if member.ready else "Aguardando"]
 		if network.ai_count > 0: lobby_label.text += "\n%d adversários controlados pelo computador" % network.ai_count
-		for i in range(room_ai.item_count): room_ai.set_item_disabled(i, i > 6 - network.members.size())
+		for i in range(room_ai.item_count): room_ai.set_item_disabled(i, i > network.MAX_PLAYERS - network.members.size())
 		room_ai.select(network.ai_count)
 	else:
 		lobby_label.text = "Uma sala para até 8 participantes.\n\nCrie uma sala ou entre na sala de um amigo.\nQuem cria escolhe as regras e inicia a partida."

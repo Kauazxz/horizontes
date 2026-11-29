@@ -87,10 +87,20 @@ func run() -> void:
 				if size_key=="medium" and count==2:
 					resources[kind]=s.deposits.filter(func(d): return d.get("source","")!="fish").size()
 					if kind in ["tournament_islands","small_islands"]: check(s.region_at(starts[0])!=s.region_at(starts[1]),"Each player has an island of their own: "+tag)
-					if kind=="large_islands": check(s.region_at(starts[0])==s.region_at(starts[1]),"Large islands are shared by two players: "+tag)
+					if kind=="large_islands": check(s.region_at(starts[0])!=s.region_at(starts[1]),"Two players on large islands get an island each: "+tag)
+					if kind in Geography.LAND_KINDS: check(s.deposits.any(func(d): return d.pos.y<500),"Resources also reach the top of a land map: "+tag)
 					if kind=="continental": check(s.region_at(starts[0])==s.region_at(starts[1]),"The continent is one landmass: "+tag)
 					check(Geography.overseas(kind)==(kind in Geography.SEA_KINDS),"AI knows whether it needs boats: "+tag)
 	check(resources.highlands>resources.continental and resources.plains<resources.continental,"Highlands are rich and plains are sparse (%d / %d / %d)"%[resources.highlands,resources.continental,resources.plains])
+
+	var shared=match_on({"map_kind":"large_islands","map_size":"medium","seed":5},4)
+	var seats: Array=bases_of(shared)
+	check(shared.region_at(seats[0])==shared.region_at(seats[2]) and shared.region_at(seats[0])!=shared.region_at(seats[1]),"With four players each large island holds a pair")
+	# O limite dividido vale também nos outros mundos.
+	var limited=match_on({"map_kind":"plains","map_size":"tiny","unit_limit":1200},2)
+	var moon=limited.create_territory("moon")
+	check(limited.population_limit==600 and moon.population_limit==600,"Colony worlds share the divided unit limit (%d)"%moon.population_limit)
+	moon.coordinator=null
 
 	# Mesma semente, mesmo mapa; semente diferente, mapa diferente.
 	var first=match_on({"map_kind":"small_islands","map_size":"medium","seed":99},4)

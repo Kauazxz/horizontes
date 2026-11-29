@@ -221,7 +221,8 @@ func start(civ: String = "british", limit: int = 200, first: int = 0, last: int 
 	if geography.kind=="earth": scatter=1400
 	elif geography.kind in Geography.CLASSIC_KINDS: scatter=maxi(40,int(rules.world.width*rules.world.height/1.0e6*2.4*Geography.RICHNESS.get(geography.kind,1.0)))
 	for i in range(scatter):
-		var point := Vector2(random.randf_range(260, rules.world.width - 260), random.randf_range(580, rules.world.height - 240))
+		# Os mapas antigos tinham uma faixa de mar no topo; os novos usam o mapa inteiro.
+		var point := Vector2(random.randf_range(260, rules.world.width - 260), random.randf_range(240.0 if Geography.modern(geography.kind) else 580.0, rules.world.height - 240))
 		if entities.any(func(e): return e.kind == "town" and point.distance_to(e.pos) < 550):
 			continue
 		if Geography.modern(geography.kind) and (is_water(point) or deposits.any(func(d): return d.pos.distance_to(point)<145)): continue
@@ -882,7 +883,9 @@ func tick(delta: float) -> void:
 	for e in entities.duplicate():
 		if e.hp <= 0 or e.aboard >= 0 or players[e.owner].get("eliminated", false):
 			continue
-		e.cooldown = maxf(0, e.cooldown - delta)
+		e.cooldown = e.cooldown - delta
+		# Resíduo de ponto flutuante não pode custar um passo inteiro de espera.
+		if e.cooldown < 0.0001: e.cooldown = 0.0
 		if e.building:
 			building_tick(e, delta)
 			continue

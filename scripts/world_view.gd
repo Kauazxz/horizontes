@@ -247,6 +247,7 @@ func thumbnail(kind: String, era: int, is_building: bool = true) -> Texture2D:
 	var model := entity_model({"kind": kind, "building": is_building, "visual_era": era, "owner": 0})
 	root.add_child(model)
 	model.get_node("SelectionRing").free()
+	if model.has_node("RoleMarker"): model.get_node("RoleMarker").free()
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-48,-28,0)
 	light.light_energy = 1.9
@@ -905,16 +906,17 @@ func sync(delta: float) -> void:
 func crowd_node(node: Node3D, id: int, stride: int, delta: float) -> void:
 	if node.get_meta("stride", 1) != stride:
 		node.set_meta("stride", stride)
-		if not node.has_meta("meshes"):
-			var meshes: Array = []
-			var stack: Array = [node]
-			while not stack.is_empty():
-				var item: Node = stack.pop_back()
-				if item is MeshInstance3D and item.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF: meshes.append(item)
-				stack.append_array(item.get_children())
-			node.set_meta("meshes", meshes)
-		for mesh in node.get_meta("meshes"):
-			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if stride == 1 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# Percorre as malhas a cada troca de modo, sem guardar a lista: a carga do trabalhador
+		# é recriada a cada entrega e uma lista antiga apontaria para malhas já removidas.
+		# "shadow_base" lembra quem projetava sombra antes, para a marca no chão continuar sem.
+		var stack: Array = [node]
+		while not stack.is_empty():
+			var item: Node = stack.pop_back()
+			stack.append_array(item.get_children())
+			if not item is MeshInstance3D: continue
+			if not item.has_meta("shadow_base"): item.set_meta("shadow_base", item.cast_shadow)
+			if item.get_meta("shadow_base") == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF: continue
+			item.cast_shadow = item.get_meta("shadow_base") if stride == 1 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for key in ["animation_player", "horse_player"]:
 			if node.has_meta(key):
 				node.get_meta(key).callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE if stride == 1 else AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL

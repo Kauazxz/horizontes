@@ -48,6 +48,11 @@ func role_material(owner_id: int) -> StandardMaterial3D:
 		role_materials[owner_id]=mat
 	return role_materials[owner_id]
 
+## Partida nova pode trocar as cores: os materiais das marcas são refeitos.
+func reset_world() -> void:
+	role_materials.clear()
+	super.reset_world()
+
 func add_role_marker(node: Node3D,e: Dictionary) -> void:
 	var shape:=role_shape(e.kind)
 	if shape=="" or node.has_node("RoleMarker"): return

@@ -194,6 +194,19 @@ func run() -> void:
 	s.players[0].resources.comida=200
 	seconds(s,1)
 
+	# O resultado não depende do passo da simulação: 20 s em passos de 0,1 s são um ciclo exato.
+	mine.extract_clock=0
+	rig.extract_clock=0
+	s.expansion_clock=1.0
+	s.players[0].resources.cobre=0
+	s.players[0].resources.comida=1000
+	var guard: Dictionary=s.spawn("clubman",0,base+Vector2(140,-200))
+	guard.cooldown=0.8
+	for i in range(8): s.tick(0.1)
+	check(guard.cooldown==0.0,"A 0.8 s cooldown ends in exactly eight 0.1 s steps")
+	for i in range(192): s.tick(0.1)
+	check(stock(s,"cobre")>0 and mine.extract_clock==0,"Twenty seconds in 0.1 s steps complete one extraction cycle")
+
 	# Salvar e carregar.
 	mine.level=2
 	mine.extract_clock=7

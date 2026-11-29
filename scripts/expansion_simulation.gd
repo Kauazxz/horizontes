@@ -299,6 +299,8 @@ func create_territory(id: String):
 	var slots: Array=[]
 	for p in root.players: slots.append({"type":p.type,"name":p.name,"civilization":p.civilization,"color_id":p.color_id,"team":p.team,"traditions":p.traditions})
 	child.start(root.players[0].civilization,population_limit,initial_era,end_era,mode,slots)
+	# O limite de unidades é um só para todos os mundos (start() só aceita os três valores antigos).
+	child.population_limit=root.population_limit
 	child.entities.clear()
 	child.by_id.clear()
 	child.deposits.clear()
@@ -413,9 +415,11 @@ func local_tick(delta: float) -> void:
 		elapsed+=delta
 		return
 	super.tick(delta)
+	# Acumula em vez de reiniciar, com folga para o resíduo de ponto flutuante: assim o bloco
+	# roda uma vez por segundo seja o passo de 0,05 ou de 0,1.
 	expansion_clock-=delta
-	if expansion_clock>0: return
-	expansion_clock=1.0
+	if expansion_clock>0.0001: return
+	expansion_clock=maxf(expansion_clock+1.0,0.5)
 	for b in entities:
 		if b.hp<=0 or b.construction<1: continue
 		if b.kind=="forester" and not b.has("repeat_recipe"):

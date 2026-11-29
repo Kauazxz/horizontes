@@ -65,12 +65,18 @@ static func classic(kind: String, size: Vector2, count: int, rng: RandomNumberGe
 		"large_islands":
 			var groups:=maxi(2,ceili(count/2.0))
 			var radius:=maxf(560.0,minf(short*.23,2.0*short*.30*sin(PI/groups)*.46))
+			var middles: Array=[]
+			var angles: Array=[]
 			for g in range(groups):
 				var angle:=turn+g*TAU/groups
 				var middle:=center+Vector2(cos(angle),sin(angle))*size*.30
 				data.land.append(island(middle,radius,rng))
-				for seat in range(2):
-					if homes.size()<count: homes.append(middle+Vector2.from_angle(angle+PI/2)*radius*(.56 if seat==0 else -.56))
+				middles.append(middle)
+				angles.append(angle)
+			# Um por ilha primeiro, depois o segundo de cada: com dois jogadores cada um tem a sua.
+			for i in range(count):
+				var g: int=i%groups
+				homes.append(middles[g]+Vector2.from_angle(angles[g]+PI/2)*radius*(.56 if i<groups else -.56))
 	for i in range(count):
 		var point: Vector2
 		if not homes.is_empty(): point=homes[i]

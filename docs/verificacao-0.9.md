@@ -258,7 +258,7 @@ vizinhos, e o passo das unidades fora do GDScript ou repartido entre quadros.
   mantém 38400 x 19200.
 - **Limite total de unidades** dividido igualmente: 800, 1200 ou 1600. Com 1200 e
   oito participantes, 150 para cada um.
-- **Criador de civilização por pontos**: saldo de 100 pontos e 66 bônus, sendo 44 por
+- **Criador de civilização por pontos**: saldo de 100 pontos e 68 bônus, sendo 46 por
   classe de unidade (ataque, vida, velocidade, alcance, custo e produção), 7 de
   economia, 3 gerais e as 12 tradições antigas a 8 pontos cada.
 - Menu com a escolha de mapa, tamanho e unidades; a preparação mostra a prévia do
@@ -294,7 +294,7 @@ vizinhos, e o passo das unidades fora do GDScript ou repartido entre quadros.
 
 - O Planalto não tem morros nem penhascos: o jogo não tem relevo. Ele é um mapa só
   de terra com 50% mais recurso espalhado.
-- O criador tem 66 bônus, não cerca de 100, e não tem bônus de população nem de
+- O criador tem 68 bônus, não cerca de 100, e não tem bônus de população nem de
   resistência à conversão.
 - As civilizações históricas mantêm os bônus de antes; a tela mostra quanto eles
   valeriam na tabela do criador.
@@ -310,3 +310,54 @@ vizinhos, e o passo das unidades fora do GDScript ou repartido entre quadros.
 - Equilíbrio dos preços do criador de civilização.
 - Mapa minúsculo com oito participantes: as ilhas se tocam e as bases ficam a
   cerca de 600 unidades; funciona, mas é apertado.
+
+## Segunda revisão independente (HUD, desempenho e regras de partida, 29/11/2026)
+
+Um segundo leitor revisou os três commits dessas etapas. Achou defeitos que os testes
+não tinham pegado; todos os graves e importantes foram corrigidos, com teste:
+
+- **O jogador não conseguia mais avançar de era.** No HUD novo o botão da cidade só
+  abria a lista de requisitos, e a lista levava a uma página que deixou de existir.
+  Agora o botão avança com um clique quando os requisitos estão cumpridos e abre a
+  lista quando não estão. O teste do HUD só conferia a última era; passou a conferir
+  o avanço a partir da era 0. Este registro dizia, mais acima, que "avançar era"
+  estava na página da construção: o botão estava, a função não.
+- **Modo multidão guardava malhas que o jogo remove** (a carga do trabalhador é
+  recriada a cada entrega). Passou a percorrer as malhas a cada troca de modo. O
+  teste novo não reproduziu a falha sem tela, então esta correção não tem teste que
+  falhava antes.
+- **Colônias ignoravam o limite dividido de unidades** e voltavam a 200.
+- **O passo adaptativo mudava as regras**: por resíduo de ponto flutuante, um ataque
+  de 0,8 s levava 0,9 s com passo de 0,1 s, e o bloco de um segundo (extração,
+  geradores, produção contínua) rodava a cada 1,1 s. Corrigidos os dois. Ainda vale:
+  ataques cujo intervalo não é múltiplo de 0,1 s esperam até 0,05 s a mais quando o
+  jogo está no passo lento.
+- **Ilhas grandes com dois jogadores** punham os dois na mesma ilha; agora cada ilha
+  recebe um jogador antes de receber o segundo.
+- **Cor da marca no chão ficava a da partida anterior** quando o jogador trocava de
+  cor; as miniaturas também levavam a marca.
+- **Postura em partida de rede**: o convidado reenviava a mesma postura a cada clique.
+  Corrigido sem teste automático; depende de conexão real para conferir.
+- Menores corrigidos: textos "até 6 jogadores", lista de IAs da sala com sete
+  opções, tópico da ajuda rápida deslocado, recursos ausentes na faixa de cima dos
+  mapas só de terra.
+
+A revisão confirmou sem ressalvas: os caches novos de bônus e definição, o acesso a
+todas as outras ações que existiam antes do HUD novo, o limite de oito em rede, cores
+e salvamento, a geração das bases dentro do mapa e em terra, e a validação que o
+anfitrião aplica à civilização enviada por um convidado.
+
+### Não julgado pela revisão nem verificado por mim
+
+- Se o sorteio de posições na Terra sempre acha oito lugares. Com a semente 42 e a
+  semente padrão achou; outras sementes não foram testadas com oito.
+- Telas de diplomacia e de eras com oito participantes.
+- Espaço para a IA construir nas ilhas de raio mínimo.
+
+### Estado final desta sessão
+
+`tools/test_release.ps1`: 16 testes sem falha — test_epochs, test_epoch_systems,
+test_epoch_roster, test_release_systems, test_earth08, test_progression08,
+test_expansion, test_expansion_balance, test_expansion_ui, test_expansion_network,
+test_expansion_economy, test_version_notice, test_extraction09 (69 verificações),
+test_classic_hud (64), test_match09 (316) e test_civ09 (23).

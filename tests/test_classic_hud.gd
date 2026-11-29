@@ -133,6 +133,41 @@ func run() -> void:
 	check(game.strip_values.cobre.text=="77" and game.strip_values.estanho.text=="?","Discovery replaces '?' with the stock")
 	check(game.strip.size.y>game.ROW+1,"Strip grows to two rows when materials appear")
 
+	# Avançar de era pelo HUD: sem requisitos o botão mostra o que falta; com eles, um clique avança.
+	sim.players[0].era=0
+	for key in sim.players[0].resources: sim.players[0].resources[key]=50000
+	game.selected=[town.id]
+	await settle()
+	check(action("Avançar")!=null,"Town offers the era advance")
+	if sim.advance_reason(0)!="":
+		action("Avançar").emit_signal("pressed")
+		check(game.goal_panel.visible and sim.players[0].era==0,"Without the requirements the button opens the checklist")
+		game.goal_panel.hide()
+	sim.spawn("barracks",0,town.pos+Vector2(-320,320),true)
+	sim.spawn("archery",0,town.pos+Vector2(320,320),true)
+	await settle()
+	check(sim.advance_reason(0)=="","Fixture meets the requirements to advance (%s)"%sim.advance_reason(0))
+	action("Avançar").emit_signal("pressed")
+	check(not sim.players[0].advance.is_empty() or town.tasks.any(func(job): return job.type=="advance"),"One click on the town starts the era advance")
+	game.follow_goal()
+	check(game.page=="main","Following the next step never leaves the grid on a dead page")
+
+	# Modo multidão com trabalhador carregando: a carga muda e as malhas antigas somem.
+	var carrier: Dictionary=sim.spawn("worker",0,town.pos+Vector2(90,-60))
+	carrier.cargo=10
+	carrier.cargo_resource="madeira"
+	game.view.focus=town.pos
+	game.view.sync(0.016)
+	var carrier_node=game.view.entity_nodes.get(carrier.id)
+	check(carrier_node!=null,"Carrier has a model on screen")
+	if carrier_node!=null:
+		game.view.crowd_node(carrier_node,carrier.id,2,0.016)
+		carrier.cargo=0
+		game.view.sync(0.016)
+		await process_frame
+		game.view.crowd_node(carrier_node,carrier.id,1,0.016)
+		check(carrier_node.get_meta("animation_player").callback_mode_process==AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE,"Leaving crowd mode restores the animation even after the cargo meshes were replaced")
+
 	# Placar acima do minimapa.
 	check(game.score_rows.size()==sim.players.size(),"Scoreboard has one row per participant")
 	check(game.score_box.get_global_rect().end.y<=game.minimap_panel.get_global_rect().position.y+1,"Scoreboard sits above the minimap")
