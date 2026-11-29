@@ -242,3 +242,71 @@ O que as medições mostraram:
 Cada item é um trabalho próprio: bonecos de multidão sem esqueleto (malhas
 instanciadas com animação por vértice), busca de alvo por grade em vez de varrer
 vizinhos, e o passo das unidades fora do GDScript ou repartido entre quadros.
+
+## Regras de partida (etapa 0.9.4, 29/11/2026)
+
+### O que mudou
+
+- **Oito participantes** por partida, pessoas e IAs somadas. Oito cores. A sala de
+  rede aceita o anfitrião e mais sete. Versão de rede 10: a 0.8 e as entregas
+  anteriores da 0.9 não entram na mesma sala.
+- **Sete mapas sorteados** além da Terra real: Continental, Mediterrâneo, Planalto,
+  Planície, Ilhas grandes, Ilhas pequenas e Ilhas de torneio. A mesma semente gera
+  o mesmo mapa.
+- **Seis tamanhos**: Minúsculo 4800 x 3600, Pequeno 7200 x 5400, Médio 9600 x 7200,
+  Grande 12000 x 9000, Enorme 15600 x 11700 e Gigantesco 20400 x 15300. A Terra
+  mantém 38400 x 19200.
+- **Limite total de unidades** dividido igualmente: 800, 1200 ou 1600. Com 1200 e
+  oito participantes, 150 para cada um.
+- **Criador de civilização por pontos**: saldo de 100 pontos e 66 bônus, sendo 44 por
+  classe de unidade (ataque, vida, velocidade, alcance, custo e produção), 7 de
+  economia, 3 gerais e as 12 tradições antigas a 8 pontos cada.
+- Menu com a escolha de mapa, tamanho e unidades; a preparação mostra a prévia do
+  mapa com a posição de cada participante.
+
+### Verificado
+
+- `tools/test_release.ps1`: 16 testes sem falha. Novos nesta etapa:
+  `test_match09` (311 verificações) e `test_civ09` (23 verificações).
+- `test_match09` gera os sete mapas em três tamanhos, com 2 e com 8 participantes, e
+  confere em cada um: tamanho, todas as bases em terra e afastadas, os cinco recursos
+  a até 360 de cada base, nenhum recurso de terra dentro d'água, e a forma do mapa
+  (sem água no Planalto e na Planície, mar no meio do Mediterrâneo, água em volta do
+  Continental, uma ilha por jogador nas ilhas pequenas e de torneio, ilha dividida
+  nas ilhas grandes).
+- Também conferido: salvar e carregar com oito participantes e com mapa sorteado; o
+  convidado de rede recebe o mesmo mapa; a divisão do limite de unidades.
+- `test_civ09`: validação do saldo, bônus valendo só para a civilização
+  personalizada, efeito na vida e no custo das unidades, salvar e carregar, e a tela.
+- Fora da bateria: `test_network` (62 verificações com conexões UDP reais no próprio
+  computador), `test_expansion_ai`, `test_compact_ui`, `test_network_ui`,
+  `test_six_economy` e `test_epoch_campaign` sem falha.
+- Na tela: `captures/094-*.png` conferidas (menu, preparação com oito, criador de
+  civilização, mapa de ilhas em jogo).
+
+### Testes antigos alterados
+
+- `test_network`: afirmava que seis participantes enchiam a sala; passou a afirmar oito.
+- `test_lobby`: o seletor de adversários tem sete opções em vez de cinco. As outras
+  12 falhas desse teste (câmera no zoom máximo) já existiam antes desta etapa.
+
+### Diferenças em relação ao Empire Earth 1, assumidas
+
+- O Planalto não tem morros nem penhascos: o jogo não tem relevo. Ele é um mapa só
+  de terra com 50% mais recurso espalhado.
+- O criador tem 66 bônus, não cerca de 100, e não tem bônus de população nem de
+  resistência à conversão.
+- As civilizações históricas mantêm os bônus de antes; a tela mostra quanto eles
+  valeriam na tabela do criador.
+- Os mapas usam formas elípticas; o litoral ganha irregularidade só no desenho.
+
+### Não verificado
+
+- Uma partida inteira jogada em qualquer dos sete mapas novos.
+- IA em mapa de ilhas: ela recebe a instrução de construir porto e transporte, mas
+  não foi observada atravessando o mar nesses mapas.
+- Oito pessoas em rede entre computadores diferentes.
+- Desempenho no mapa Gigantesco com oito participantes em fim de partida.
+- Equilíbrio dos preços do criador de civilização.
+- Mapa minúsculo com oito participantes: as ilhas se tocam e as bases ficam a
+  cerca de 600 unidades; funciona, mas é apertado.

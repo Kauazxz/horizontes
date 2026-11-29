@@ -4,6 +4,80 @@ const STARTS := [Vector2(.20,.25),Vector2(.80,.29),Vector2(.50,.49),Vector2(.29,
 const EARTH_SIZE := Vector2(38400,19200)
 const START_MARGIN := 680.0
 const START_DISTANCE := 4800.0
+## 0.9.4: tipos de mapa aleatório no formato clássico do gênero, além da Terra real.
+const CLASSIC_KINDS := ["continental","mediterranean","highlands","plains","large_islands","small_islands","tournament_islands"]
+const KIND_NAMES := {"earth":"Terra real","continental":"Continental","mediterranean":"Mediterrâneo","highlands":"Planalto","plains":"Planície","large_islands":"Ilhas grandes","small_islands":"Ilhas pequenas","tournament_islands":"Ilhas de torneio"}
+## Só terra, com no máximo mares e lagos internos.
+const LAND_KINDS := ["highlands","plains","mediterranean"]
+## Cada jogador (ou dupla) numa ilha: só se chega ao adversário por mar ou ar.
+const SEA_KINDS := ["large_islands","small_islands","tournament_islands"]
+const SIZES := {"tiny":Vector2(4800,3600),"small":Vector2(7200,5400),"medium":Vector2(9600,7200),"large":Vector2(12000,9000),"huge":Vector2(15600,11700),"gigantic":Vector2(20400,15300)}
+const SIZE_NAMES := {"tiny":"Minúsculo","small":"Pequeno","medium":"Médio","large":"Grande","huge":"Enorme","gigantic":"Gigantesco"}
+## Quanto recurso espalhado fora das bases: o Planalto é rico, a Planície obriga a explorar.
+const RICHNESS := {"highlands":1.5,"plains":0.6}
+
+## Mapas com a abertura nova: uma cabana, recursos iniciais em direções sorteadas e à mesma distância.
+static func modern(kind: String) -> bool:
+	return kind=="earth" or kind in CLASSIC_KINDS
+
+## Mapas em que a IA precisa de porto e transporte para alcançar os outros.
+static func overseas(kind: String) -> bool:
+	return kind in ["islands","continents","earth"] or kind in SEA_KINDS
+
+static func island(center: Vector2, radius: float, rng: RandomNumberGenerator) -> Dictionary:
+	return {"center":center,"radius":Vector2(radius*rng.randf_range(.92,1.12),radius*rng.randf_range(.88,1.05))}
+
+## Gera um dos sete mapas clássicos. As bases saem em anel, com giro sorteado pela semente.
+static func classic(kind: String, size: Vector2, count: int, rng: RandomNumberGenerator, bases: Array, data: Dictionary) -> void:
+	bases.clear()
+	var center:=size*.5
+	var short:=minf(size.x,size.y)
+	var turn:=rng.randf()*TAU
+	var ring:=Vector2(.33,.33)
+	var homes: Array=[]
+	match kind:
+		"continental":
+			data.land.append({"center":center,"radius":size*Vector2(.445,.435)})
+			ring=Vector2(.29,.28)
+		"mediterranean":
+			data.lakes.append({"center":center,"radius":size*Vector2(.19,.16)})
+			for i in range(2):
+				var side:=turn+PI/2+i*PI
+				data.lakes.append({"center":center+Vector2(cos(side),sin(side))*size*Vector2(.20,.17),"radius":size*Vector2(.075,.065)})
+			ring=Vector2(.37,.36)
+		"tournament_islands","small_islands":
+			# Ilha por jogador. O raio mínimo de 430 mantém os cinco recursos iniciais em terra;
+			# em mapa minúsculo com muitos jogadores as ilhas se tocam, como no gênero.
+			var spacing:=2.0*short*.33*sin(PI/maxf(2.0,count))
+			var radius:=maxf(430.0,minf(short*(.16 if kind=="tournament_islands" else .12),spacing*.44))
+			for i in range(count):
+				var angle:=turn+i*TAU/maxi(1,count)
+				var home:=center+Vector2(cos(angle),sin(angle))*size*.33
+				homes.append(home)
+				data.land.append(island(home,radius,rng))
+			if kind=="small_islands":
+				for extra in range(count+4):
+					var spot:=Vector2(rng.randf_range(.08,.92),rng.randf_range(.08,.92))*size
+					var free:=true
+					for shape in data.land:
+						if spot.distance_to(shape.center)<maxf(shape.radius.x,shape.radius.y)+short*.11: free=false
+					if free: data.land.append(island(spot,short*rng.randf_range(.045,.07),rng))
+		"large_islands":
+			var groups:=maxi(2,ceili(count/2.0))
+			var radius:=maxf(560.0,minf(short*.23,2.0*short*.30*sin(PI/groups)*.46))
+			for g in range(groups):
+				var angle:=turn+g*TAU/groups
+				var middle:=center+Vector2(cos(angle),sin(angle))*size*.30
+				data.land.append(island(middle,radius,rng))
+				for seat in range(2):
+					if homes.size()<count: homes.append(middle+Vector2.from_angle(angle+PI/2)*radius*(.56 if seat==0 else -.56))
+	for i in range(count):
+		var point: Vector2
+		if not homes.is_empty(): point=homes[i]
+		else:
+			var angle:=turn+i*TAU/maxi(1,count)
+			point=center+Vector2(cos(angle),sin(angle))*size*ring
+		bases.append([point.x,point.y])
 
 static func coast_distance(data: Dictionary, point: Vector2) -> float:
 	var nearest := INF
@@ -92,6 +166,8 @@ static func generate(kind: String, size: Vector2, count: int, seed_value: int, b
 					if not data.polygon_bins.has(key): data.polygon_bins[key]=[]
 					data.polygon_bins[key].append(index)
 		bases.append_array(random_starts(data,size,count,rng))
+	elif kind in CLASSIC_KINDS:
+		classic(kind,size,count,rng,bases,data)
 	elif kind=="lakes":
 		for i in range(14):
 			var center:=Vector2(rng.randf_range(.12,.88),rng.randf_range(.20,.88))*size
@@ -103,6 +179,7 @@ static func generate(kind: String, size: Vector2, count: int, seed_value: int, b
 static func water(data: Dictionary, point: Vector2, shore: float) -> bool:
 	for lake in data.get("lakes",[]):
 		if ((point-lake.center)/lake.radius).length_squared()<1: return true
+	if data.get("kind","coast") in LAND_KINDS: return false
 	if data.get("kind","coast") in ["coast","lakes"]:
 		if point.y<shore: return true
 		for lake in data.get("lakes",[]):

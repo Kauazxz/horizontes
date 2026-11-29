@@ -32,6 +32,16 @@ var tab_buttons: Dictionary={}
 var build_tab:="civil"
 var score_box: VBoxContainer
 var score_rows: Array=[]
+## 0.9.4: escolhas de partida no padrão clássico.
+const MAP_KINDS: Array=["earth","continental","mediterranean","highlands","plains","large_islands","small_islands","tournament_islands"]
+const MAP_SIZES: Array=["tiny","small","medium","large","huge","gigantic"]
+const SIZE_HINTS:={"tiny":"2 jogadores","small":"até 4","medium":"6 a 8","large":"8","huge":"8, com folga","gigantic":"partida longa"}
+const KIND_HINTS:={"earth":"O planeta de verdade, com posições sorteadas em terra firme.","continental":"Quase tudo terra, com mar em volta.","mediterranean":"Muita terra em torno de um mar interno.","highlands":"Só terra e muito recurso espalhado.","plains":"Só terra e pouco recurso: é preciso explorar.","large_islands":"Ilhas grandes divididas por duplas; expansão por mar ou ar.","small_islands":"Uma ilha pequena para cada um e várias desabitadas.","tournament_islands":"Uma ilha igual para cada um, cercada de água."}
+var kind_choice: OptionButton
+var extent_choice: OptionButton
+const CivBuilder=preload("res://scripts/civ_builder.gd")
+var builder_boxes: Dictionary={}
+var builder_points: Label
 
 func build_ui() -> void:
 	super.build_ui()
@@ -96,8 +106,129 @@ func build_ui() -> void:
 		slim.content_margin_bottom=3
 		goal_button.add_theme_stylebox_override(state,slim)
 	progress.custom_minimum_size=Vector2(60,5)
+	build_match_choices()
 	for surface in [menu,result_panel,pause_panel,atlas,draft_panel,stock_panel,journey_panel,goal_panel]: hud.move_child(surface,-1)
 	layout_hud()
+
+## Mapa, tamanho e limite de unidades no menu, no lugar do quadro fixo "Terra ampliada".
+func build_match_choices() -> void:
+	for child in menu_left.get_children():
+		if child is Panel and child.position.is_equal_approx(Vector2(28,490)):
+			var texts: Array=child.get_children().filter(func(item): return item is Label)
+			if texts.size()>=2:
+				texts[0].text="Mapa da partida"
+				texts[1].text="Posições sorteadas a cada partida. Cada povo começa com 1 cabana e 1 trabalhador."
+				texts[1].size.y=20
+			kind_choice=option(Vector2(16,62),MAP_KINDS.map(func(id): return Geography.KIND_NAMES[id]),child)
+			kind_choice.size=Vector2(300,36)
+			extent_choice=option(Vector2(326,62),MAP_SIZES.map(func(id): return "%s  ·  %s"%[Geography.SIZE_NAMES[id],SIZE_HINTS[id]]),child)
+			extent_choice.size=Vector2(222,36)
+			extent_choice.select(2)
+			kind_choice.item_selected.connect(func(_index): refresh_match_choices())
+	for child in menu_left.get_children():
+		if child is Label and child.text.to_lower()=="população": child.text="Unidades na partida"
+	if stat_tiles.size()>1: stat_tiles[1][0].text=str(sim.MAX_PLAYERS)
+	population_choice.clear()
+	for total in sim.UNIT_LIMITS: population_choice.add_item("%d no total"%total)
+	population_choice.select(1)
+	population_choice.tooltip_text="Limite total de unidades da partida, dividido igualmente entre os participantes.\nCom 1200 e 8 participantes, cada um pode ter 150."
+	refresh_match_choices()
+
+func refresh_match_choices() -> void:
+	if kind_choice==null: return
+	var kind: String=MAP_KINDS[maxi(0,kind_choice.selected)]
+	kind_choice.tooltip_text=KIND_HINTS[kind]
+	# A Terra tem tamanho próprio.
+	extent_choice.disabled=kind=="earth" or network.active
+	extent_choice.tooltip_text="A Terra tem tamanho fixo." if kind=="earth" else "Mapas maiores dão mais tempo antes do primeiro encontro."
+
+func match_settings() -> Dictionary:
+	var settings:=super.match_settings()
+	if kind_choice==null: return settings
+	settings.map_kind=MAP_KINDS[maxi(0,kind_choice.selected)]
+	settings.map_size=MAP_SIZES[maxi(0,extent_choice.selected)]
+	settings.unit_limit=sim.UNIT_LIMITS[clampi(population_choice.selected,0,sim.UNIT_LIMITS.size()-1)]
+	# Em ilhas é preciso barco: a era final mínima é a Idade da Pedra.
+	if settings.map_kind in Geography.SEA_KINDS and settings.last<1:
+		settings.last=1
+		last_choice.select(1)
+	return settings
+
+func refresh_lobby() -> void:
+	super.refresh_lobby()
+	if kind_choice==null: return
+	if network.active:
+		kind_choice.select(maxi(0,MAP_KINDS.find(network.settings.get("map_kind","earth"))))
+		extent_choice.select(maxi(0,MAP_SIZES.find(network.settings.get("map_size","medium"))))
+		population_choice.select(maxi(0,sim.UNIT_LIMITS.find(int(network.settings.get("unit_limit",1200)))))
+	kind_choice.disabled=network.active
+	refresh_match_choices()
+
+## Prévia do mapa escolhido na tela de preparação, com as posições sorteadas pela semente atual.
+func refresh_draft() -> void:
+	super.refresh_draft()
+	if draft_map==null or kind_choice==null: return
+	var settings: Dictionary=network.settings if network.active else match_settings()
+	var kind: String=settings.get("map_kind","earth")
+	var size_key: String=settings.get("map_size","medium")
+	var count: int=maxi(2,draft_slots().size())
+	draft_map.custom={}
+	if kind in Geography.CLASSIC_KINDS:
+		var bases: Array=[]
+		var data: Dictionary=Geography.generate(kind,Geography.SIZES[size_key],count,int(settings.get("seed",seed_input.value)),bases)
+		data.size=Geography.SIZES[size_key]
+		data.bases=bases
+		draft_map.custom=data
+	draft_map.queue_redraw()
+	var per_player: int=int(settings.get("unit_limit",1200))/count
+	draft_caption.text="%s%s  ·  %d unidades para cada um dos %d participantes.\n"%[Geography.KIND_NAMES.get(kind,kind),"" if kind=="earth" else "  ·  "+Geography.SIZE_NAMES.get(size_key,size_key),per_player,count]+draft_caption.text
+
+## Criador de civilização: um interruptor por bônus, agrupados por classe, com o saldo à vista.
+func show_civilization(id: String) -> void:
+	if id!="custom":
+		super.show_civilization(id)
+		if id!="neutral": prose("Na tabela do criador de civilização, estes bônus valeriam cerca de %d dos %d pontos."%[CivBuilder.estimate(sim.civilizations[id].bonuses),CivBuilder.BUDGET],15,MUTED)
+		return
+	for child in atlas_body.get_children(): child.free()
+	builder_boxes.clear()
+	mark_nav(sim.civilizations.keys().find(id))
+	custom_traits=sim.valid_traditions(custom_traits)
+	var spent: int=CivBuilder.points(sim,custom_traits)
+	var locked: bool=playing or network.active
+	prose("Civilização personalizada",30)
+	prose("Você tem %d pontos para comprar bônus. Eles valem a partida inteira e somam com as pesquisas. Todas as civilizações compartilham unidades e construções."%CivBuilder.BUDGET,16,MUTED)
+	builder_points=prose("Pontos usados: %d de %d  ·  restam %d"%[spent,CivBuilder.BUDGET,CivBuilder.BUDGET-spent],19,Color("bdc891"))
+	if locked: prose("Não é possível mudar a civilização durante uma partida ou dentro de uma sala.",15,MUTED)
+	for entry in CivBuilder.groups(sim):
+		prose(entry[0],16,GOLD)
+		var grid:=GridContainer.new()
+		grid.columns=3
+		grid.add_theme_constant_override("h_separation",10)
+		grid.add_theme_constant_override("v_separation",2)
+		atlas_body.add_child(grid)
+		for bonus_id in entry[1]:
+			var info: Dictionary=sim.traditions[bonus_id]
+			var text: String=info.name
+			if text.begins_with(entry[0]+": "): text=text.trim_prefix(entry[0]+": ")
+			var box:=CheckBox.new()
+			box.text="%s  (%d)"%[text,int(info.points)]
+			box.set_pressed_no_signal(bonus_id in custom_traits)
+			box.disabled=locked or (not box.button_pressed and int(info.points)>CivBuilder.BUDGET-spent)
+			box.custom_minimum_size=Vector2(284,30)
+			box.add_theme_font_size_override("font_size",14)
+			box.tooltip_text=effect_text(info.effects)+"\nCusta %d pontos."%int(info.points)
+			box.toggled.connect(func(on: bool):
+				if on and bonus_id not in custom_traits: custom_traits.append(bonus_id)
+				elif not on: custom_traits.erase(bonus_id)
+				custom_traits=sim.valid_traditions(custom_traits)
+				show_civilization.call_deferred("custom"))
+			grid.add_child(box)
+			builder_boxes[bonus_id]=box
+	if not playing:
+		var choose:=button("Jogar com esta civilização",func(): civ_choice.select(sim.civilizations.keys().find(id)); close_atlas(),atlas_body,Vector2(340,46))
+		choose.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
+		UI.paint(choose,"primary")
+		choose.disabled=network.active
 
 ## Botão quadrado de pouca margem: o tema padrão come 28 px de uma casa de 52.
 func compact(item: Button) -> void:

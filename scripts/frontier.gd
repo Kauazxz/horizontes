@@ -440,7 +440,7 @@ func build_menu() -> void:
 	label("Construa seu império", Vector2(0, 0), 30, INK, solo_panel)
 	label("Escolha quantos adversários vão disputar o mapa.\nCada IA constrói sua aldeia e administra seus recursos.", Vector2(0, 46), 15, MUTED, solo_panel)
 	field("Adversários", Vector2(0, 112), solo_panel)
-	ai_choice = option(Vector2(0, 134), ["Você + 1 IA  ·  2 jogadores", "Você + 2 IAs  ·  3 jogadores", "Você + 3 IAs  ·  4 jogadores", "Você + 4 IAs  ·  5 jogadores", "Você + 5 IAs  ·  6 jogadores"], solo_panel)
+	ai_choice = option(Vector2(0, 134), ["Você + 1 IA  ·  2 jogadores", "Você + 2 IAs  ·  3 jogadores", "Você + 3 IAs  ·  4 jogadores", "Você + 4 IAs  ·  5 jogadores", "Você + 5 IAs  ·  6 jogadores", "Você + 6 IAs  ·  7 jogadores", "Você + 7 IAs  ·  8 jogadores"], solo_panel)
 	ai_choice.size.x = 588
 	solo_note_caption = caption("ATÉ 6 JOGADORES", Vector2(0, 198), solo_panel)
 	solo_note = wrapped(label("Bases separadas e território desconhecido. A partida termina quando resta uma civilização com uma cidade de pé.", Vector2(0, 224), 14, MUTED, solo_panel), Vector2(588, 44))
@@ -468,7 +468,7 @@ func build_menu() -> void:
 	host_button.position = Vector2(0, 130)
 	join_button = button("Entrar na sala", join_room, friends_panel, Vector2(290, 44))
 	join_button.position = Vector2(298, 130)
-	room_ai = option(Vector2(0, 186), ["Sem IAs", "+ 1 IA", "+ 2 IAs", "+ 3 IAs", "+ 4 IAs"], friends_panel)
+	room_ai = option(Vector2(0, 186), ["Sem IAs", "+ 1 IA", "+ 2 IAs", "+ 3 IAs", "+ 4 IAs", "+ 5 IAs", "+ 6 IAs"], friends_panel)
 	room_ai.size.x = 290
 	room_ai.item_selected.connect(func(index): network.set_ai_count(index))
 	ready_button = CheckButton.new()
@@ -552,14 +552,14 @@ func refresh_lobby() -> void:
 			last_choice.select(network.settings.last)
 			mode_choice.select(["standard","tournament","epic"].find(network.settings.mode))
 		var total: int = network.members.size() + network.ai_count
-		lobby_label.text = "SALA  ·  %d / 6 participantes" % total
+		lobby_label.text = "SALA  ·  %d / 8 participantes" % total
 		for member in network.members:
 			lobby_label.text += "\n%s  ·  %s" % [member.name, "Pronto" if member.ready else "Aguardando"]
 		if network.ai_count > 0: lobby_label.text += "\n%d adversários controlados pelo computador" % network.ai_count
 		for i in range(room_ai.item_count): room_ai.set_item_disabled(i, i > 6 - network.members.size())
 		room_ai.select(network.ai_count)
 	else:
-		lobby_label.text = "Uma sala para até 6 participantes.\n\nCrie uma sala ou entre na sala de um amigo.\nQuem cria escolhe as regras e inicia a partida."
+		lobby_label.text = "Uma sala para até 8 participantes.\n\nCrie uma sala ou entre na sala de um amigo.\nQuem cria escolhe as regras e inicia a partida."
 		ready_button.set_pressed_no_signal(false)
 		for i in range(room_ai.item_count): room_ai.set_item_disabled(i, false)
 

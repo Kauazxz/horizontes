@@ -5,7 +5,9 @@ signal match_started
 signal connection_closed(reason: String)
 signal notice_changed
 const PORT := 24860
-const VERSION := 9
+const VERSION := 10
+## Participantes por sala, pessoas e IAs somadas (0.9.4: de 6 para 8).
+const MAX_PLAYERS := 8
 var sim
 var peer: ENetMultiplayerPeer
 var active := false
@@ -23,7 +25,7 @@ var local_continent:=0
 var local_color:=0
 
 func free_choice(key: String) -> int:
-	for value in range(6):
+	for value in range(MAX_PLAYERS):
 		if not members.any(func(m): return m.get(key,-1)==value): return value
 	return -1
 
@@ -33,7 +35,7 @@ func choose_start(continent: int, color_id: int) -> void:
 	else: send(1,{"type":"start_choice","continent":continent,"color_id":color_id})
 
 func apply_start_choice(id: int, continent: int, color_id: int) -> bool:
-	if color_id<0 or color_id>5: return false
+	if color_id<0 or color_id>=MAX_PLAYERS: return false
 	if members.any(func(m): return m.peer!=id and m.get("color_id",-1)==color_id):
 		if id!=1: send(id,{"type":"lobby_notice","text":"Cor já escolhida por outro participante."})
 		else: say("Cor já escolhida por outro participante.")
@@ -58,10 +60,10 @@ func ai_slots() -> Array:
 		result.append(slot.duplicate())
 		used_regions.append(slot.continent)
 		used_colors.append(slot.color_id)
-	for region in range(6):
+	for region in range(MAX_PLAYERS):
 		if result.size()>=ai_count: break
 		if region in used_regions: continue
-		for color_id in range(6):
+		for color_id in range(MAX_PLAYERS):
 			if color_id not in used_colors:
 				result.append({"continent":region,"color_id":color_id})
 				used_colors.append(color_id)
@@ -69,7 +71,7 @@ func ai_slots() -> Array:
 	return result
 
 func set_ai_region(index: int, continent: int) -> void:
-	if not hosting or in_match or continent<0 or continent>5: return
+	if not hosting or in_match or continent<0 or continent>=MAX_PLAYERS: return
 	var slots:=ai_slots()
 	if index<0 or index>=slots.size() or members.any(func(m): return m.continent==continent): return
 	var previous: int=slots[index].continent
@@ -97,13 +99,13 @@ func say(text: String) -> void:
 func host(player_name: String, civilization: String, count: int, config: Dictionary, port: int = PORT) -> bool:
 	close()
 	peer = ENetMultiplayerPeer.new()
-	var error := peer.create_server(port, 5, 2)
+	var error := peer.create_server(port, MAX_PLAYERS - 1, 2)
 	if error != OK:
 		say("Não foi possível abrir a sala. A porta %d pode estar em uso." % port)
 		return false
 	active = true
 	hosting = true
-	ai_count = clampi(count, 0, 4)
+	ai_count = clampi(count, 0, MAX_PLAYERS - 2)
 	settings = config.duplicate(true)
 	members = [{"peer":1, "name":clean_name(player_name), "civilization":civilization, "ready":true,"traditions":sim.valid_traditions(local_traditions),"team":clampi(local_team,0,3)}]
 	members[0].continent=local_continent
@@ -195,7 +197,7 @@ func broadcast_lobby() -> void:
 
 func set_ai_count(count: int) -> void:
 	if not hosting or in_match: return
-	ai_count = clampi(count, 0, 6 - members.size())
+	ai_count = clampi(count, 0, MAX_PLAYERS - members.size())
 	if settings.get("draft",false):
 		for member in members: member.ready=false
 	broadcast_lobby()
@@ -208,7 +210,7 @@ func set_ready(value: bool) -> void:
 	else: send(1, {"type":"ready", "ready":value})
 
 func can_start() -> bool:
-	return hosting and not in_match and members.size() + ai_count >= 2 and members.size() + ai_count <= 6 and members.all(func(member): return member.ready)
+	return hosting and not in_match and members.size() + ai_count >= 2 and members.size() + ai_count <= MAX_PLAYERS and members.all(func(member): return member.ready)
 
 func start_match() -> bool:
 	if not can_start():
@@ -346,7 +348,7 @@ func receive(sender: int, packet: Dictionary) -> void:
 	if hosting:
 		if packet.get("type") == "hello":
 			if members.any(func(member): return member.peer == sender): return
-			if packet.get("version") != VERSION or in_match or members.size() + ai_count >= 6:
+			if packet.get("version") != VERSION or in_match or members.size() + ai_count >= MAX_PLAYERS:
 				send(sender, {"type":"reject", "reason":"Sala cheia, partida iniciada ou versão diferente. Todos precisam da mesma versão do Horizontes."})
 				return
 			if not packet.get("name") is String or packet.get("civilization") not in sim.civilizations or not packet.get("team",0) is int: return

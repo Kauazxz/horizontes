@@ -1,6 +1,7 @@
 extends "res://scripts/epoch_simulation.gd"
 const Catalog=preload("res://scripts/expansion_catalog.gd")
 const Extraction=preload("res://scripts/extraction_system.gd")
+const CivBuilder=preload("res://scripts/civ_builder.gd")
 var world_id:="earth"
 ## Energia por jogador neste território: {dono: {"supply", "demand"}}.
 var energy_state: Dictionary={}
@@ -30,6 +31,21 @@ func _init() -> void:
 	super()
 	Catalog.install(self)
 	Extraction.install(self)
+	CivBuilder.install(self)
+
+## 0.9.4: a civilização personalizada compra bônus com um saldo de pontos, em vez de duas tradições fixas.
+func valid_traditions(value: Variant) -> Array:
+	return CivBuilder.valid(self,value)
+
+## Limites totais de unidades oferecidos no menu; cada participante recebe a sua parte igual.
+const UNIT_LIMITS: Array=[800,1200,1600]
+
+func configure(options: Dictionary) -> void:
+	super.configure(options)
+	match_options.unit_limit=int(options.get("unit_limit",0)) if int(options.get("unit_limit",0)) in UNIT_LIMITS else 0
+	# 0.9.4: sete mapas clássicos e seis tamanhos, além da Terra.
+	if options.get("map_kind","") in Geography.CLASSIC_KINDS: match_options.map_kind=options.map_kind
+	match_options.map_size=options.get("map_size","medium") if options.get("map_size","medium") in Geography.SIZES else "medium"
 
 func universe():
 	return self if coordinator==null else coordinator.get_ref()
@@ -87,7 +103,10 @@ func start(civ: String="british",limit: int=200,first: int=0,last: int=13,profil
 	indexed_deposits=-1
 	colonies.clear()
 	voyages.clear()
+	rules.map_size=match_options.get("map_size","medium")
 	super.start(civ,limit,first,last,profile,slots)
+	# 0.9.4: limite total de unidades dividido igualmente entre os participantes.
+	if int(match_options.get("unit_limit",0))>0: population_limit=maxi(20,int(match_options.unit_limit)/players.size())
 	for p in players:
 		p.milestones={}
 		p.local_milestones={}

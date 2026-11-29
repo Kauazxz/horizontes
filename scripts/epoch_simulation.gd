@@ -1146,7 +1146,7 @@ func ai_tick(side: int=1) -> void:
 		candidates.sort_custom(func(a,b): return a.pos.distance_squared_to(e.pos)<b.pos.distance_squared_to(e.pos))
 		if not candidates.is_empty(): command([e.id],"gather",candidates[0].id)
 	var choices: Array=["barracks","house","temple","granary","archery","academy","workshop","stable","hospital","tower","factory","airport","naval_yard","cyber_factory","cyber_lab"]
-	if geography.kind in ["islands","continents","earth"] and workers.size()>=10: choices.insert(2,"dock")
+	if Geography.overseas(geography.kind) and workers.size()>=10: choices.insert(2,"dock")
 	if p.era>=2 and workers.size()>=12 and own.filter(func(e): return e.kind=="farm").size()<mini(12,workers.size()/3): choices.insert(3,"farm")
 	if elapsed>rules.ai.expansion_after and own.filter(func(e): return e.kind in ["town","settlement"]).size()<2: choices.insert(5,"settlement")
 	# The ocean is distant; naval construction follows a functioning land economy.
@@ -1233,7 +1233,7 @@ func ai_tick(side: int=1) -> void:
 				elif region_at(e.pos)==region_at(opponents[0].pos) or domain(e)=="air":
 					command([e.id],"attack_move",-1,opponents[0].pos)
 			state.raid=elapsed+rules.ai.attack_interval*(1.5 if match_options.difficulty=="easy" else 1)
-	if geography.kind in ["islands","continents","earth"]: ai_transport(side,base,army)
+	if Geography.overseas(geography.kind): ai_transport(side,base,army)
 	ai_states[side]=state
 	message=saved_message
 

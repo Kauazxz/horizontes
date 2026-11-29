@@ -17,6 +17,7 @@ var seen: Array = [{}, {}]
 var visible_cells: Array = [{}, {}]
 var visibility_clock := 0.0
 var fog_enabled := false
+const MAX_PLAYERS := 8 ## participantes por partida (0.9.4: de 6 para 8)
 var performance: Dictionary = {}
 var ai_players: Array = [1]
 var ai_states: Dictionary = {}
@@ -134,7 +135,7 @@ func _init() -> void:
 func start(civ: String = "british", limit: int = 200, first: int = 0, last: int = 3, profile: String = "standard", slots: Array = []) -> void:
 	if slots.is_empty():
 		slots = [{"type":"human", "civilization":civ, "name":"Você"}, {"type":"ai", "civilization":"japanese" if civ == "british" else "british", "name":"IA 1"}]
-	slots = slots.slice(0,6)
+	slots = slots.slice(0,MAX_PLAYERS)
 	if slots.size() == 1:
 		slots.append({"type":"ai", "civilization":"japanese", "name":"IA 1"})
 	rules.world.width = 7200 if slots.size() > 2 else 4800
@@ -152,6 +153,13 @@ func start(civ: String = "british", limit: int = 200, first: int = 0, last: int 
 	for base in rules.opening.bases:
 		base[0]*=scale_value
 		base[1]*=scale_value
+	rules.world.cell=24
+	if rules.get("map_kind","") in Geography.CLASSIC_KINDS:
+		# 0.9.4: o tamanho vem da escolha do jogador, não do número de participantes.
+		var extent: Vector2=Geography.SIZES.get(rules.get("map_size","medium"),Geography.SIZES.medium)
+		rules.world.width=extent.x
+		rules.world.height=extent.y
+		rules.world.cell=48 if extent.x>=12000 else 24
 	if rules.get("map_kind","")=="earth":
 		rules.world.width=Geography.EARTH_SIZE.x
 		rules.world.height=Geography.EARTH_SIZE.y
@@ -184,8 +192,8 @@ func start(civ: String = "british", limit: int = 200, first: int = 0, last: int 
 		var civilization: String = slots[i].get("civilization", "british")
 		if civilization not in civilizations: civilization = "british"
 		players.append({"civilization": civilization, "name": slots[i].get("name", "Jogador %d" % (i+1)), "type": slots[i].get("type", "ai"), "eliminated": false, "resources": rules.starting_resources.duplicate(true), "era": initial_era, "techs": eras[initial_era].basic_techs.duplicate(), "advance": {}, "research": {}})
-		players[i].color_id = clampi(int(slots[i].get("color_id",i)),0,5)
-		players[i].continent = clampi(int(slots[i].get("continent",i)),0,5)
+		players[i].color_id = clampi(int(slots[i].get("color_id",i)),0,MAX_PLAYERS-1)
+		players[i].continent = clampi(int(slots[i].get("continent",i)),0,MAX_PLAYERS-1)
 		seen.append({})
 		visible_cells.append({})
 		if players[i].type == "ai": ai_players.append(i)
@@ -201,16 +209,22 @@ func start(civ: String = "british", limit: int = 200, first: int = 0, last: int 
 		spawn("worker", owner_id, base + Vector2(75, 40))
 		for i in range(rules.resources.size()):
 			var offset := Vector2(rules.opening.resource_offsets[i][0], rules.opening.resource_offsets[i][1])
-			if geography.kind=="earth":
+			if Geography.modern(geography.kind):
 				var reach: float=[200.0,240.0,280.0,310.0,330.0][i]
 				offset=Vector2.from_angle(random.randf()*TAU)*reach
-				while deposits.any(func(d): return d.pos.distance_to(base+offset)<100): offset=Vector2.from_angle(random.randf()*TAU)*reach
+				var tries:=0
+				while tries<60 and (deposits.any(func(d): return d.pos.distance_to(base+offset)<100) or is_water(base+offset)):
+					offset=Vector2.from_angle(random.randf()*TAU)*reach
+					tries+=1
 			add_deposit(rules.resources[i], base + offset)
-	for i in range(1400 if geography.kind=="earth" else (34 if players.size() == 2 else 90)):
+	var scatter: int=34 if players.size() == 2 else 90
+	if geography.kind=="earth": scatter=1400
+	elif geography.kind in Geography.CLASSIC_KINDS: scatter=maxi(40,int(rules.world.width*rules.world.height/1.0e6*2.4*Geography.RICHNESS.get(geography.kind,1.0)))
+	for i in range(scatter):
 		var point := Vector2(random.randf_range(260, rules.world.width - 260), random.randf_range(580, rules.world.height - 240))
 		if entities.any(func(e): return e.kind == "town" and point.distance_to(e.pos) < 550):
 			continue
-		if geography.kind=="earth" and (is_water(point) or deposits.any(func(d): return d.pos.distance_to(point)<145)): continue
+		if Geography.modern(geography.kind) and (is_water(point) or deposits.any(func(d): return d.pos.distance_to(point)<145)): continue
 		add_deposit(rules.resources[i % 5], point)
 	deposits=deposits.filter(func(d): return not is_water(d.pos))
 	for x in range(300, int(rules.world.width), 650):
@@ -1157,7 +1171,7 @@ func load_match(path: String = "user://partida.hzn") -> bool:
 		message = "Salvamento incompatível."
 		return false
 	var required := ["players", "entities", "deposits", "elapsed", "next_id", "mode", "limit", "initial", "end", "winner", "formation", "random_state", "ai_clock", "raid_clock", "ai_build_clock"]
-	if not required.all(func(key): return payload.has(key)) or not payload.players is Array or payload.players.size() < 2 or payload.players.size() > 6 or not payload.entities is Array or not payload.deposits is Array or payload.mode not in modes:
+	if not required.all(func(key): return payload.has(key)) or not payload.players is Array or payload.players.size() < 2 or payload.players.size() > MAX_PLAYERS or not payload.entities is Array or not payload.deposits is Array or payload.mode not in modes:
 		message = "Salvamento incompleto. A partida atual foi preservada."
 		return false
 	for e in payload.entities:
@@ -1239,6 +1253,6 @@ func is_visible(e: Dictionary, viewer: int = 0) -> bool:
 	return not fog_enabled or visible_cells[viewer].has(Vector2i(e.pos / 64.0))
 
 func player_color(owner_id: int) -> Color:
-	var colors: Array = ["4c9bdf","db6654","d8b652","73b871","ab81cf","55c5c1"]
+	var colors: Array = ["4c9bdf","db6654","d8b652","73b871","ab81cf","55c5c1","e38f4f","d874ae"]
 	return Color(colors[int(players[owner_id].get("color_id", owner_id)) % colors.size()])
 

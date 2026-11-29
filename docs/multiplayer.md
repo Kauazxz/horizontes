@@ -1,6 +1,6 @@
-# Jogar com amigos — Horizontes 0.8
+# Jogar com amigos — Horizontes 0.9
 
-Há duas formas de jogar: na mesma rede ou pela internet com conexão por endereço. Ambas usam a mesma sala, com **2 a 6 participantes no total**, incluindo IAs. Todos devem usar a versão 0.8. A 0.6 não entra nesta sala. Ainda não há lista pública de salas, conta, convite por código ou servidor de retransmissão. O mapa é a Terra ampliada; cada participante escolhe sua cor. A posição é sorteada ao começar, em terra e afastada dos adversários.
+Há duas formas de jogar: na mesma rede ou pela internet com conexão por endereço. Ambas usam a mesma sala, com **2 a 8 participantes no total**, incluindo IAs. Todos devem usar a mesma versão 0.9; a 0.8 não entra nesta sala. Ainda não há lista pública de salas, conta, convite por código ou servidor de retransmissão. O mapa é a Terra ampliada; cada participante escolhe sua cor. A posição é sorteada ao começar, em terra e afastada dos adversários.
 
 ## Enviar o jogo
 
@@ -36,9 +36,9 @@ O uso de UDP e a necessidade de encaminhamento em redes com NAT seguem a [docume
 
 ## Regras da sala
 
-- Exemplos: você + 5 IAs; você + 1 amigo + 4 IAs; você + 5 amigos. A primeira combinação está no menu **Contra IAs**.
+- Exemplos: você + 7 IAs; você + 1 amigo + 6 IAs; você + 7 amigos. A primeira combinação está no menu **Contra IAs**.
 - Quem cria escolhe as regras. Depois de aberta, a sala mantém essas regras; saia e recrie para mudá-las.
-- O criador pode reduzir a quantidade de IAs para liberar uma vaga a um amigo. O jogo recusa participantes além do limite de seis.
+- O criador pode reduzir a quantidade de IAs para liberar uma vaga a um amigo. O jogo recusa participantes além do limite de oito.
 - Cada pessoa começa com sua própria cabana, trabalhador, recursos e exploração do mapa. Escolha a equipe antes de entrar na sala. Equipes iguais começam aliadas; jogadores sem equipe podem propor alianças recíprocas em Diplomacia. Aliados compartilham visão e podem enviar tributos.
 - Quando um convidado sai durante a partida, uma IA assume sua civilização. Não há reconexão à partida já iniciada.
 - Se quem criou sair, a sala termina para os outros. A tela explica a desconexão e permite voltar ao menu.

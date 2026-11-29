@@ -159,15 +159,15 @@ func build_draft() -> void:
 	draft_rows=VBoxContainer.new()
 	draft_rows.position=Vector2(832,216)
 	draft_rows.size=Vector2(536,516)
-	draft_rows.add_theme_constant_override("separation",12)
+	draft_rows.add_theme_constant_override("separation",8)
 	draft_panel.add_child(draft_rows)
 	draft_caption=wrapped(label("",Vector2(72,608),14,MUTED,draft_panel),Vector2(728,84))
 	field("Sua cor",Vector2(72,138),draft_panel)
-	draft_color=option(Vector2(72,160),["Azul","Vermelho","Dourado","Verde","Violeta","Turquesa"],draft_panel)
+	draft_color=option(Vector2(72,160),["Azul","Vermelho","Dourado","Verde","Violeta","Turquesa","Laranja","Rosa"],draft_panel)
 	for index in range(draft_color.item_count): draft_color.set_item_icon(index,UI.swatch(draft_map.colors[index]))
 	draft_color.item_selected.connect(pick_color)
 	field("Computadores",Vector2(362,138),draft_panel)
-	draft_ai=option(Vector2(362,160),["0 IAs","1 IA","2 IAs","3 IAs","4 IAs","5 IAs"],draft_panel)
+	draft_ai=option(Vector2(362,160),["0 IAs","1 IA","2 IAs","3 IAs","4 IAs","5 IAs","6 IAs","7 IAs"],draft_panel)
 	draft_ai.item_selected.connect(change_ai)
 	draft_ready=button("Marcar Pronto",func(): network.set_ready(not local_member().get("ready",false)),draft_panel,Vector2(220,50))
 	draft_ready.position=Vector2(888,794)
@@ -202,22 +202,22 @@ func refresh_draft() -> void:
 	var slots:=draft_slots()
 	draft_map.slots=slots
 	draft_map.queue_redraw()
-	for index in range(6):
+	for index in range(sim.MAX_PLAYERS):
 		var assigned: Dictionary=slots[index] if index<slots.size() else {}
 		var text: String="%d  %s\nPosição aleatória em terra"%[index+1,assigned.get("name","Vaga livre")]
 		if assigned.has("ready"): text+=" · "+("Pronto" if assigned.ready else "Escolhendo")
 		if assigned.is_empty(): text="%d  Vaga livre"%(index+1)
-		var row:=button(text,func(): pass,draft_rows,Vector2(536,76))
+		var row:=button(text,func(): pass,draft_rows,Vector2(536,56))
 		row.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		# Cartão de jogador: faixa lateral na cor escolhida, como num tabuleiro.
-		var card:=UI.flat(UI.GLASS if not assigned.is_empty() else Color(1,1,1,.02),draft_map.colors[assigned.color_id] if not assigned.is_empty() else UI.LINE,12,Vector2(16,8))
+		var card:=UI.flat(UI.GLASS if not assigned.is_empty() else Color(1,1,1,.02),draft_map.colors[assigned.color_id] if not assigned.is_empty() else UI.LINE,10,Vector2(16,4))
 		if not assigned.is_empty():
 			card.border_width_left=6
 			card.content_margin_left=22
 		row.add_theme_stylebox_override("normal",card)
 		row.add_theme_color_override("font_color",INK if not assigned.is_empty() else UI.FAINT)
 		row.alignment=HORIZONTAL_ALIGNMENT_LEFT
-		row.add_theme_font_size_override("font_size",15)
+		row.add_theme_font_size_override("font_size",13)
 	var me: Dictionary=local_member() if network.active else solo_slots[0]
 	draft_color.select(me.get("color_id",0))
 	draft_ai.select(network.ai_count if network.active else solo_slots.size()-1)
@@ -253,9 +253,9 @@ func change_ai(count: int) -> void:
 		while solo_slots.size()<count+1:
 			var index:=solo_slots.size()
 			var slot: Dictionary={"type":"ai","name":"IA %d"%index,"civilization":sim.ai_civilization(index),"team":0,"continent":0,"color_id":0}
-			for region in range(6):
+			for region in range(sim.MAX_PLAYERS):
 				if not solo_slots.any(func(s): return s.continent==region): slot.continent=region; break
-			for color_id in range(6):
+			for color_id in range(sim.MAX_PLAYERS):
 				if not solo_slots.any(func(s): return s.color_id==color_id): slot.color_id=color_id; break
 			solo_slots.append(slot)
 	refresh_draft()

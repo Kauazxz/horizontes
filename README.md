@@ -1,6 +1,6 @@
 # Horizontes 0.9 — Terra e colônias
 
-RTS para Windows de 64 bits. Até seis participantes entre pessoas e IAs. Uma cabana, uma pessoa e recursos zerados: desenvolva sua civilização da Pré-História à Era Nanotecnológica, depois explore a órbita, a Lua, Marte e seis outros planetas.
+RTS para Windows de 64 bits. Até oito participantes entre pessoas e IAs. Uma cabana, uma pessoa e recursos zerados: desenvolva sua civilização da Pré-História à Era Nanotecnológica, depois explore a órbita, a Lua, Marte e seis outros planetas.
 
 ## Abrir e compartilhar
 
@@ -18,6 +18,14 @@ Para publicar uma versão nova, na pasta do jogo:
 4. Grave e envie o código (`git commit`, `git push`) e publique: `gh release create v0.8.2 ..\distribuicao\Horizontes-windows.zip --title "Horizontes 0.8.2" --notes "o que mudou"`.
 
 O site e o aviso dentro do jogo leem a versão publicada no GitHub, então não precisam de mais nada.
+
+## Antes de começar: mapa, tamanho e unidades
+
+No menu você escolhe o mapa da partida: a Terra real ou um dos sete mapas sorteados (Continental, Mediterrâneo, Planalto, Planície, Ilhas grandes, Ilhas pequenas e Ilhas de torneio). Os mapas sorteados têm seis tamanhos, do Minúsculo ao Gigantesco; a Terra tem tamanho próprio.
+
+Até oito participantes, entre pessoas e IAs. O limite de unidades é um total da partida dividido igualmente: com 1200 e oito participantes, cada um pode ter 150.
+
+Em ilhas, só se chega ao adversário por mar ou ar.
 
 ## Primeiros passos
 

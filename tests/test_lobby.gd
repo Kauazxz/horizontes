@@ -16,7 +16,7 @@ func run() -> void:
 	await process_frame
 	game.set_process(false)
 	check(game.menu.visible and not game.playing, "Main menu precedes a match")
-	check(game.ai_choice.item_count == 5, "AI selector offers one through five opponents")
+	check(game.ai_choice.item_count == 7, "AI selector offers one through seven opponents")
 	game.ai_choice.select(4)
 	game.begin_game()
 	var sim = game.sim
