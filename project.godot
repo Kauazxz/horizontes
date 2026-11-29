@@ -7,7 +7,7 @@ config/version="0.9.1.1"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Horizontes-0.9"
 run/main_scene="res://main.tscn"
-config/features=PackedStringArray("4.6", "GL Compatibility")
+config/features=PackedStringArray("4.6", "Mobile")
 
 [display]
 window/size/viewport_width=1440
@@ -18,6 +18,6 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [rendering]
-renderer/rendering_method="gl_compatibility"
+renderer/rendering_method="mobile"
 anti_aliasing/quality/msaa_3d=2
 environment/defaults/default_clear_color=Color(0.055, 0.08, 0.095, 1)

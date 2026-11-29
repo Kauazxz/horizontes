@@ -175,3 +175,70 @@ Entra na mesma versão 0.9.1.1: o dono pediu tudo numa versão só.
   um prédio novo nessa aba abre uma terceira fileira.
 - A legenda das casas de pesquisa e receita tem até nove letras; o nome inteiro está na dica.
 - Pesquisas comuns compartilham o mesmo ícone de frasco.
+
+## Desempenho e leitura (etapa 0.9.3, 29/11/2026)
+
+### O que foi medido
+
+Cena de teste: 400 unidades (200 por lado) na tela, 1440 x 900, GTX 1650 e Ryzen 5 3600.
+Script: `tests/perf_army.gd`; por partes: `tests/perf_profile.gd`.
+
+| Situação | Antes | Depois |
+|---|---|---|
+| 400 unidades paradas, renderizador antigo (Compatibility) | 5 qps | 11 qps |
+| 400 unidades paradas, Forward+ | 13 qps | 24 qps |
+| 400 unidades paradas, Mobile (novo padrão) | não medido | 28 a 32 qps |
+| 400 unidades em combate, Compatibility | 10 qps | 12 qps |
+| 400 unidades em combate, Mobile | 13 qps | 18 qps |
+
+"Em combate" é a média de 300 quadros enquanto as unidades morrem; no fim sobram cerca de 100.
+
+**O critério do plano (60 quadros por segundo com 400 unidades em combate) não foi atingido.**
+O que as medições mostraram:
+
+- O limite não é o Godot nem a placa de vídeo: com animação, sombra e o laço de script
+  desligados, as mesmas 400 unidades rodam a 84 qps.
+- Com 400 bonecos, pesam três coisas de tamanho parecido: animar 500 esqueletos,
+  projetar sombra de 1.200 malhas e o passo da simulação (23 ms por passo).
+- O renderizador antigo era o pior dos três para muitos objetos.
+
+### O que mudou
+
+- Renderizador padrão: Mobile. `Jogar (PC antigo).cmd` abre com o Compatibility.
+- Sombra do sol com uma cascata só (a câmera é ortogonal; eram quatro passadas).
+- Modo multidão: a partir de 80 unidades na tela elas deixam de projetar sombra
+  individual e as animações atualizam em quadros alternados; a partir de 200, a cada três.
+- Caches de bônus e de definição sem montar texto por chamada (o passo da simulação
+  caiu de 29,5 para 23 ms; a atualização da interface, de 11,4 para 5 ms).
+- A tela só reescreve posição e escala de quem mudou; o minimapa redesenha 20 vezes por segundo.
+- Passo da simulação adaptativo: 20 por segundo em partida leve, 10 quando o passo
+  fica caro, com o movimento interpolado na tela.
+- Marca no chão sob cada boneco, na cor do jogador, com uma forma por função: anel
+  (trabalho), círculo (corpo a corpo), triângulo (à distância), quadrado (cavalaria),
+  hexágono (cerco e blindados), cruz (cura e fé), pentágono (liderança).
+- Luz: curva de tons de cinema, um pouco mais de contraste, sombra mais suave.
+  Oclusão de ambiente ligada só no Forward+.
+- Miniaturas da grade com enquadramento mais fechado e mais luz.
+
+### Verificado
+
+- `tools/test_release.ps1`: 14 testes sem falha depois das mudanças.
+- Fora da bateria: `test_expansion_ai`, `test_compact_ui`, `test_network_ui`,
+  `test_six_economy`, `test_epoch_campaign` sem falha.
+- Capturas `captures/perf-*.png` conferidas: o terreno, a costa e a vegetação
+  aparecem corretos no Mobile e no Forward+.
+
+### Não verificado
+
+- Partida real com o passo adaptativo: a troca entre 20 e 10 passos por segundo
+  foi medida, não jogada.
+- Se o Mobile abre nos computadores dos amigos. O Godot cai sozinho para OpenGL
+  quando não há Vulkan, mas isso não foi testado em outra máquina.
+- Desempenho em partida longa com seis jogadores e cidades grandes.
+- Leitura das formas das marcas com zoom afastado: de longe viram pontos da cor do time.
+
+### O que falta para chegar aos 60 qps
+
+Cada item é um trabalho próprio: bonecos de multidão sem esqueleto (malhas
+instanciadas com animação por vértice), busca de alvo por grade em vez de varrer
+vizinhos, e o passo das unidades fora do GDScript ou repartido entre quadros.

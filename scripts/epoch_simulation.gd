@@ -3,6 +3,7 @@ extends "res://scripts/world_simulation.gd"
 var unit_lines: Dictionary
 var traditions: Dictionary
 var definition_cache: Dictionary = {}
+var wonder_clock := 0.0
 var match_options := {"difficulty":"normal", "seed":7319, "wonder_victory":false}
 var territory_clock := 0.0
 var special_effects: Array = []
@@ -97,8 +98,21 @@ func effect_matches(effect: Dictionary,stat: String,tags: Array,resource: String
 	return effect.stat==stat and (not effect.has("tag") or effect.tag in tags) and (not effect.has("resource") or effect.resource==resource)
 
 func bonus(owner_id: int,stat: String,tags: Array=[],resource: String="") -> float:
-	var key := str([owner_id,stat,tags,resource])
-	if bonus_cache.has(key): return bonus_cache[key]
+	# Cache em níveis, sem montar texto: esta função roda várias vezes por unidade a cada passo.
+	var by_owner=bonus_cache.get(owner_id)
+	if by_owner==null:
+		by_owner={}
+		bonus_cache[owner_id]=by_owner
+	var by_stat=by_owner.get(stat)
+	if by_stat==null:
+		by_stat={}
+		by_owner[stat]=by_stat
+	var by_resource=by_stat.get(resource)
+	if by_resource==null:
+		by_resource={}
+		by_stat[resource]=by_resource
+	var cached=by_resource.get(tags)
+	if cached!=null: return cached
 	var p: Dictionary = players[owner_id]
 	var value := 1.0
 	var groups: Array = []
@@ -116,7 +130,7 @@ func bonus(owner_id: int,stat: String,tags: Array=[],resource: String="") -> flo
 	for line_id in p.get("improvements",{}):
 		if "line_"+line_id in tags and stat in rules.improvements:
 			value *= pow(rules.improvements[stat].multiplier,p.improvements[line_id].get(stat,0))
-	bonus_cache[key]=value
+	by_resource[tags]=value
 	return value
 
 func definition(e: Dictionary) -> Dictionary:
@@ -124,8 +138,14 @@ func definition(e: Dictionary) -> Dictionary:
 	var owner_id: int = e.get("owner",0)
 	if players.is_empty(): return base
 	var era: int = clampi(int(e.get("visual_era",players[owner_id].get("era",0))),0,13)
-	var key := str([e.kind,e.building,owner_id,era,e.get("city_rank",0)])
-	if definition_cache.has(key): return definition_cache[key]
+	# Chave numérica por tipo: sem texto, porque a definição é consultada a cada passo de cada unidade.
+	var slot: int=owner_id*1000+era*10+int(e.get("city_rank",0))*2+int(e.building)
+	var by_kind=definition_cache.get(e.kind)
+	if by_kind==null:
+		by_kind={}
+		definition_cache[e.kind]=by_kind
+	var known=by_kind.get(slot)
+	if known!=null: return known
 	var result: Dictionary = base.duplicate(true)
 	if e.building:
 		var factor: float = eras[era].building_strength
@@ -136,7 +156,7 @@ func definition(e: Dictionary) -> Dictionary:
 	for stat in ["range","aoe","mission_seconds","sonar"]:
 		if result.has(stat): result[stat] *= bonus(owner_id,"mission" if stat=="mission_seconds" else stat,result.tags)
 	if result.has("cadence"): result.cadence /= bonus(owner_id,"attack_speed",result.tags)
-	definition_cache[key]=result
+	by_kind[slot]=result
 	return result
 
 func spawn(kind: String,owner_id: int,position: Vector2,is_building: bool=false) -> Dictionary:
@@ -893,9 +913,13 @@ func tick(delta: float) -> void:
 			var transport:=find_entity(e.aboard)
 			if not transport.is_empty(): e.pos=transport.pos
 	special_effects=special_effects.filter(func(effect): return effect.remaining>0)
-	for side in range(players.size()):
-		if entities.any(func(e): return e.owner==side and e.kind=="wonder" and e.construction>=1 and e.hp>0): players[side].wonder_time+=delta
-		else: players[side].wonder_time=0.0
+	# Conferido uma vez por segundo: percorrer todas as entidades por jogador a cada passo era desperdício.
+	wonder_clock+=delta
+	if wonder_clock>=1.0:
+		for side in range(players.size()):
+			if entities.any(func(e): return e.owner==side and e.kind=="wonder" and e.construction>=1 and e.hp>0): players[side].wonder_time+=wonder_clock
+			else: players[side].wonder_time=0.0
+		wonder_clock=0.0
 	super.tick(delta)
 
 func entity_died(e: Dictionary) -> void:

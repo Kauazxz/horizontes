@@ -1,11 +1,75 @@
 extends "res://scripts/world_view.gd"
 
+## Marca no chão, na cor do jogador, com uma forma por função: dá para saber de quem é
+## e o que faz cada boneco mesmo de longe, em qualquer era.
+const ROLE_SHAPES:={"workers":"ring","fishing":"ring","melee":"circle","spears":"circle",
+	"bows":"triangle","firearms":"triangle","mounted_ranged":"triangle","cavalry":"square","recon":"square",
+	"armor":"hexagon","anti_tank":"hexagon","anti_air":"hexagon","artillery":"hexagon","catapults":"hexagon","rams":"hexagon","mechs":"hexagon","siege_mechs":"hexagon",
+	"healers":"cross","support_mechs":"cross","priests":"cross","prophets":"cross","commanders":"pentagon","strategists":"pentagon"}
+const ROLE_NAMES:={"ring":"trabalho","circle":"combate corpo a corpo","triangle":"ataque à distância","square":"cavalaria e reconhecimento","hexagon":"cerco e blindados","cross":"cura e fé","pentagon":"liderança"}
+var role_meshes: Dictionary={}
+var role_materials: Dictionary={}
+
+func role_shape(kind: String) -> String:
+	var info: Dictionary=sim.units.get(kind,{})
+	if info.is_empty() or info.get("domain","land")!="land": return ""
+	return ROLE_SHAPES.get(info.get("line",""),"circle")
+
+func role_mesh(shape: String) -> Mesh:
+	if role_meshes.has(shape): return role_meshes[shape]
+	var mesh: Mesh
+	if shape=="ring":
+		var torus:=TorusMesh.new()
+		torus.inner_radius=.30
+		torus.outer_radius=.44
+		torus.rings=20
+		torus.ring_segments=4
+		mesh=torus
+	elif shape=="cross":
+		var bar:=BoxMesh.new()
+		bar.size=Vector3(.95,.03,.3)
+		mesh=bar
+	else:
+		var disc:=CylinderMesh.new()
+		disc.height=.03
+		disc.radial_segments={"triangle":3,"square":4,"hexagon":6,"pentagon":5}.get(shape,20)
+		disc.top_radius=.56 if disc.radial_segments<20 else .44
+		disc.bottom_radius=disc.top_radius
+		disc.rings=1
+		mesh=disc
+	role_meshes[shape]=mesh
+	return mesh
+
+func role_material(owner_id: int) -> StandardMaterial3D:
+	if not role_materials.has(owner_id):
+		var mat:=StandardMaterial3D.new()
+		mat.albedo_color=sim.player_color(owner_id).srgb_to_linear()
+		mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		role_materials[owner_id]=mat
+	return role_materials[owner_id]
+
+func add_role_marker(node: Node3D,e: Dictionary) -> void:
+	var shape:=role_shape(e.kind)
+	if shape=="" or node.has_node("RoleMarker"): return
+	var holder:=Node3D.new()
+	holder.name="RoleMarker"
+	holder.position.y=.03
+	for turn in ([0.0,PI/2] if shape=="cross" else [PI/4 if shape=="square" else 0.0]):
+		var piece:=MeshInstance3D.new()
+		piece.mesh=role_mesh(shape)
+		piece.material_override=role_material(e.owner)
+		piece.rotation.y=turn
+		piece.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		holder.add_child(piece)
+	node.add_child(holder)
+
 func finish_model(node: Node3D,e: Dictionary) -> Node3D:
 	if not node.has_node("SelectionRing"):
 		var selection:=ring(2.5 if e.building else .8,Color("9fdfbf"))
 		selection.name="SelectionRing"
 		selection.visible=false
 		node.add_child(selection)
+	if not e.get("building",false): add_role_marker(node,e)
 	node.set_meta("kind",e.kind)
 	node.set_meta("era",e.visual_era)
 	node.set_meta("owner",e.owner)

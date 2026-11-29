@@ -33,6 +33,12 @@ var minimap_texture: ImageTexture
 var last_camera_focus := Vector2.INF
 var last_camera_zoom := -1.0
 var last_camera_size := Vector2.ZERO
+## Modo multidão: com muitas unidades na tela, sombra individual e animação a cada quadro
+## custam mais que todo o resto do jogo. 0 = normal, 1 = de 80 unidades, 2 = de 200.
+const CROWD_LIMITS := [80, 200]
+var crowd_level := 0
+var units_on_screen := 0
+var frame_counter := 0
 
 func initialize(simulation) -> void:
 	sim = simulation
@@ -44,8 +50,19 @@ func initialize(simulation) -> void:
 	# Céu frio no ambiente e sol quente vindo da frente-esquerda da câmera:
 	# as faces que o jogador vê ficam iluminadas e as sombras caem para trás.
 	config.ambient_light_color = Color("c9d6e4")
-	config.ambient_light_energy = 0.62
-	config.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	config.ambient_light_energy = 0.7
+	# 0.9.3: curva de tons de cinema e um pouco mais de contraste e cor; custo desprezível.
+	config.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	config.tonemap_exposure = 1.02
+	config.tonemap_white = 5.0
+	config.adjustment_enabled = true
+	config.adjustment_contrast = 1.05
+	config.adjustment_saturation = 1.04
+	# Oclusão de ambiente só existe no Forward+; nos outros renderizadores a linha é ignorada.
+	if RenderingServer.get_current_rendering_method() == "forward_plus":
+		config.ssao_enabled = true
+		config.ssao_radius = 1.4
+		config.ssao_intensity = 1.6
 	environment.environment = config
 	add_child(environment)
 	var sun := DirectionalLight3D.new()
@@ -53,8 +70,13 @@ func initialize(simulation) -> void:
 	sun.light_color = Color("fff0d8")
 	sun.light_energy = 1.12
 	sun.shadow_enabled = true
+	# Câmera ortogonal e de altura fixa: uma cascata só cobre a tela. As quatro cascatas
+	# padrão redesenhavam a cena inteira quatro vezes para a sombra.
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	sun.directional_shadow_max_distance = 150
 	sun.shadow_bias = 0.02
+	sun.shadow_blur = 1.5
+	sun.shadow_opacity = 0.82
 	add_child(sun)
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
@@ -227,13 +249,13 @@ func thumbnail(kind: String, era: int, is_building: bool = true) -> Texture2D:
 	model.get_node("SelectionRing").free()
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-48,-28,0)
-	light.light_energy = 1.5
+	light.light_energy = 1.9
 	root.add_child(light)
 	var environment := WorldEnvironment.new()
 	environment.environment = Environment.new()
 	environment.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.environment.ambient_light_color = Color.WHITE
-	environment.environment.ambient_light_energy = 0.6
+	environment.environment.ambient_light_energy = 0.95
 	root.add_child(environment)
 	var boxes: Array = []
 	asset_bounds(model, Transform3D.IDENTITY, boxes)
@@ -241,7 +263,8 @@ func thumbnail(kind: String, era: int, is_building: bool = true) -> Texture2D:
 	for b in boxes: bounds = bounds.merge(b)
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size = maxf(bounds.size.x, maxf(bounds.size.y, bounds.size.z)) * 1.5
+	# Enquadramento mais fechado: na grade de comandos a miniatura tem 44 px e precisa encher a casa.
+	camera.size = maxf(bounds.size.x, maxf(bounds.size.y, bounds.size.z)) * 1.18
 	root.add_child(camera)
 	camera.position = bounds.get_center() + Vector3(7,6,9)
 	camera.look_at(bounds.get_center())
@@ -795,12 +818,22 @@ func sync(delta: float) -> void:
 	update_camera()
 	var living: Dictionary = {}
 	var created:=0
+	# Calculados uma vez por quadro, não por entidade.
+	var screen_rect := get_viewport().get_visible_rect().grow(180)
+	var chosen: Dictionary = {}
+	for id in selected: chosen[id] = true
+	frame_counter += 1
+	# Histerese de 10 unidades para o modo não ficar alternando na fronteira.
+	if crowd_level < 2 and units_on_screen >= CROWD_LIMITS[crowd_level]: crowd_level += 1
+	elif crowd_level > 0 and units_on_screen < CROWD_LIMITS[crowd_level - 1] - 10: crowd_level -= 1
+	var stride: int = crowd_level + 1
+	units_on_screen = 0
 	for e in sim.entities:
 		living[e.id] = true
-		var on_screen := get_viewport().get_visible_rect().grow(180).has_point(screen_position(e.pos))
+		var on_screen := screen_rect.has_point(screen_position(e.pos))
 		var visible: bool = on_screen and sim.is_visible(e) and e.aboard<0
 		if not visible:
-			if entity_nodes.has(e.id):
+			if entity_nodes.has(e.id) and entity_nodes[e.id].visible:
 				entity_nodes[e.id].hide()
 				entity_nodes[e.id].process_mode=Node.PROCESS_MODE_DISABLED
 			continue
@@ -817,17 +850,28 @@ func sync(delta: float) -> void:
 			actors.add_child(model)
 			entity_nodes[e.id] = model
 		var node: Node3D = entity_nodes[e.id]
-		node.visible = true
-		node.process_mode=Node.PROCESS_MODE_INHERIT
+		if not node.visible:
+			node.visible = true
+			node.process_mode=Node.PROCESS_MODE_INHERIT
 		var target := point(e.pos)
 		var movement: Vector3 = target - node.position
 		if not e.building and movement.length() > 0.004:
 			node.rotation.y = lerp_angle(node.rotation.y, atan2(movement.x, movement.z), minf(1, delta * 12))
-		node.position = node.position.lerp(target, minf(1, delta * 18)) if (interpolate_remote or smooth_local) and not e.building and delta>0 else target
-		node.get_node("SelectionRing").visible = e.id in selected
+		# Só escreve a posição quando ela muda: cada escrita suja a transformação do boneco inteiro
+		# (esqueleto e malhas), e com centenas de unidades paradas isso custava a maior parte do quadro.
+		if movement.length_squared() > 0.000001:
+			node.position = node.position.lerp(target, minf(1, delta * 18)) if (interpolate_remote or smooth_local) and not e.building and delta>0 else target
+		if not node.has_meta("ring"): node.set_meta("ring", node.get_node("SelectionRing"))
+		var selection_ring: Node3D = node.get_meta("ring")
+		var picked: bool = chosen.has(e.id)
+		if selection_ring.visible != picked: selection_ring.visible = picked
 		if e.building:
-			node.scale.y = maxf(0.08, e.construction)
-			if e.has("orientation"): node.rotation.y=e.orientation
+			var rise: float = maxf(0.08, e.construction)
+			if not is_equal_approx(node.scale.y, rise): node.scale.y = rise
+			if e.has("orientation") and not is_equal_approx(node.rotation.y, e.orientation): node.rotation.y=e.orientation
+		if not e.building:
+			units_on_screen += 1
+			crowd_node(node, e.id, stride, delta)
 		if node.has_meta("cargo_key"):
 			var cargo_key: String = e.cargo_resource if e.cargo > 0 else ""
 			if node.get_meta("cargo_key") != cargo_key: show_cargo(node, cargo_key)
@@ -855,6 +899,28 @@ func sync(delta: float) -> void:
 	marker.visible = marker_time > 0
 	if marker.visible:
 		marker.scale = Vector3.ONE * (1.0 + (1.0 - marker_time) * 0.4)
+
+## Aplica o modo multidão a um boneco: liga ou desliga a sombra das malhas e passa as
+## animações para avanço manual, um quadro a cada `stride`, escalonado pelo id.
+func crowd_node(node: Node3D, id: int, stride: int, delta: float) -> void:
+	if node.get_meta("stride", 1) != stride:
+		node.set_meta("stride", stride)
+		if not node.has_meta("meshes"):
+			var meshes: Array = []
+			var stack: Array = [node]
+			while not stack.is_empty():
+				var item: Node = stack.pop_back()
+				if item is MeshInstance3D and item.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF: meshes.append(item)
+				stack.append_array(item.get_children())
+			node.set_meta("meshes", meshes)
+		for mesh in node.get_meta("meshes"):
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if stride == 1 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for key in ["animation_player", "horse_player"]:
+			if node.has_meta(key):
+				node.get_meta(key).callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE if stride == 1 else AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	if stride > 1 and delta > 0 and (frame_counter + id) % stride == 0:
+		for key in ["animation_player", "horse_player"]:
+			if node.has_meta(key): node.get_meta(key).advance(delta * stride)
 
 func show_marker(pos: Vector2) -> void:
 	marker.position = point(pos, 0.065)

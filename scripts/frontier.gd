@@ -58,6 +58,7 @@ var first_choice: OptionButton
 var last_choice: OptionButton
 var mode_choice: OptionButton
 var ui_clock := 0.0
+var overlay_clock := 0.0
 var capture_clock := 0.0
 var capture_done := false
 var network
@@ -83,6 +84,7 @@ var replay_button: Button
 var guide_panel: Panel
 var pause_panel: Panel
 var simulation_clock := 0.0
+var simulation_step := 0.05
 var header_panel: Panel
 var minimap_panel: Panel
 var selection_panel: Panel
@@ -98,10 +100,17 @@ func advance_simulation(delta: float) -> void:
 	# Preserve the accumulator: a slow frame does not silently discard game time.
 	simulation_clock+=delta
 	var steps:=0
-	while simulation_clock>=.05 and steps<5:
-		sim.universe().tick(.05)
-		simulation_clock-=.05
+	while simulation_clock>=simulation_step and steps<5:
+		var began:=Time.get_ticks_usec()
+		sim.universe().tick(simulation_step)
+		simulation_clock-=simulation_step
 		steps+=1
+		# Passo adaptativo: partida leve roda a 20 passos por segundo. Quando um passo fica caro
+		# (exércitos grandes), cai para 10 e a tela interpola o movimento; volta quando alivia.
+		var cost:=(Time.get_ticks_usec()-began)/1000.0
+		if cost>10.0: simulation_step=0.1
+		elif cost<4.0: simulation_step=0.05
+	view.smooth_local=true
 
 func _ready() -> void:
 	sim.start()
@@ -1014,7 +1023,11 @@ func _process(delta: float) -> void:
 	if ui_clock <= 0:
 		ui_clock = 0.12
 		refresh_ui()
-	overlay.queue_redraw()
+	# A sobreposição redesenha o minimapa inteiro; 20 vezes por segundo bastam, exceto ao arrastar a seleção.
+	overlay_clock -= delta
+	if dragging or minimap_drag or overlay_clock <= 0:
+		overlay_clock = 0.05
+		overlay.queue_redraw()
 	if "--capture" in OS.get_cmdline_user_args() and not capture_done:
 		capture_clock += delta
 		if capture_clock > 3:
