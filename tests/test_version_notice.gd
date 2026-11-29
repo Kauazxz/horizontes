@@ -9,7 +9,7 @@ func check(value: bool,text: String) -> void:
 	if not value: failures+=1; printerr("FAIL: "+text)
 func run() -> void:
 	root.size=Vector2i(1440,900)
-	var game=load("res://scripts/expansion_interface.gd").new()
+	var game=load("res://scripts/classic_interface.gd").new()
 	game.silent_test=true
 	root.add_child(game)
 	await process_frame

@@ -194,6 +194,48 @@ static func icon(key: String) -> Texture2D:
 	textures[key] = art
 	return art
 
+## Ícones de comando do HUD clássico (0.9.2): traço único, 24 × 24, desenhados para o Horizontes.
+const GLYPHS := {
+	"back": '<path d="M14 6l-6 6 6 6"/>',
+	"cancel": '<path d="M6 6l12 12M18 6L6 18"/>',
+	"stop": '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+	"attack": '<path d="M19 5L9 15M19 5h-4.5M19 5v4.5M6 14l4 4M5 19l3-3"/>',
+	"patrol": '<path d="M5 9h12l-3-3M19 15H7l3 3"/>',
+	"escort": '<path d="M12 4l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V7z"/>',
+	"explore": '<circle cx="12" cy="12" r="8"/><path d="M15 9l-2 4-4 2 2-4z"/>',
+	"upgrade": '<path d="M12 19V6M7 11l5-5 5 5"/>',
+	"unload": '<path d="M12 5v10M7 11l5 5 5-5M5 19h14"/>',
+	"repair": '<path d="M15 5a4 4 0 0 0-4 5l-6 6 3 3 6-6a4 4 0 0 0 5-4l-3 2-2-2z"/>',
+	"staff": '<circle cx="12" cy="8" r="3"/><path d="M6 20c0-4 3-6 6-6s6 2 6 6"/>',
+	"home": '<path d="M4 12l8-7 8 7M7 11v8h10v-8"/>',
+	"help": '<circle cx="12" cy="12" r="8"/><path d="M10 10a2 2 0 1 1 3 2c-1 .6-1 1-1 2M12 17v.4"/>',
+	"queue": '<path d="M5 7h14M5 12h14M5 17h9"/>',
+	"rally": '<path d="M7 20V5M7 5h10l-3 4 3 4H7"/>',
+	"gate": '<path d="M5 20V10a7 7 0 0 1 14 0v10M12 9v11"/>',
+	"era": '<path d="M5 17l-1-9 5 4 3-6 3 6 5-4-1 9z"/>',
+	"stats": '<path d="M5 19v-8M12 19V5M19 19v-6"/>',
+	"levelup": '<path d="M7 13l5-5 5 5M7 19l5-5 5 5"/>',
+	"repeat": '<path d="M5 11a7 7 0 0 1 12-4l2 2M19 13a7 7 0 0 1-12 4l-2-2M19 5v4h-4M5 19v-4h4"/>',
+	"rocket": '<path d="M12 3c3 3 4 7 4 11H8c0-4 1-8 4-11zM8 14l-3 4h3M16 14l3 4h-3M10 18l2 3 2-3"/>',
+	"heal": '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
+	"convert": '<path d="M12 4v16M8 8h8M9 20h6"/>',
+	"storm": '<path d="M7 15a4 4 0 0 1 1-8 5 5 0 0 1 9 2 3 3 0 0 1 0 6M12 13l-2 4h3l-2 4"/>',
+	"stance": '<circle cx="12" cy="12" r="4"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/>',
+	"formation": '<circle cx="6" cy="8" r="1.6"/><circle cx="12" cy="8" r="1.6"/><circle cx="18" cy="8" r="1.6"/><circle cx="9" cy="15" r="1.6"/><circle cx="15" cy="15" r="1.6"/>',
+	"research": '<path d="M10 4h4M11 4v6l-5 8a1.5 1.5 0 0 0 1.3 2.2h9.4A1.5 1.5 0 0 0 18 18l-5-8V4"/>',
+	"recipe": '<circle cx="12" cy="12" r="3.2"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/>',
+	"diplomacy": '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c0-3 2-5 5-5s5 2 5 5M11 19c0-3 2-5 5-5s5 2 5 5"/>',
+	"tree": '<path d="M12 4v16M12 8H6v4M12 8h6v4M12 14H8v4M12 14h4v4"/>',
+	"stock": '<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',
+	"unknown": '<path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .7-1.5 1.2-1.5 2.4M12 18v.4"/>',
+}
+
+static func glyph(key: String) -> Texture2D:
+	var name := "glyph:" + key
+	if not textures.has(name):
+		textures[name] = vector('<g fill="none" stroke="#f3eddc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">%s</g>' % GLYPHS.get(key, GLYPHS.unknown), Vector2i(24, 24))
+	return textures[name]
+
 ## Bolinha na cor do jogador, usada na escolha de cor.
 static func swatch(color: Color) -> Texture2D:
 	var key := "swatch:" + color.to_html(false)

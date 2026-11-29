@@ -17,7 +17,7 @@ func run() -> void:
 			var parts:=argument.trim_prefix("--size=").split("x")
 			extent=Vector2i(int(parts[0]),int(parts[1]))
 	root.size=extent
-	game=load("res://scripts/expansion_interface.gd").new()
+	game=load("res://scripts/classic_interface.gd").new()
 	game.silent_test=true
 	root.add_child(game)
 	await create_timer(.6).timeout

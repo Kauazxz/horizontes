@@ -8,7 +8,7 @@ func shot(title: String) -> void:
 	root.get_texture().get_image().save_png("res://captures/07-"+title+".png")
 func run() -> void:
 	root.size=Vector2i(1440,900)
-	game=load("res://scripts/expansion_interface.gd").new()
+	game=load("res://scripts/classic_interface.gd").new()
 	game.silent_test=true
 	root.add_child(game)
 	await create_timer(.5).timeout

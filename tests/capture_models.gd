@@ -18,7 +18,7 @@ func run() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--prefix="): prefix = arg.get_slice("=", 1)
 	root.size = Vector2i(1440, 900)
-	game = load("res://scripts/expansion_interface.gd").new()
+	game = load("res://scripts/classic_interface.gd").new()
 	game.silent_test = true
 	root.add_child(game)
 	await create_timer(.5).timeout

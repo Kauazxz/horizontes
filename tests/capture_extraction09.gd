@@ -9,7 +9,7 @@ func shot(title: String) -> void:
 	root.get_texture().get_image().save_png("res://captures/091-"+title+".png")
 func run() -> void:
 	root.size=Vector2i(1440,900)
-	game=load("res://scripts/expansion_interface.gd").new()
+	game=load("res://scripts/classic_interface.gd").new()
 	game.silent_test=true
 	root.add_child(game)
 	await create_timer(.5).timeout
@@ -54,11 +54,35 @@ func run() -> void:
 	await create_timer(.3).timeout
 	await shot("parada")
 	sim.players[0].resources.comida=3000
-	game.selected=[sim.spawn("worker",0,base+Vector2(60,60)).id]
-	game.page="build"
+	var builder: Dictionary=sim.spawn("worker",0,base+Vector2(60,60))
+	game.selected=[builder.id]
 	game.action_signature=""
 	game.refresh_ui()
 	await create_timer(.3).timeout
 	await shot("construir")
+	for tab in ["military","industry"]:
+		game.build_tab=tab
+		game.action_signature=""
+		game.refresh_ui()
+		await create_timer(.3).timeout
+		await shot("aba-"+tab)
+	var school: Dictionary=sim.spawn("academy",0,base+Vector2(-420,-60),true)
+	var camp: Dictionary=sim.spawn("barracks",0,base+Vector2(420,260),true)
+	var foundry: Dictionary=sim.spawn("smelter",0,base+Vector2(-420,260),true)
+	for entry in [["universidade",school],["quartel",camp],["fundicao",foundry],["cidade",sim.entities[0]]]:
+		game.selected=[entry[1].id]
+		game.view.focus=entry[1].pos
+		game.action_signature=""
+		game.refresh_ui()
+		await create_timer(.3).timeout
+		await shot(entry[0])
+	var troops: Array=[]
+	for i in range(4): troops.append(sim.spawn(sim.current_unit(0,"melee") if sim.current_unit(0,"melee")!="" else "clubman",0,base+Vector2(120+i*30,-120)).id)
+	game.selected=troops
+	game.view.focus=base
+	game.action_signature=""
+	game.refresh_ui()
+	await create_timer(.3).timeout
+	await shot("tropas")
 	game.free()
 	quit()

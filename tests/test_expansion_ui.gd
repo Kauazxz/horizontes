@@ -8,7 +8,7 @@ func check(value: bool,text: String) -> void:
 	if not value: failures+=1; printerr("FAIL: "+text)
 func run() -> void:
 	root.size=Vector2i(1440,900)
-	game=load("res://scripts/expansion_interface.gd").new()
+	game=load("res://scripts/classic_interface.gd").new()
 	game.silent_test=true
 	root.add_child(game)
 	await process_frame
@@ -63,10 +63,10 @@ func run() -> void:
 	game.go_home()
 	check(game.sim==moon and game.selected==[home.id],"Home selects local habitat")
 	game.refresh_ui()
-	check(game.actions.get_children().any(func(b): return "Criar trabalhador" in b.text),"Habitat can recruit from main commands")
+	check(game.actions.get_children().any(func(b): return "Criar trabalhador" in b.get_meta("label","")),"Habitat can recruit from main commands")
 	game.change_page("production")
 	game.refresh_ui()
-	check(game.actions.get_children().any(func(b): return "Analisar amostras" in b.text),"Lunar research available in production")
+	check(game.actions.get_children().any(func(b): return "Analisar amostras" in b.get_meta("label","")),"Lunar research is one click away on the habitat")
 	game.sim.save_match("user://ui-expansion.hzn")
 	check(game.sim.universe().load_match("user://ui-expansion.hzn"),"Saving from Moon preserves universe")
 	game.enter_world()

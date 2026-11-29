@@ -6,7 +6,7 @@ func _initialize() -> void: call_deferred("run")
 
 func run() -> void:
 	root.size = Vector2i(1440, 900)
-	game = load("res://scripts/expansion_interface.gd").new()
+	game = load("res://scripts/classic_interface.gd").new()
 	game.silent_test = true
 	root.add_child(game)
 	await create_timer(.5).timeout

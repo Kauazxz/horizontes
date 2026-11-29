@@ -128,3 +128,50 @@ Rodados também numa cópia da `main`, com as mesmas mensagens:
   as extratoras de nível 2 e 3 caem para o rendimento do nível 1 nesse momento.
 - Clicar uma receita na fundição, refinaria ou eletrônica liga a repetição:
   ela segue gastando o insumo até o jogador desligar.
+
+## HUD clássico (etapa 0.9.2, 29/11/2026)
+
+Entra na mesma versão 0.9.1.1: o dono pediu tudo numa versão só.
+
+### O que mudou
+
+- A tela da partida passou a ser `scripts/classic_interface.gd`, uma camada sobre a
+  interface anterior. `main.tscn` aponta para ela.
+- Topo: barra de 38 px com seis ícones (diplomacia, eras, estoque, expedições, cidade,
+  ajuda), era e tempo no centro, ociosos, guia e menu à direita.
+- Base: seleção à esquerda; grade de ícones de 52 px no centro, até 13 colunas e duas
+  fileiras; minimapa de 224 x 112 à direita, com o placar acima dele.
+- Trabalhador: as construções aparecem direto na grade, em três abas (Civil, Militar,
+  Indústria). Não existe mais "Construir", "Mais" nem "Voltar" para construir.
+- Construções: criar unidades, avançar era, modernizar, pesquisar, melhorar atributos,
+  receitas e ordens na mesma página. Restam duas páginas: a fila e os atributos.
+- Tropas: todas as ordens na grade; postura e formação trocam a cada clique.
+- Faixa de recursos na base: cinco básicos, povo e energia; da era 2 em diante, a
+  fileira de materiais das eras alcançadas, com "?" até a descoberta.
+- "Próximo passo" virou uma pílula de 26 px no canto do mapa; o guia antigo de cinco
+  passos foi escondido.
+- 33 ícones de comando desenhados para o jogo (`UI.glyph`). Construções e unidades
+  usam a miniatura do próprio modelo.
+
+### Verificado
+
+- `tools/test_release.ps1`: 14 testes sem falha, agora com `test_classic_hud`
+  (58 verificações em 1440, 1920 e 1280 de largura).
+- `test_expansion_ui` e `test_version_notice` passaram a carregar o HUD novo e passam.
+- Fora da bateria: `test_compact_ui` e `test_network_ui` sem falha.
+- Na tela: dez capturas `captures/091-*.png` conferidas (abas, universidade, quartel,
+  fundição, cidade, tropas, extratoras paradas).
+
+### Não verificado
+
+- Uso com mouse por uma pessoa: os testes acionam os botões por sinal, não por clique.
+- Larguras abaixo de 1280 e telas ultralargas além de 1920.
+- Leitura das miniaturas: na grade elas saem pequenas e escuras; fica para a etapa de visual.
+- Cliente de rede com o HUD novo em partida real.
+
+### Limites conhecidos
+
+- A aba Indústria ocupa exatamente as 26 casas na última era com tudo descoberto;
+  um prédio novo nessa aba abre uma terceira fileira.
+- A legenda das casas de pesquisa e receita tem até nove letras; o nome inteiro está na dica.
+- Pesquisas comuns compartilham o mesmo ícone de frasco.
